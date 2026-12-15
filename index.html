@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohamad Sirajuddin Hussien | Data Engineering e-Portfolio</title>
+  <title>Sirajuddin Portfolio | Computer Science Student in UTM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -45,13 +45,13 @@
       padding: 28px 20px 80px;
     }
 
-    /* Lightweight Top Bar (No backdrop-filter lag) */
+    /* Lightweight Top Bar */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 18px;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
       border-radius: 16px;
       background: rgba(28, 13, 13, 0.92);
       border: 1px solid var(--card-border);
@@ -76,22 +76,23 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 14px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: #ffffff;
       text-decoration: none;
       cursor: pointer;
       overflow: hidden;
-      border: 1px solid rgba(255, 185, 165, 0.42);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.34) 0%, rgba(255, 75, 92, 0.24) 100%);
+      border: 1px solid rgba(255, 185, 165, 0.45);
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.36) 0%, rgba(255, 75, 92, 0.26) 100%);
       box-shadow:
-        inset 0 1px 1px rgba(255, 240, 235, 0.55),
+        inset 0 1px 1px rgba(255, 240, 235, 0.58),
         inset 0 -2px 4px rgba(255, 65, 85, 0.30),
-        0 6px 18px rgba(255, 82, 72, 0.18);
+        0 6px 18px rgba(255, 82, 72, 0.20);
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -99,7 +100,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.30) 50%, transparent 75%);
       transform: translateX(-120%);
       transition: transform 0.45s ease;
       pointer-events: none;
@@ -107,8 +108,8 @@
 
     .glass-btn:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 210, 195, 0.72);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.48) 0%, rgba(255, 75, 92, 0.36) 100%);
+      border-color: rgba(255, 215, 200, 0.78);
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.52) 0%, rgba(255, 75, 92, 0.40) 100%);
     }
 
     .glass-btn:hover::after {
@@ -133,66 +134,162 @@
         0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    /* Hero Section */
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .glass-btn.active .btn-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Compact Expandable Hero Card */
     .hero {
-      padding: 34px 28px;
-      border-radius: 24px;
+      padding: 24px 26px;
+      border-radius: 22px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       box-shadow: inset 0 1px 0 rgba(255, 215, 200, 0.16);
       margin-bottom: 28px;
+      transition: border-color 0.2s ease;
     }
 
-    .status-pill {
-      display: inline-flex;
+    .hero.expanded {
+      border-color: var(--card-border-hover);
+    }
+
+    .hero-compact {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--amber);
-      background: rgba(255, 123, 84, 0.14);
-      border: 1px solid rgba(255, 145, 110, 0.32);
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-    }
-
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.65rem);
+    .hero-title-group h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.25rem);
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
       background: linear-gradient(95deg, #ffffff 15%, #ffbe9d 65%, #ff7582 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-sub {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--amber);
-      margin-bottom: 14px;
+      margin-top: 4px;
     }
 
-    .hero-desc {
+    /* Slide-down About Me Biodata Drawer */
+    .about-drawer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .hero.expanded .about-drawer-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .about-drawer {
+      overflow: hidden;
+    }
+
+    .about-inner {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 132, 102, 0.18);
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .avatar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-frame {
+      width: 144px;
+      height: 144px;
+      border-radius: 22px;
+      padding: 4px;
+      background: linear-gradient(135deg, rgba(255, 135, 95, 0.75), rgba(255, 75, 92, 0.55));
+      box-shadow: 0 10px 24px rgba(255, 82, 72, 0.22);
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      background: #1a0d0d;
+    }
+
+    .scholar-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--amber);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 123, 84, 0.14);
+      border: 1px solid rgba(255, 145, 110, 0.30);
+      text-align: center;
+    }
+
+    .biodata-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .bio-item {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 115, 90, 0.06);
+      border: 1px solid rgba(255, 132, 102, 0.14);
+    }
+
+    .bio-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .bio-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .bio-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .bio-desc {
+      font-size: 0.92rem;
       color: var(--text-muted);
-      max-width: 68ch;
-      margin-bottom: 24px;
-      font-size: 0.96rem;
+      margin-bottom: 18px;
+      line-height: 1.65;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* Section Headings */
@@ -215,7 +312,7 @@
       color: var(--text-dim);
     }
 
-    /* Expandable Glass Cards (GPU-friendly grid-row transition) */
+    /* Expandable Glass Cards */
     .stack {
       display: flex;
       flex-direction: column;
@@ -310,9 +407,8 @@
     }
 
     .exp-inner {
-      padding: 0 20px 18px;
+      padding: 14px 20px 18px;
       border-top: 1px solid rgba(255, 132, 102, 0.12);
-      padding-top: 14px;
       color: var(--text-muted);
       font-size: 0.92rem;
     }
@@ -415,9 +511,14 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .hero { padding: 24px 18px; }
+      .hero { padding: 20px 18px; }
+      .about-inner { grid-template-columns: 1fr; }
+      .avatar-col { flex-direction: row; align-items: center; }
+      .avatar-frame { width: 92px; height: 92px; border-radius: 18px; }
+      .avatar-frame img { border-radius: 14px; }
+      .biodata-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -434,21 +535,69 @@
       </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="status-pill">
-        <span class="dot"></span>
-        MARA IESP Scholar · Johor Bahru, Malaysia
+    <!-- Compact Hero + Expandable About Me -->
+    <section class="hero" id="heroCard">
+      <div class="hero-compact">
+        <div class="hero-title-group">
+          <h1>Sirajuddin Portfolio</h1>
+          <div class="hero-sub">Computer Science Student in UTM</div>
+        </div>
+        <button type="button" class="glass-btn" id="aboutToggleBtn" aria-expanded="false">
+          <span id="aboutBtnLabel">About Me</span>
+          <span class="btn-arrow">▾</span>
+        </button>
       </div>
-      <h1>Mohamad Sirajuddin Hussien Bin Alminraz</h1>
-      <div class="hero-sub">Year 1 · Bachelor of Computer Science (Data Engineering) with Honours @ UTM</div>
-      <p class="hero-desc">
-        Building a strong foundation in programming, data engineering ecosystems, and cloud technologies—exploring how data pipelines and AI model agents solve real-world problems.
-      </p>
-      <div class="hero-actions">
-        <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn">GitHub Profile ↗</a>
-        <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn secondary">LinkedIn ↗</a>
-        <button type="button" class="glass-btn secondary" id="copyEmailBtn">Copy Email</button>
+
+      <div class="about-drawer-wrap">
+        <div class="about-drawer">
+          <div class="about-inner">
+            <div class="avatar-col">
+              <div class="avatar-frame">
+                <img src="https://github.com/sirajuddinhussien.png" alt="Mohamad Sirajuddin Hussien Bin Alminraz" />
+              </div>
+              <span class="scholar-tag">MARA IESP Scholar</span>
+            </div>
+
+            <div class="biodata-col">
+              <div class="biodata-grid">
+                <div class="bio-item full">
+                  <span class="bio-label">Full Name</span>
+                  <span class="bio-value">Mohamad Sirajuddin Hussien Bin Alminraz</span>
+                </div>
+                <div class="bio-item full">
+                  <span class="bio-label">Course / Programme</span>
+                  <span class="bio-value">Bachelor of Computer Science (Data Engineering) with Honours</span>
+                </div>
+                <div class="bio-item">
+                  <span class="bio-label">Current Semester</span>
+                  <span class="bio-value">Year 1 · Semester 1 (Oct 2026)</span>
+                </div>
+                <div class="bio-item">
+                  <span class="bio-label">Current CGPA</span>
+                  <span class="bio-value">In Progress (Foundation: 4.00)</span>
+                </div>
+                <div class="bio-item">
+                  <span class="bio-label">Campus &amp; Location</span>
+                  <span class="bio-value">UTM Johor Bahru, Malaysia</span>
+                </div>
+                <div class="bio-item">
+                  <span class="bio-label">Sponsorship</span>
+                  <span class="bio-value">MARA IESP Recipient</span>
+                </div>
+              </div>
+
+              <p class="bio-desc">
+                First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM) with a strong analytical foundation from Kolej MARA Kuala Nerang (CGPA 4.00) and MRSM Arau. Experienced in student leadership, peer mathematics mentoring, and national math competitions (IMONST 2025 &amp; Kangaroo Maths 2026)—now focused on C++, Python, cloud infrastructure, and data-driven AI systems.
+              </p>
+
+              <div class="hero-actions">
+                <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm">GitHub Profile ↗</a>
+                <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm secondary">LinkedIn ↗</a>
+                <button type="button" class="glass-btn sm secondary" id="copyEmailBtn">Copy Email</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -627,6 +776,18 @@
   <div class="toast" id="toast">Copied sirajuddin07@graduate.utm.my</div>
 
   <script>
+    // Expandable Hero "About Me" Drawer
+    const heroCard = document.getElementById('heroCard');
+    const aboutToggleBtn = document.getElementById('aboutToggleBtn');
+    const aboutBtnLabel = document.getElementById('aboutBtnLabel');
+
+    aboutToggleBtn.addEventListener('click', () => {
+      const isExpanded = heroCard.classList.toggle('expanded');
+      aboutToggleBtn.classList.toggle('active', isExpanded);
+      aboutToggleBtn.setAttribute('aria-expanded', String(isExpanded));
+      aboutBtnLabel.textContent = isExpanded ? 'Hide Bio' : 'About Me';
+    });
+
     // Expandable glass cards
     document.querySelectorAll('.exp-trigger').forEach(btn => {
       btn.addEventListener('click', () => {
