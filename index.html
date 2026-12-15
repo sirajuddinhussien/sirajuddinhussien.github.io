@@ -9,18 +9,58 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #160b0b;
-      --sidebar-bg: linear-gradient(180deg, rgba(48, 23, 23, 0.96) 0%, rgba(28, 13, 14, 0.98) 100%);
-      --card-bg: linear-gradient(155deg, rgba(116, 62, 56, 0.68) 0%, rgba(74, 37, 37, 0.78) 100%);
-      --card-border: rgba(255, 168, 142, 0.30);
-      --card-border-hover: rgba(255, 185, 160, 0.55);
-      --orange: #ff7b54;
-      --coral: #ff4b5c;
-      --amber: #ffc085;
-      --text-main: #fff7f5;
-      --text-muted: #ebd3ce;
-      --text-dim: #bfa19b;
-      --sidebar-w: 278px;
+      /* Palette: Near-black, crisp white, and light-blue highlights */
+      --bg-base: #09090b;
+      --bg-elevated: #111114;
+      --bg-glow-top: rgba(56, 189, 248, 0.08);
+      --bg-glow-side: rgba(125, 211, 252, 0.04);
+      --sidebar-bg: rgba(12, 12, 15, 0.86);
+
+      /* Glassmorphism surfaces & borders */
+      --glass-bg: rgba(255, 255, 255, 0.035);
+      --glass-bg-hover: rgba(255, 255, 255, 0.06);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-hover: rgba(56, 189, 248, 0.45);
+      --glass-highlight: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      --glass-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 24px rgba(56, 189, 248, 0.10);
+      --glass-blur: blur(14px);
+      --logo-badge-bg: rgba(255, 255, 255, 0.92);
+      --logo-badge-border: rgba(255, 255, 255, 0.28);
+
+      /* Typography colours (WCAG AA+) */
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+
+      /* Accent: Light blue (active nav, hover borders, tags/date pills, links, chevrons) */
+      --accent: #38bdf8;
+      --accent-light: #7dd3fc;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --accent-bg-strong: rgba(56, 189, 248, 0.20);
+      --accent-border: rgba(56, 189, 248, 0.36);
+
+      /* Toast & focus */
+      --toast-bg: rgba(17, 17, 20, 0.94);
+      --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+
+      /* Consistent spacing, radii & typography */
+      --sidebar-w: 272px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: 250ms ease;
     }
 
     * {
@@ -29,16 +69,26 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 85% 50% at 60% -5%, rgba(255, 118, 84, 0.28), transparent 68%),
-        radial-gradient(ellipse 65% 45% at 92% 35%, rgba(255, 85, 98, 0.16), transparent 62%);
+        radial-gradient(ellipse 80% 45% at 60% -8%, var(--bg-glow-top), transparent 68%),
+        radial-gradient(ellipse 60% 40% at 95% 32%, var(--bg-glow-side), transparent 64%);
       background-repeat: no-repeat;
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :is(a, button, [role="button"]):focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
     }
 
     /* =========================================================
@@ -51,40 +101,51 @@
       width: var(--sidebar-w);
       height: 100vh;
       overflow-y: auto;
-      padding: 24px 14px 32px;
+      padding: var(--space-6) var(--space-4) var(--space-8);
       background: var(--sidebar-bg);
-      border-right: 1px solid var(--card-border);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-right: 1px solid var(--glass-border);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--space-4);
       z-index: 50;
     }
 
     .repo-header {
-      padding: 12px 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 175, 150, 0.08);
-      border: 1px solid rgba(255, 168, 142, 0.22);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .repo-title-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
       text-decoration: none;
-      color: var(--amber);
-      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-light);
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-radius: var(--space-1);
+      transition: color var(--ease-out);
+    }
+
+    .repo-title-row:hover {
+      color: var(--text-main);
     }
 
     .repo-branch-row {
-      margin-top: 10px;
+      margin-top: var(--space-3);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--space-2);
     }
 
     .branch-pill {
@@ -92,59 +153,63 @@
       align-items: center;
       gap: 5px;
       padding: 3px 9px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--text-main);
-      background: rgba(255, 128, 88, 0.20);
-      border: 1px solid rgba(255, 185, 165, 0.30);
+      color: var(--accent-light);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+    }
+
+    .repo-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
     }
 
     .files-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       color: var(--text-dim);
-      padding: 0 8px;
+      padding: 0 var(--space-2);
     }
 
-    /* GitHub File-Tree Navigation List */
     .repo-tree {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--space-1);
     }
 
     .tree-item {
-      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 11px;
+      gap: var(--space-3);
+      padding: 9px var(--space-3);
+      border-radius: var(--radius-md);
       text-decoration: none;
       color: var(--text-muted);
       font-size: 0.88rem;
       font-weight: 500;
       border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      transition: background var(--ease-out), border-color var(--ease-out), color var(--ease-out), transform var(--ease-out);
     }
 
     .tree-item:hover {
-      color: #ffffff;
-      background: rgba(255, 140, 105, 0.16);
-      border-color: rgba(255, 185, 165, 0.28);
+      color: var(--text-main);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
       transform: translateX(2px);
     }
 
     .tree-item.active {
-      color: #ffffff;
+      color: var(--accent-light);
       font-weight: 600;
-      background: linear-gradient(135deg, rgba(255, 128, 88, 0.34) 0%, rgba(255, 78, 95, 0.24) 100%);
-      border-color: rgba(255, 200, 182, 0.45);
-      box-shadow: inset 0 1px 1px rgba(255, 245, 240, 0.45);
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .tree-icon {
@@ -156,23 +221,26 @@
 
     .tree-ext {
       margin-left: auto;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
       color: var(--text-dim);
     }
 
+    .tree-item.active .tree-ext {
+      color: var(--accent-light);
+    }
+
     .sidebar-footer {
       margin-top: auto;
-      padding: 12px 10px 0;
-      border-top: 1px solid rgba(255, 168, 142, 0.16);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      padding: var(--space-3) var(--space-2) 0;
+      border-top: 1px solid var(--glass-border);
+      font-size: 0.78rem;
       color: var(--text-dim);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* =========================================================
-       MAIN CONTENT AREA (OFFSET RIGHT OF FIXED SIDEBAR)
+       MAIN CONTENT AREA
        ========================================================= */
     .main-wrapper {
       margin-left: var(--sidebar-w);
@@ -182,173 +250,180 @@
     .container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 36px 26px 80px;
+      padding: var(--space-8) var(--space-6) 72px;
     }
 
-    /* Super-Glassy Interactive Buttons */
+    /* Glossy Buttons & Links */
     .glass-btn {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 14px;
+      gap: var(--space-2);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-main);
       text-decoration: none;
       cursor: pointer;
-      overflow: hidden;
-      border: 1px solid rgba(255, 200, 182, 0.50);
-      background: linear-gradient(135deg, rgba(255, 128, 88, 0.42) 0%, rgba(255, 78, 95, 0.32) 100%);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       box-shadow:
-        inset 0 1px 1px rgba(255, 245, 240, 0.62),
-        inset 0 -2px 4px rgba(255, 65, 85, 0.30),
-        0 6px 18px rgba(255, 82, 72, 0.22);
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .glass-btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.45s ease;
-      pointer-events: none;
+        inset 0 1px 0 var(--glass-highlight),
+        0 4px 16px rgba(0, 0, 0, 0.35);
+      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
     }
 
     .glass-btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 222, 210, 0.82);
-      background: linear-gradient(135deg, rgba(255, 128, 88, 0.58) 0%, rgba(255, 78, 95, 0.46) 100%);
+      transform: translateY(-1px);
+      border-color: var(--glass-border-hover);
+      background: var(--glass-bg-hover);
       box-shadow:
-        inset 0 1px 1px rgba(255, 250, 245, 0.72),
-        inset 0 -2px 4px rgba(255, 65, 85, 0.35),
-        0 8px 22px rgba(255, 95, 78, 0.38);
-    }
-
-    .glass-btn:hover::after {
-      transform: translateX(120%);
+        inset 0 1px 0 var(--glass-highlight),
+        0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .glass-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .glass-btn.sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
     }
 
-    .glass-btn.secondary {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 120, 98, 0.16) 100%);
-      border-color: rgba(255, 180, 160, 0.35);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.38),
-        0 4px 12px rgba(0, 0, 0, 0.22);
+    .glass-btn.link-accent {
+      color: var(--accent-light);
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+    }
+
+    .glass-btn.link-accent:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+      background: var(--accent-bg-strong);
     }
 
     .btn-arrow {
-      display: inline-block;
-      transition: transform 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      color: var(--accent-light);
+      transition: transform var(--ease-out);
     }
 
     .glass-btn.active .btn-arrow {
       transform: rotate(180deg);
     }
 
-    /* Compact Expandable Hero Card */
+    /* =========================================================
+       HEADER / ABOUT ME CARD
+       ========================================================= */
     .hero {
-      scroll-margin-top: 36px;
-      padding: 26px 28px;
-      border-radius: 22px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 228, 218, 0.22);
-      margin-bottom: 28px;
-      transition: border-color 0.2s ease;
+      scroll-margin-top: var(--space-8);
+      padding: var(--space-6);
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      margin-bottom: var(--space-8);
+      transition: border-color var(--ease-out);
     }
 
     .hero.expanded {
-      border-color: var(--card-border-hover);
+      border-color: var(--glass-border);
     }
 
     .hero-compact {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: var(--space-5);
       flex-wrap: wrap;
+    }
+
+    .hero-title-group {
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .hero-heading-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: var(--space-4);
       flex-wrap: wrap;
     }
 
     .hero-title-group h1 {
-      font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
       font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      background: linear-gradient(95deg, #ffffff 15%, #ffc5a6 65%, #ff828e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
     }
 
-    /* Transparent Blended Affiliation Logos */
     .hero-logos {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: var(--space-2);
+    }
+
+    .affil-logo-badge {
+      height: 38px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--logo-badge-bg);
+      border: 1px solid var(--logo-badge-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
     }
 
     .affil-logo {
-      height: 46px;
+      height: 100%;
       width: auto;
       object-fit: contain;
       display: block;
-      background: transparent;
-      border: none;
-      padding: 0;
-      filter: drop-shadow(0 0 10px rgba(255, 225, 210, 0.35));
     }
 
     .hero-sub {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--amber);
-      margin-top: 6px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: var(--space-1);
     }
 
-    /* Slide-down About Me Biodata Drawer */
+    /* Smooth Slide-down About Me Drawer */
     .about-drawer-wrap {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease;
+      opacity: 0;
+      transition: grid-template-rows var(--ease-out), opacity var(--ease-out);
     }
 
     .hero.expanded .about-drawer-wrap {
       grid-template-rows: 1fr;
+      opacity: 1;
     }
 
     .about-drawer {
       overflow: hidden;
+      min-height: 0;
     }
 
     .about-inner {
-      margin-top: 22px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 175, 150, 0.24);
+      margin-top: var(--space-5);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--glass-border);
       display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 24px;
+      grid-template-columns: 148px 1fr;
+      gap: var(--space-6);
       align-items: start;
     }
 
@@ -356,51 +431,58 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-3);
     }
 
     .avatar-frame {
-      width: 144px;
-      height: 144px;
-      border-radius: 22px;
-      padding: 4px;
-      background: linear-gradient(135deg, rgba(255, 145, 105, 0.80), rgba(255, 82, 98, 0.60));
-      box-shadow: 0 10px 24px rgba(255, 82, 72, 0.22);
+      width: 140px;
+      height: 140px;
+      border-radius: var(--radius-lg);
+      padding: 3px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
     }
 
     .avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 18px;
+      border-radius: calc(var(--radius-lg) - 3px);
       display: block;
-      background: #241212;
+      background: var(--bg-elevated);
     }
 
     .scholar-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 600;
-      color: var(--amber);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 140, 105, 0.18);
-      border: 1px solid rgba(255, 165, 135, 0.36);
+      color: var(--accent-light);
+      padding: var(--space-1) 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
       text-align: center;
+    }
+
+    .biodata-col {
+      min-width: 0;
     }
 
     .biodata-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 16px;
-      margin-bottom: 16px;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
     }
 
     .bio-item {
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: rgba(255, 200, 180, 0.09);
-      border: 1px solid rgba(255, 175, 150, 0.20);
+      min-width: 0;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .bio-item.full {
@@ -409,220 +491,202 @@
 
     .bio-label {
       display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--text-dim);
       margin-bottom: 2px;
     }
 
     .bio-value {
+      display: block;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-main);
+      word-break: break-word;
     }
 
     .bio-desc {
       font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: var(--space-4);
       line-height: 1.65;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--space-2);
     }
 
-    /* Section Headings */
+    /* =========================================================
+       SECTION HEADINGS
+       ========================================================= */
     .section-title {
-      scroll-margin-top: 32px;
+      scroll-margin-top: var(--space-8);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 34px 0 14px;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin: var(--space-8) 0 var(--space-3);
     }
 
     .section-title h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--text-main);
     }
 
     .section-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--text-dim);
+      white-space: nowrap;
     }
 
-    /* Expandable Glass Cards */
+    /* =========================================================
+       WHOLE-CARD EXPANDABLE GLASS CARDS
+       ========================================================= */
     .stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--space-3);
     }
 
     .exp-card {
-      border-radius: 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 228, 218, 0.18);
-      transition: border-color 0.18s ease;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      cursor: pointer;
+      user-select: none;
+      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), box-shadow var(--ease-out);
     }
 
-    .exp-card:hover,
+    .exp-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-hover);
+    }
+
     .exp-card.open {
-      border-color: var(--card-border-hover);
+      border-color: var(--glass-border-hover);
     }
 
-    .exp-trigger {
-      width: 100%;
+    .exp-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
-      background: transparent;
-      border: none;
-      color: inherit;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
+      gap: var(--space-4);
+      padding: var(--space-5);
     }
 
     .exp-left-with-logo {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: var(--space-4);
+      min-width: 0;
     }
 
     .edu-logo {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       flex-shrink: 0;
-      background: transparent;
-      border: none;
-      padding: 0;
-      filter: drop-shadow(0 0 8px rgba(255, 225, 210, 0.30));
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .exp-left {
+      min-width: 0;
     }
 
     .exp-left h3 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 3px;
+      line-height: 1.35;
     }
 
     .exp-meta {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
     }
 
     .exp-badge {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: var(--space-2);
       padding: 2px 9px;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--amber);
-      background: rgba(255, 140, 105, 0.18);
-      border: 1px solid rgba(255, 168, 142, 0.30);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent-light);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
     }
 
-    /* Super-Glassy Interactive + Toggle Button */
-    .glass-toggle-icon {
-      position: relative;
-      overflow: hidden;
+    .exp-chevron-wrap {
       flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      border: 1px solid rgba(255, 200, 182, 0.50);
-      background: linear-gradient(135deg, rgba(255, 128, 88, 0.42) 0%, rgba(255, 78, 95, 0.32) 100%);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 245, 240, 0.62),
-        inset 0 -2px 4px rgba(255, 65, 85, 0.30),
-        0 6px 18px rgba(255, 82, 72, 0.22);
-      transition: transform 0.2s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      color: var(--accent-light);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      transition: border-color var(--ease-out), background var(--ease-out), color var(--ease-out);
     }
 
-    .glass-toggle-icon::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.36) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.45s ease;
-      pointer-events: none;
+    .exp-card:hover .exp-chevron-wrap,
+    .exp-card.open .exp-chevron-wrap {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
     }
 
-    .exp-trigger:hover .glass-toggle-icon,
-    .glass-toggle-icon:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 222, 210, 0.85);
-      background: linear-gradient(135deg, rgba(255, 128, 88, 0.62) 0%, rgba(255, 78, 95, 0.50) 100%);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 250, 245, 0.75),
-        inset 0 -2px 4px rgba(255, 65, 85, 0.35),
-        0 8px 22px rgba(255, 95, 78, 0.42);
+    .exp-chevron {
+      width: 16px;
+      height: 16px;
+      display: block;
+      transition: transform var(--ease-out);
     }
 
-    .exp-trigger:hover .glass-toggle-icon::after,
-    .glass-toggle-icon:hover::after {
-      transform: translateX(120%);
-    }
-
-    .exp-trigger:active .glass-toggle-icon {
-      transform: scale(0.95);
-    }
-
-    .exp-card.open .glass-toggle-icon {
-      transform: rotate(45deg);
-      background: linear-gradient(135deg, rgba(255, 128, 88, 0.62) 0%, rgba(255, 78, 95, 0.50) 100%);
-    }
-
-    .exp-card.open .exp-trigger:hover .glass-toggle-icon,
-    .exp-card.open .glass-toggle-icon:hover {
-      transform: translateY(-2px) rotate(45deg);
-      border-color: rgba(255, 222, 210, 0.85);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 250, 245, 0.75),
-        inset 0 -2px 4px rgba(255, 65, 85, 0.35),
-        0 8px 22px rgba(255, 95, 78, 0.42);
-    }
-
-    .exp-card.open .exp-trigger:active .glass-toggle-icon {
-      transform: scale(0.95) rotate(45deg);
+    .exp-card.open .exp-chevron {
+      transform: rotate(180deg);
     }
 
     .exp-body-wrap {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.24s ease;
+      opacity: 0;
+      transition: grid-template-rows var(--ease-out), opacity var(--ease-out);
     }
 
     .exp-card.open .exp-body-wrap {
       grid-template-rows: 1fr;
+      opacity: 1;
     }
 
     .exp-body {
       overflow: hidden;
+      min-height: 0;
     }
 
     .exp-inner {
-      padding: 14px 20px 18px;
-      border-top: 1px solid rgba(255, 175, 150, 0.18);
+      padding: var(--space-4) var(--space-5) var(--space-5);
+      border-top: 1px solid var(--glass-border);
       color: var(--text-muted);
       font-size: 0.92rem;
+      user-select: text;
     }
 
     .exp-inner ul {
@@ -632,90 +696,110 @@
       gap: 6px;
     }
 
-    /* Interactive Skills & Tech Pills */
+    .exp-inner strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .exp-desc {
+      margin-bottom: var(--space-3);
+    }
+
+    /* =========================================================
+       INTERACTIVE SKILLS & TECH PILLS
+       ========================================================= */
     .skills-box {
-      padding: 22px;
-      border-radius: 20px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 228, 218, 0.18);
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
     }
 
     .pill-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--space-2);
     }
 
     .skill-pill {
-      padding: 9px 15px;
-      border-radius: 12px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--text-muted);
       cursor: pointer;
-      border: 1px solid rgba(255, 185, 165, 0.36);
-      background: linear-gradient(135deg, rgba(255, 132, 95, 0.24), rgba(255, 82, 98, 0.18));
-      box-shadow: inset 0 1px 1px rgba(255, 245, 240, 0.42);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out);
     }
 
-    .skill-pill:hover,
+    .skill-pill:hover {
+      transform: translateY(-1px);
+      color: var(--text-main);
+      border-color: var(--glass-border-hover);
+      background: var(--glass-bg-hover);
+    }
+
     .skill-pill.active {
-      transform: translateY(-2px);
-      border-color: rgba(255, 220, 208, 0.78);
-      background: linear-gradient(135deg, rgba(255, 132, 95, 0.50), rgba(255, 82, 98, 0.40));
-      box-shadow:
-        inset 0 1px 1px rgba(255, 250, 245, 0.65),
-        0 6px 16px rgba(255, 82, 72, 0.24);
+      color: var(--accent-light);
+      border-color: var(--accent-border);
+      background: var(--accent-bg-strong);
     }
 
     .skill-detail {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255, 200, 180, 0.10);
-      border: 1px solid rgba(255, 175, 150, 0.26);
+      margin-top: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
     .skill-detail strong {
-      color: var(--amber);
+      color: var(--accent-light);
     }
 
-    /* Footer */
+    /* =========================================================
+       FOOTER & TOAST
+       ========================================================= */
     footer {
       margin-top: 44px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 168, 142, 0.22);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--glass-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--space-3);
       font-size: 0.85rem;
       color: var(--text-dim);
     }
 
-    /* Copy Toast */
     .toast {
       position: fixed;
       bottom: 22px;
       right: 22px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.86rem;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
       font-weight: 600;
-      color: #fff;
-      background: linear-gradient(135deg, rgba(255, 110, 75, 0.95), rgba(235, 65, 85, 0.95));
-      border: 1px solid rgba(255, 220, 210, 0.5);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      color: var(--accent-light);
+      background: var(--toast-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--accent-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity var(--ease-out), transform var(--ease-out);
+      z-index: 60;
     }
 
     .toast.show {
@@ -723,48 +807,114 @@
       transform: translateY(0);
     }
 
-    /* Responsive fallback for narrow / mobile screens */
+    /* =========================================================
+       RESPONSIVE BREAKPOINT (<= 860px)
+       ========================================================= */
     @media (max-width: 860px) {
       .repo-sidebar {
         position: sticky;
+        top: 0;
         width: 100%;
         height: auto;
         border-right: none;
-        border-bottom: 1px solid var(--card-border);
-        padding: 12px 16px;
-        gap: 10px;
+        border-bottom: 1px solid var(--glass-border);
+        padding: var(--space-3) var(--space-4);
+        gap: var(--space-2);
       }
-      .repo-branch-row, .files-label, .sidebar-footer, .tree-ext {
+
+      .repo-branch-row,
+      .files-label,
+      .sidebar-footer,
+      .tree-ext {
         display: none;
       }
+
       .repo-header {
-        padding: 8px 12px;
+        padding: var(--space-2) var(--space-3);
       }
+
       .repo-tree {
         flex-direction: row;
         overflow-x: auto;
         gap: 6px;
         padding-bottom: 2px;
+        scrollbar-width: none;
       }
+
+      .repo-tree::-webkit-scrollbar {
+        display: none;
+      }
+
       .tree-item {
         white-space: nowrap;
-        padding: 7px 12px;
+        flex-shrink: 0;
+        padding: 7px 11px;
+        font-size: 0.84rem;
       }
+
+      .tree-item:hover {
+        transform: none;
+      }
+
       .main-wrapper {
         margin-left: 0;
       }
+
       .container {
-        padding: 20px 16px 70px;
+        padding: var(--space-5) var(--space-4) 64px;
       }
-      .hero { scroll-margin-top: 112px; padding: 20px 18px; }
-      .section-title { scroll-margin-top: 112px; }
-      .affil-logo { height: 36px; }
-      .edu-logo { width: 40px; height: 40px; }
-      .about-inner { grid-template-columns: 1fr; }
-      .avatar-col { flex-direction: row; align-items: center; }
-      .avatar-frame { width: 92px; height: 92px; border-radius: 18px; }
-      .avatar-frame img { border-radius: 14px; }
-      .biodata-grid { grid-template-columns: 1fr; }
+
+      .hero {
+        scroll-margin-top: 112px;
+        padding: var(--space-5);
+      }
+
+      .section-title {
+        scroll-margin-top: 112px;
+      }
+
+      .affil-logo-badge {
+        height: 32px;
+        padding: 4px 8px;
+      }
+
+      .edu-logo {
+        width: 38px;
+        height: 38px;
+      }
+
+      .exp-header {
+        padding: var(--space-4);
+        gap: var(--space-3);
+      }
+
+      .exp-inner {
+        padding: var(--space-3) var(--space-4) var(--space-4);
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+
+      .avatar-col {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .avatar-frame {
+        width: 88px;
+        height: 88px;
+        border-radius: var(--radius-md);
+      }
+
+      .avatar-frame img {
+        border-radius: calc(var(--radius-md) - 3px);
+      }
+
+      .biodata-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -773,41 +923,40 @@
   <aside class="repo-sidebar" aria-label="Portfolio Navigation">
     <div class="repo-header">
       <a href="#about" class="repo-title-row" id="repoBrandLink">
-        <span>📁</span>
+        <span aria-hidden="true">📁</span>
         <span>sirajuddinhussien.github.io</span>
       </a>
       <div class="repo-branch-row">
         <span class="branch-pill">⎇ main</span>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-dim);">e-Portfolio</span>
+        <span class="repo-tag">e-Portfolio</span>
       </div>
     </div>
 
     <div class="files-label">Sections</div>
 
-    <!-- Add more sections anytime by duplicating a .tree-item link below -->
     <nav class="repo-tree" id="repoTree">
       <a href="#about" class="tree-item active" data-nav="about">
-        <span class="tree-icon">👤</span>
+        <span class="tree-icon" aria-hidden="true">👤</span>
         <span>About Me</span>
         <span class="tree-ext">.md</span>
       </a>
       <a href="#education" class="tree-item" data-nav="education">
-        <span class="tree-icon">🎓</span>
+        <span class="tree-icon" aria-hidden="true">🎓</span>
         <span>Education</span>
         <span class="tree-ext">.md</span>
       </a>
       <a href="#leadership" class="tree-item" data-nav="leadership">
-        <span class="tree-icon">💼</span>
+        <span class="tree-icon" aria-hidden="true">💼</span>
         <span>Leadership</span>
         <span class="tree-ext">.md</span>
       </a>
       <a href="#projects" class="tree-item" data-nav="projects">
-        <span class="tree-icon">🚀</span>
+        <span class="tree-icon" aria-hidden="true">🚀</span>
         <span>Coursework</span>
         <span class="tree-ext">.md</span>
       </a>
       <a href="#skills" class="tree-item" data-nav="skills">
-        <span class="tree-icon">🛠️</span>
+        <span class="tree-icon" aria-hidden="true">🛠️</span>
         <span>Skills</span>
         <span class="tree-ext">.json</span>
       </a>
@@ -822,22 +971,30 @@
   <!-- Main Scrollable Content -->
   <div class="main-wrapper">
     <div class="container">
-      <!-- Compact Hero + Expandable About Me -->
-      <section class="hero" id="about">
+      <!-- Header & Default-Expanded About Me Card -->
+      <section class="hero expanded" id="about">
         <div class="hero-compact">
           <div class="hero-title-group">
             <div class="hero-heading-row">
               <h1>Sirajuddin Portfolio</h1>
               <div class="hero-logos">
-                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
-                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
+                <span class="affil-logo-badge">
+                  <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
+                </span>
+                <span class="affil-logo-badge">
+                  <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
+                </span>
               </div>
             </div>
             <div class="hero-sub">Computer Science Student in UTM</div>
           </div>
-          <button type="button" class="glass-btn" id="aboutToggleBtn" aria-expanded="false">
-            <span id="aboutBtnLabel">About Me</span>
-            <span class="btn-arrow">▾</span>
+          <button type="button" class="glass-btn active" id="aboutToggleBtn" aria-expanded="true">
+            <span id="aboutBtnLabel">Hide Bio</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
           </button>
         </div>
 
@@ -884,9 +1041,9 @@
                 </p>
 
                 <div class="hero-actions">
-                  <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm">GitHub Profile ↗</a>
-                  <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm secondary">LinkedIn ↗</a>
-                  <button type="button" class="glass-btn sm secondary" id="copyEmailBtn">Copy Email</button>
+                  <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm link-accent">GitHub Profile ↗</a>
+                  <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm link-accent">LinkedIn ↗</a>
+                  <button type="button" class="glass-btn sm" id="copyEmailBtn">Copy Email</button>
                 </div>
               </div>
             </div>
@@ -894,14 +1051,14 @@
         </div>
       </section>
 
-      <!-- Education (All cards start closed; CGPA shown inside expanded view) -->
+      <!-- Education & Milestones -->
       <div class="section-title" id="education">
-        <h2>🎓 Education & Milestones</h2>
+        <h2>🎓 Education &amp; Milestones</h2>
         <span class="section-hint">Click to expand</span>
       </div>
       <div class="stack">
-        <article class="exp-card">
-          <button type="button" class="exp-trigger" aria-expanded="false">
+        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="exp-header">
             <div class="exp-left-with-logo">
               <img src="./assets/utmcircle.png" alt="UTM Logo" class="edu-logo" />
               <div class="exp-left">
@@ -910,8 +1067,12 @@
                 <span class="exp-badge">Oct 2026 – Present · Johor Bahru, Johor</span>
               </div>
             </div>
-            <span class="glass-toggle-icon">+</span>
-          </button>
+            <span class="exp-chevron-wrap" aria-hidden="true">
+              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
           <div class="exp-body-wrap">
             <div class="exp-body">
               <div class="exp-inner">
@@ -924,8 +1085,8 @@
           </div>
         </article>
 
-        <article class="exp-card">
-          <button type="button" class="exp-trigger" aria-expanded="false">
+        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="exp-header">
             <div class="exp-left-with-logo">
               <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" class="edu-logo" />
               <div class="exp-left">
@@ -934,8 +1095,12 @@
                 <span class="exp-badge">July 2025 – May 2026 · Kuala Nerang, Kedah</span>
               </div>
             </div>
-            <span class="glass-toggle-icon">+</span>
-          </button>
+            <span class="exp-chevron-wrap" aria-hidden="true">
+              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
           <div class="exp-body-wrap">
             <div class="exp-body">
               <div class="exp-inner">
@@ -948,8 +1113,8 @@
           </div>
         </article>
 
-        <article class="exp-card">
-          <button type="button" class="exp-trigger" aria-expanded="false">
+        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="exp-header">
             <div class="exp-left-with-logo">
               <img src="./assets/mrsm.png" alt="MRSM Arau Logo" class="edu-logo" />
               <div class="exp-left">
@@ -958,8 +1123,12 @@
                 <span class="exp-badge">May 2023 – Jan 2025 · Arau, Perlis</span>
               </div>
             </div>
-            <span class="glass-toggle-icon">+</span>
-          </button>
+            <span class="exp-chevron-wrap" aria-hidden="true">
+              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
           <div class="exp-body-wrap">
             <div class="exp-body">
               <div class="exp-inner">
@@ -975,19 +1144,23 @@
 
       <!-- Leadership & Involvement -->
       <div class="section-title" id="leadership">
-        <h2>💼 Leadership & Involvement</h2>
+        <h2>💼 Leadership &amp; Involvement</h2>
         <span class="section-hint">Click to expand</span>
       </div>
       <div class="stack">
-        <article class="exp-card">
-          <button type="button" class="exp-trigger" aria-expanded="false">
+        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="exp-header">
             <div class="exp-left">
               <h3>Vice President II — Badan Wakil Pelajar (Student Representative Council)</h3>
               <div class="exp-meta">MRSM Arau</div>
               <span class="exp-badge">2023 – 2024</span>
             </div>
-            <span class="glass-toggle-icon">+</span>
-          </button>
+            <span class="exp-chevron-wrap" aria-hidden="true">
+              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
           <div class="exp-body-wrap">
             <div class="exp-body">
               <div class="exp-inner">
@@ -999,15 +1172,19 @@
           </div>
         </article>
 
-        <article class="exp-card">
-          <button type="button" class="exp-trigger" aria-expanded="false">
+        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="exp-header">
             <div class="exp-left">
               <h3>Additional Mathematics Peer Mentor</h3>
               <div class="exp-meta">SPM 2024 Cohort · MRSM Arau</div>
               <span class="exp-badge">2024</span>
             </div>
-            <span class="glass-toggle-icon">+</span>
-          </button>
+            <span class="exp-chevron-wrap" aria-hidden="true">
+              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
           <div class="exp-body-wrap">
             <div class="exp-body">
               <div class="exp-inner">
@@ -1022,26 +1199,30 @@
 
       <!-- Coursework & Repositories -->
       <div class="section-title" id="projects">
-        <h2>🚀 Coursework & Repositories</h2>
+        <h2>🚀 Coursework &amp; Repositories</h2>
         <span class="section-hint">Click to expand</span>
       </div>
       <div class="stack">
-        <article class="exp-card open">
-          <button type="button" class="exp-trigger" aria-expanded="true">
+        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="exp-header">
             <div class="exp-left">
               <h3>SCST1133 Digital Tools — Data Engineering Ecosystem</h3>
               <div class="exp-meta">Universiti Teknologi Malaysia · Public Repository</div>
               <span class="exp-badge">GitHub · Year 1 Coursework</span>
             </div>
-            <span class="glass-toggle-icon">+</span>
-          </button>
+            <span class="exp-chevron-wrap" aria-hidden="true">
+              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
           <div class="exp-body-wrap">
             <div class="exp-body">
               <div class="exp-inner">
-                <p style="margin-bottom: 12px;">
+                <p class="exp-desc">
                   Hands-on assignments and digital tool workflows completed for SCST1133 Data Engineering Ecosystem at UTM.
                 </p>
-                <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="glass-btn sm">Open Repository ↗</a>
+                <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="glass-btn sm link-accent">Open Repository ↗</a>
               </div>
             </div>
           </div>
@@ -1050,7 +1231,7 @@
 
       <!-- Interactive Skills & Tools -->
       <div class="section-title" id="skills">
-        <h2>🛠️ Interactive Tech Stack & Skills</h2>
+        <h2>🛠️ Interactive Tech Stack &amp; Skills</h2>
         <span class="section-hint">Tap a pill to inspect</span>
       </div>
       <div class="skills-box">
@@ -1059,10 +1240,10 @@
           <button type="button" class="skill-pill" data-title="C++" data-desc="Core structured programming, algorithms, and problem-solving for Year 1 Computer Science coursework.">C++</button>
           <button type="button" class="skill-pill" data-title="Data Engineering" data-desc="Studying the end-to-end data lifecycle, storage architectures, and cloud data ecosystems.">Data Engineering</button>
           <button type="button" class="skill-pill" data-title="VS Code" data-desc="Primary code editor configured for C++, Python, Markdown documentation, and Git version control.">VS Code</button>
-          <button type="button" class="skill-pill" data-title="Deeds Simulator" data-desc="Designing, testing, and simulating digital logic circuits for Computer System & Organization labs.">Deeds Simulator</button>
-          <button type="button" class="skill-pill" data-title="Git & GitHub" data-desc="Managing coursework repositories, version history, GitHub Profile READMEs, and GitHub Pages deployments.">Git &amp; GitHub</button>
+          <button type="button" class="skill-pill" data-title="Deeds Simulator" data-desc="Designing, testing, and simulating digital logic circuits for Computer System &amp; Organization labs.">Deeds Simulator</button>
+          <button type="button" class="skill-pill" data-title="Git &amp; GitHub" data-desc="Managing coursework repositories, version history, GitHub Profile READMEs, and GitHub Pages deployments.">Git &amp; GitHub</button>
           <button type="button" class="skill-pill" data-title="Microsoft Office Suite" data-desc="Proficient in Excel for structured data analysis, Word for technical reports, and PowerPoint for clear visual decks.">Excel · Word · PowerPoint</button>
-          <button type="button" class="skill-pill" data-title="Presentation & Pitching" data-desc="Translating technical concepts and project proposals into structured, persuasive presentations.">Presentation &amp; Pitching</button>
+          <button type="button" class="skill-pill" data-title="Presentation &amp; Pitching" data-desc="Translating technical concepts and project proposals into structured, persuasive presentations.">Presentation &amp; Pitching</button>
         </div>
         <div class="skill-detail" id="skillDetail">
           <strong>Python:</strong> Writing clean scripts, practicing data manipulation, and building foundational data engineering workflows.
@@ -1076,49 +1257,52 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Copied sirajuddin07@graduate.utm.my</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied sirajuddin07@graduate.utm.my</div>
 
   <script>
-    // Expandable Hero "About Me" Drawer (connected directly to #about)
+    // Expandable Hero "About Me" Drawer (open by default on page load)
     const heroCard = document.getElementById('about');
     const aboutToggleBtn = document.getElementById('aboutToggleBtn');
     const aboutBtnLabel = document.getElementById('aboutBtnLabel');
 
     function setAboutExpanded(expand) {
-      if (!heroCard) return;
+      if (!heroCard || !aboutToggleBtn || !aboutBtnLabel) return;
       heroCard.classList.toggle('expanded', expand);
       aboutToggleBtn.classList.toggle('active', expand);
       aboutToggleBtn.setAttribute('aria-expanded', String(expand));
       aboutBtnLabel.textContent = expand ? 'Hide Bio' : 'About Me';
     }
 
+    setAboutExpanded(true);
+
     aboutToggleBtn.addEventListener('click', () => {
       setAboutExpanded(!heroCard.classList.contains('expanded'));
     });
 
-    // Smooth Scroll + Active State for Left Sidebar Links (No URL hash history entries)
+    // Smooth Scroll + Active State for Left Sidebar Links
     const treeItems = document.querySelectorAll('.tree-item');
 
     function scrollToSection(href, navKey) {
       const target = document.querySelector(href);
       if (!target) return;
 
-      treeItems.forEach(el => {
+      treeItems.forEach((el) => {
         el.classList.toggle('active', el.getAttribute('href') === href);
       });
 
       if (navKey === 'about') {
         setAboutExpanded(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        const isMobile = window.innerWidth <= 860;
-        const offset = isMobile ? 112 : 34;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        return;
       }
+
+      const isMobile = window.innerWidth <= 860;
+      const offset = isMobile ? 112 : 32;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
     }
 
-    treeItems.forEach(item => {
+    treeItems.forEach((item) => {
       item.addEventListener('click', (e) => {
         const href = item.getAttribute('href');
         if (!href || !href.startsWith('#')) return;
@@ -1129,35 +1313,49 @@
 
     document.getElementById('repoBrandLink').addEventListener('click', (e) => {
       e.preventDefault();
-      treeItems.forEach(el => {
-        el.classList.toggle('active', el.dataset.nav === 'about');
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToSection('#about', 'about');
     });
 
-    // Expandable glass cards
-    document.querySelectorAll('.exp-trigger').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.exp-card');
-        const isOpen = card.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(isOpen));
+    // Whole-card expandable cards (click + Enter/Space keyboard support)
+    function toggleExpCard(card) {
+      const isOpen = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    document.querySelectorAll('.exp-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        toggleExpCard(card);
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleExpCard(card);
+        }
       });
     });
 
     // Interactive skill pill inspector
+    const skillPills = document.querySelectorAll('.skill-pill');
     const detailBox = document.getElementById('skillDetail');
-    document.querySelectorAll('.skill-pill').forEach(pill => {
+
+    skillPills.forEach((pill) => {
       pill.addEventListener('click', () => {
-        document.querySelectorAll('.skill-pill').forEach(p => p.classList.remove('active'));
+        skillPills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-        detailBox.innerHTML = `<strong>${pill.dataset.title}:</strong> ${pill.dataset.desc}`;
+
+        const title = document.createElement('strong');
+        title.textContent = `${pill.dataset.title}: `;
+        detailBox.replaceChildren(title, document.createTextNode(pill.dataset.desc || ''));
       });
     });
 
     // One-click email copy
     const toast = document.getElementById('toast');
     document.getElementById('copyEmailBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText('sirajuddin07@graduate.utm.my');
+      navigator.clipboard.writeText('sirajuddin07@graduate.utm.my').catch(() => {});
       toast.classList.add('show');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
