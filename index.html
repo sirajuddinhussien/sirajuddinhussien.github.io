@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamad Sirajuddin Hussien | Data Engineering e-Portfolio</title>
+  <meta name="description" content="Personal e-Portfolio of Mohamad Sirajuddin Hussien Bin Alminraz — Year 1 Data Engineering Student at UTM & MARA IESP Scholar." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & WARM SUNSET GLASSMORPHISM TOKENS
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0F0908;
+      --bg-surface: rgba(255, 110, 85, 0.065);
+      --bg-surface-hover: rgba(255, 118, 92, 0.12);
+      --bg-button: linear-gradient(135deg, rgba(255, 123, 84, 0.22) 0%, rgba(255, 75, 92, 0.14) 100%);
+      --bg-button-hover: linear-gradient(135deg, rgba(255, 123, 84, 0.36) 0%, rgba(255, 75, 92, 0.26) 100%);
+      --accent-orange: #FF7B54;
+      --accent-coral: #FF5E4D;
+      --accent-soft-red: #FF4B5C;
+      --accent-amber: #FF9A62;
+      --text-primary: #FFF7F5;
+      --text-secondary: #D9C3BE;
+      --text-muted: #9E837D;
+      --border-glass-top: rgba(255, 224, 214, 0.28);
+      --border-glass-subtle: rgba(255, 130, 105, 0.18);
+      --shadow-glass: 0 18px 44px -10px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 235, 228, 0.24);
+      --shadow-btn: 0 8px 24px -4px rgba(255, 85, 75, 0.28), inset 0 1px 1px rgba(255, 240, 235, 0.35), inset 0 -1px 1px rgba(255, 75, 92, 0.2);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ==========================================================================
+       RESET & AMBIENT OBSIDIAN BACKDROP
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 94, 77, 0.14) 0%, transparent 55%),
+        var(--bg-obsidian);
+    }
+
+    /* Subtle noise grain overlay for tactile glass depth */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       ANIMATED AMBIENT GLOWING ORBS (Orange & Soft Coral-Red)
+       ========================================================================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.52;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      top: -110px;
+      left: -90px;
+      background: radial-gradient(circle, #FF7B54 0%, #FF4B5C 75%, transparent 100%);
+      animation: floatOrbOne 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 540px;
+      height: 540px;
+      top: 32%;
+      right: -140px;
+      background: radial-gradient(circle, #FF5E4D 0%, #C83246 75%, transparent 100%);
+      animation: floatOrbTwo 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 440px;
+      height: 440px;
+      bottom: -100px;
+      left: 18%;
+      background: radial-gradient(circle, #FF9A62 0%, #FF5E4D 75%, transparent 100%);
+      animation: floatOrbThree 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(70px, 60px) scale(1.12); }
+    }
+
+    @keyframes floatOrbTwo {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-80px, -50px) scale(0.95); }
+    }
+
+    @keyframes floatOrbThree {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(60px, -70px) scale(1.1); }
+    }
+
+    /* ==========================================================================
+       SUPER GLASSY SURFACE & INTERACTIVE BUTTON PRIMITIVES
+       ========================================================================== */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--border-glass-subtle);
+      border-top: 1px solid var(--border-glass-top);
+      border-left: 1px solid rgba(255, 224, 214, 0.2);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.35s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-panel:hover {
+      background: var(--bg-surface-hover);
+      border-color: rgba(255, 145, 118, 0.34);
+      border-top-color: rgba(255, 236, 228, 0.38);
+    }
+
+    /* Super Glassy Interactive Button with Specular Light-Sweep */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      background: var(--bg-button);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 145, 120, 0.3);
+      border-top: 1px solid rgba(255, 240, 235, 0.45);
+      border-left: 1px solid rgba(255, 240, 235, 0.28);
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    /* Top liquid-glass highlight sheen */
+    .glass-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 45%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Diagonal specular sweep on hover */
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 70%;
+      height: 200%;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 245, 240, 0.34) 50%,
+        transparent 80%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      background: var(--bg-button-hover);
+      border-color: rgba(255, 165, 140, 0.55);
+      border-top-color: rgba(255, 250, 248, 0.65);
+      box-shadow: 0 12px 32px -4px rgba(255, 94, 77, 0.42),
+                  inset 0 1px 2px rgba(255, 250, 248, 0.5);
+    }
+
+    .glass-btn:hover::after {
+      left: 160%;
+    }
+
+    .glass-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, rgba(255, 115, 76, 0.45) 0%, rgba(255, 75, 92, 0.38) 100%);
+      border-color: rgba(255, 175, 150, 0.5);
+    }
+
+    .glass-btn-primary:hover {
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.62) 0%, rgba(255, 75, 92, 0.52) 100%);
+    }
+
+    /* ==========================================================================
+       LAYOUT & STICKY GLASS NAVIGATION
+       ========================================================================== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      padding: 0 20px;
+      margin-bottom: 24px;
+    }
+
+    .navbar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(22, 12, 11, 0.68);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 135, 110, 0.22);
+      border-top: 1px solid rgba(255, 232, 224, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF9A62, #FF4B5C);
+      box-shadow: 0 0 12px #FF5E4D;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 110, 85, 0.14);
+      border-color: rgba(255, 150, 125, 0.25);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-card {
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 123, 84, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 105, 80, 0.14);
+      border: 1px solid rgba(255, 155, 130, 0.3);
+      border-top-color: rgba(255, 235, 228, 0.38);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #FFD7CE;
+      margin-bottom: 22px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF7B54;
+      box-shadow: 0 0 0 0 rgba(255, 123, 84, 0.7);
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(255, 123, 84, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(255, 123, 84, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 123, 84, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFE2DA 55%, #FF9A62 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 2vw, 1.22rem);
+      font-weight: 600;
+      color: #FFB29B;
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      max-width: 720px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       SECTION HEADERS & GLOBAL EXPAND CONTROLS
+       ========================================================================== */
+    .section {
+      padding: 26px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.25), rgba(255, 75, 92, 0.18));
+      border: 1px solid rgba(255, 175, 150, 0.35);
+      border-top-color: rgba(255, 240, 235, 0.45);
+      color: #FFB69E;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .section-title {
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .glass-mini-btn {
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      color: #FFD6CC;
+      background: rgba(255, 110, 85, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 155, 130, 0.26);
+      border-top-color: rgba(255, 235, 228, 0.36);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .glass-mini-btn:hover {
+      background: rgba(255, 110, 85, 0.24);
+      border-color: rgba(255, 175, 150, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       EXPANDABLE GLASSY ACCORDION CARDS (Education, Achievements, Projects)
+       ========================================================================== */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .accordion-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      transition: background 0.25s ease;
+    }
+
+    .accordion-trigger:hover {
+      background: rgba(255, 120, 95, 0.08);
+    }
+
+    .accordion-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .accordion-top-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .accordion-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .glass-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #FFE0D6;
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.26), rgba(255, 75, 92, 0.2));
+      border: 1px solid rgba(255, 165, 140, 0.34);
+      border-top-color: rgba(255, 240, 235, 0.42);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .accordion-sub {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Super Glassy Chevron Button Indicator */
+    .chevron-pill {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.24), rgba(255, 75, 92, 0.16));
+      border: 1px solid rgba(255, 165, 140, 0.34);
+      border-top-color: rgba(255, 245, 240, 0.48);
+      box-shadow: 0 4px 14px rgba(255, 85, 75, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      color: #FFD8CE;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .accordion-trigger:hover .chevron-pill {
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.42), rgba(255, 75, 92, 0.32));
+      box-shadow: 0 6px 20px rgba(255, 94, 77, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .accordion-card.is-open .chevron-pill {
+      transform: rotate(180deg);
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.5), rgba(255, 75, 92, 0.4));
+    }
+
+    .accordion-card.is-open {
+      border-color: rgba(255, 155, 125, 0.42);
+      background: rgba(255, 112, 86, 0.105);
+    }
+
+    /* Smooth CSS Grid Height Transition */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-card.is-open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      padding: 0 24px 22px;
+      border-top: 1px solid rgba(255, 145, 120, 0.16);
+      padding-top: 16px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .course-tag {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 165, 140, 0.22);
+      color: #FFE4DC;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE TECH STACK & TOOLS INSPECTOR
+       ========================================================================== */
+    .tech-panel {
+      padding: 28px;
+    }
+
+    .tech-pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    .tech-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 110, 85, 0.08);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 150, 125, 0.24);
+      border-top-color: rgba(255, 238, 232, 0.32);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tech-pill:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+      background: rgba(255, 120, 92, 0.18);
+      border-color: rgba(255, 165, 140, 0.45);
+    }
+
+    .tech-pill.active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(255, 123, 84, 0.46) 0%, rgba(255, 75, 92, 0.38) 100%);
+      border-color: rgba(255, 195, 175, 0.65);
+      border-top-color: rgba(255, 252, 250, 0.75);
+      box-shadow: 0 10px 26px -4px rgba(255, 94, 77, 0.48),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .tech-inspector-box {
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 115, 84, 0.13) 0%, rgba(255, 75, 92, 0.08) 100%);
+      border: 1px solid rgba(255, 165, 140, 0.3);
+      border-top-color: rgba(255, 240, 235, 0.4);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inspector-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #FFE4DC;
+    }
+
+    .inspector-category {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 94, 77, 0.22);
+      border: 1px solid rgba(255, 165, 140, 0.35);
+      color: #FFD6CC;
+    }
+
+    .inspector-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      margin-top: 34px;
+      padding-bottom: 44px;
+    }
+
+    .footer-card {
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       GLASSY TOAST NOTIFICATION (Copy Email Confirmation)
+       ========================================================================== */
+    .glass-toast {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(38, 18, 16, 0.88), rgba(56, 22, 20, 0.86));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 165, 140, 0.45);
+      border-top-color: rgba(255, 245, 240, 0.55);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 94, 77, 0.3);
+      color: #FFF7F5;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      pointer-events: none;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 720px) {
+      .navbar {
+        padding: 10px 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-card {
+        padding: 28px 22px;
+      }
+      .accordion-trigger {
+        padding: 18px 18px;
+      }
+      .accordion-content {
+        padding: 14px 18px 18px;
+      }
+      .tech-panel {
+        padding: 20px 18px;
+      }
+      .footer-card {
+        padding: 22px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .glass-toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glowing Warm Sunset Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Sticky Glass Navigation Bar -->
+  <div class="navbar-wrap" id="top">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <span class="nav-dot"></span>
+        <span>Sirajuddin Hussien</span>
+      </a>
+      <div class="nav-links">
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#leadership" class="nav-link">Leadership &amp; Awards</a>
+        <a href="#tech-stack" class="nav-link">Tech Stack</a>
+        <a href="#coursework" class="nav-link">Coursework</a>
+      </div>
+      <button type="button" class="glass-mini-btn" id="navCopyEmailBtn" aria-label="Copy Email Address">
+        Copy Email
+      </button>
+    </nav>
+  </div>
+
+  <main class="container">
+
+    <!-- ====================================================================
+         1. HERO SECTION
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="glass-panel hero-card">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>MARA IESP Scholar · UTM Johor Bahru, Malaysia</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">Mohamad Sirajuddin Hussien Bin Alminraz</h1>
+
+        <p class="hero-subtitle">
+          Year 1 Bachelor of Computer Science (Data Engineering) with Honours @ Universiti Teknologi Malaysia (UTM)
+        </p>
+
+        <p class="hero-bio">
+          Aspiring Data Engineer &amp; AI enthusiast building a strong foundation in programming, data engineering ecosystems, and cloud computing.
+        </p>
+
+        <div class="hero-actions">
+          <!-- Explore Journey CTA -->
+          <a href="#education" class="glass-btn glass-btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="8 12 12 16 16 12"></polyline>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+            </svg>
+            <span>Explore Journey</span>
+          </a>
+
+          <!-- GitHub Link -->
+          <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener noreferrer" class="glass-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- LinkedIn Link -->
+          <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener noreferrer" class="glass-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- One-Click Copy Email Button -->
+          <button type="button" class="glass-btn" id="heroCopyEmailBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Email</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. EXPANDABLE EDUCATION TIMELINE
+         ==================================================================== -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </span>
+          <h2 id="education-heading" class="section-title">Education Timeline</h2>
+        </div>
+        <button type="button" class="glass-mini-btn" data-toggle-group="education">Expand All</button>
+      </div>
+
+      <div class="accordion-stack" data-group="education">
+        <!-- UTM -->
+        <article class="glass-panel accordion-card is-open">
+          <button type="button" class="accordion-trigger" aria-expanded="true">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">Universiti Teknologi Malaysia (UTM)</h3>
+                <span class="glass-badge">Oct 2026 – Present</span>
+              </div>
+              <p class="accordion-sub">Bachelor of Computer Science (Data Engineering) with Honours · Johor Bahru, Malaysia</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Pursuing an undergraduate honours degree focused on end-to-end data pipelines, scalable storage architectures, and intelligent software systems. Core Year 1 coursework includes:</p>
+                <div class="course-tags">
+                  <span class="course-tag">SCST1133 Data Engineering Ecosystem</span>
+                  <span class="course-tag">Fundamental Programming Concepts (C++)</span>
+                  <span class="course-tag">Computer System &amp; Organization (Deeds Simulator)</span>
+                  <span class="course-tag">Discrete Structure</span>
+                  <span class="course-tag">Introduction to Cloud Computing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kolej MARA Kuala Nerang -->
+        <article class="glass-panel accordion-card">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">Kolej MARA Kuala Nerang</h3>
+                <span class="glass-badge">Jul 2025 – May 2026</span>
+                <span class="glass-badge">CGPA: 4.00</span>
+              </div>
+              <p class="accordion-sub">Foundation Program</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Graduated with a perfect <strong>4.00 CGPA</strong>, mastering calculus, differential equations, discrete mathematics, and foundational programming in preparation for Computer Science and Data Engineering.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MRSM Arau -->
+        <article class="glass-panel accordion-card">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">MRSM Arau</h3>
+                <span class="glass-badge">May 2023 – Jan 2025</span>
+                <span class="glass-badge">SPM: 6A+ 3A · CGPA: 3.89</span>
+              </div>
+              <p class="accordion-sub">Secondary Education</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Maintained a strong academic track record in STEM and Additional Mathematics (<strong>SPM: 6A+ 3A</strong>, <strong>CGPA: 3.89</strong>) alongside active student council leadership and peer mentoring.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. EXPANDABLE LEADERSHIP, SCHOLARSHIPS & ACHIEVEMENTS
+         ==================================================================== -->
+    <section id="leadership" class="section" aria-labelledby="leadership-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+          </span>
+          <h2 id="leadership-heading" class="section-title">Leadership, Scholarships &amp; Achievements</h2>
+        </div>
+        <button type="button" class="glass-mini-btn" data-toggle-group="leadership">Expand All</button>
+      </div>
+
+      <div class="accordion-stack" data-group="leadership">
+        <!-- MARA IESP Scholar -->
+        <article class="glass-panel accordion-card is-open">
+          <button type="button" class="accordion-trigger" aria-expanded="true">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">Scholar — IPMA Excellent Students Program (IESP)</h3>
+                <span class="glass-badge">Oct 2026 – Present</span>
+              </div>
+              <p class="accordion-sub">Majlis Amanah Rakyat (MARA)</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Sponsored undergraduate scholar under Majlis Amanah Rakyat (MARA) pursuing the Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vice President II BWP -->
+        <article class="glass-panel accordion-card">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">Vice President II — Badan Wakil Pelajar (Student Representative Council)</h3>
+                <span class="glass-badge">2023 – 2024</span>
+              </div>
+              <p class="accordion-sub">MRSM Arau</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Led student governance initiatives, represented the student body in administrative discussions, and coordinated campus-wide student welfare and development programs.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Peer Mentor Add Maths -->
+        <article class="glass-panel accordion-card">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">Peer Mentor (Additional Mathematics)</h3>
+                <span class="glass-badge">2024</span>
+              </div>
+              <p class="accordion-sub">SPM 2024 Cohort · MRSM Arau</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Guided and mentored fellow students in mastering Additional Mathematics concepts, breaking down complex topics, and practicing structured exam problem-solving strategies.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- National Math Competitions -->
+        <article class="glass-panel accordion-card">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">National Mathematics Competitions</h3>
+                <span class="glass-badge">2025 – 2026</span>
+              </div>
+              <p class="accordion-sub">Kangaroo Maths 2026 &amp; IMONST 2025 Participant</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Competed in the <strong>International Mathematical Olympiad National Selection Test (IMONST) 2025</strong> and <strong>Kangaroo Maths 2026</strong>, applying rigorous logical deduction and analytical problem-solving.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. INTERACTIVE TECH STACK, LANGUAGES & TOOLS
+         ==================================================================== -->
+    <section id="tech-stack" class="section" aria-labelledby="tech-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <h2 id="tech-heading" class="section-title">Tech Stack, Tools &amp; Core Domains</h2>
+        </div>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">Click any glassy badge to inspect</span>
+      </div>
+
+      <div class="glass-panel tech-panel">
+        <div class="tech-pills-grid" role="tablist" aria-label="Tech Stack and Tools">
+          <button type="button" class="tech-pill active" role="tab" aria-selected="true"
+                  data-title="Python"
+                  data-category="Programming Language"
+                  data-desc="Used for data engineering scripts, workflow automation, and algorithmic problem solving across foundational data tasks.">
+            Python
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="C++"
+                  data-category="Programming Language"
+                  data-desc="Applied in Fundamental Programming Concepts coursework to master structured programming, control flow, functions, and algorithms.">
+            C++
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="VS Code"
+                  data-category="Development Environment"
+                  data-desc="Primary code editor and development environment for writing, debugging, and organizing C++, Python, and web projects.">
+            VS Code
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Deeds Simulator"
+                  data-category="Digital Logic & Hardware Simulation"
+                  data-desc="Digital electronics and logic circuit simulation tool used in Computer System &amp; Organization to design, test, and verify combinational and sequential circuits.">
+            Deeds Simulator
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Git &amp; GitHub"
+                  data-category="Version Control &amp; Collaboration"
+                  data-desc="Version control, repository management, Markdown documentation, and hosting coursework plus this live e-portfolio on GitHub Pages.">
+            Git &amp; GitHub
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Microsoft Excel, Word &amp; PowerPoint"
+                  data-category="Productivity &amp; Reporting Suite"
+                  data-desc="Used for structured tabular data analysis in Excel, technical documentation in Word, and clear visual pitching and presentations in PowerPoint.">
+            MS Excel, Word &amp; PowerPoint
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Data Engineering"
+                  data-category="Core Domain"
+                  data-desc="Exploring the end-to-end data engineering lifecycle—from data collection and storage architectures to processing pipelines and cloud infrastructure.">
+            Data Engineering
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Presentation &amp; Pitching"
+                  data-category="Core Domain"
+                  data-desc="Communicating technical ideas, project architectures, and analytical insights clearly to academic and non-technical audiences.">
+            Presentation &amp; Pitching
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Problem Solving"
+                  data-category="Core Domain"
+                  data-desc="Analytical decomposition honed through national mathematics competitions (IMONST, Kangaroo Maths) and structured software design.">
+            Problem Solving
+          </button>
+
+          <button type="button" class="tech-pill" role="tab" aria-selected="false"
+                  data-title="Leadership &amp; Mentoring"
+                  data-category="Core Domain"
+                  data-desc="Experience leading student governance as Student Representative Council Vice President II and mentoring peers in Additional Mathematics.">
+            Leadership &amp; Mentoring
+          </button>
+        </div>
+
+        <div class="tech-inspector-box" id="techInspector" role="tabpanel">
+          <div class="inspector-header">
+            <span class="inspector-title" id="inspectorTitle">Python</span>
+            <span class="inspector-category" id="inspectorCategory">Programming Language</span>
+          </div>
+          <p class="inspector-desc" id="inspectorDesc">
+            Used for data engineering scripts, workflow automation, and algorithmic problem solving across foundational data tasks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. COURSEWORK & REPOSITORIES SHOWCASE
+         ==================================================================== -->
+    <section id="coursework" class="section" aria-labelledby="coursework-heading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <h2 id="coursework-heading" class="section-title">Coursework &amp; Repositories</h2>
+        </div>
+        <button type="button" class="glass-mini-btn" data-toggle-group="coursework">Expand All</button>
+      </div>
+
+      <div class="accordion-stack" data-group="coursework">
+        <!-- SCST1133 Digital Tools -->
+        <article class="glass-panel accordion-card is-open">
+          <button type="button" class="accordion-trigger" aria-expanded="true">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">SCST1133 Digital Tools (UTM Data Engineering Ecosystem)</h3>
+                <span class="glass-badge">Active Repository</span>
+              </div>
+              <p class="accordion-sub">Digital tools, data workflows, and ecosystem coursework exercises</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p style="margin-bottom: 16px;">
+                  Coursework repository documenting digital tools, data lifecycle workflows, and ecosystem exercises for <strong>SCST1133 Data Engineering Ecosystem</strong> at Universiti Teknologi Malaysia.
+                </p>
+                <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener noreferrer" class="glass-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>Open Repository on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Year 1 Programming & Digital Logic Labs -->
+        <article class="glass-panel accordion-card">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-main">
+              <div class="accordion-top-row">
+                <h3 class="accordion-heading">Year 1 Programming &amp; Digital Logic Labs</h3>
+                <span class="glass-badge">In Progress</span>
+                <span class="glass-badge">Upcoming Data &amp; AI Pipelines</span>
+              </div>
+              <p class="accordion-sub">Foundational C++ exercises &amp; Deeds Simulator digital circuit designs</p>
+            </div>
+            <span class="chevron-pill" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <p>Hands-on laboratory exercises building structured C++ programs and simulating digital logic gates, flip-flops, and combinational circuits in Deeds Simulator—laying the groundwork for upcoming Data &amp; AI pipeline projects.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. FOOTER
+         ==================================================================== -->
+    <footer class="footer">
+      <div class="glass-panel footer-card">
+        <div class="footer-info">
+          <span class="footer-name">Mohamad Sirajuddin Hussien Bin Alminraz</span>
+          <span class="footer-note">Learning, building, and improving — one step at a time. · Johor Bahru, Malaysia</span>
+        </div>
+
+        <div class="footer-actions">
+          <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener noreferrer" class="glass-mini-btn" style="text-decoration: none;">GitHub</a>
+          <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener noreferrer" class="glass-mini-btn" style="text-decoration: none;">LinkedIn</a>
+          <a href="mailto:sirajuddin07@graduate.utm.my" class="glass-mini-btn" style="text-decoration: none;">Email</a>
+          <a href="#top" class="glass-btn" style="padding: 9px 18px; font-size: 0.85rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span>Back to Top</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Animated Glass Toast Notification -->
+  <div class="glass-toast" id="glassToast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span>Copied: sirajuddin07@graduate.utm.my</span>
+  </div>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const EMAIL_ADDRESS = 'sirajuddin07@graduate.utm.my';
+
+      /* --------------------------------------------------------------------
+         1. Expandable Glassy Accordion Cards & Group Expand/Collapse All
+         -------------------------------------------------------------------- */
+      const triggers = document.querySelectorAll('.accordion-trigger');
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const card = trigger.closest('.accordion-card');
+          const isOpen = card.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+          updateGroupButtonLabel(card.closest('.accordion-stack'));
+        });
+      });
+
+      function updateGroupButtonLabel(stack) {
+        if (!stack) return;
+        const groupName = stack.getAttribute('data-group');
+        const toggleBtn = document.querySelector(`[data-toggle-group="${groupName}"]`);
+        if (!toggleBtn) return;
+
+        const cards = Array.from(stack.querySelectorAll('.accordion-card'));
+        const allOpen = cards.every((c) => c.classList.contains('is-open'));
+        toggleBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+      }
+
+      document.querySelectorAll('[data-toggle-group]').forEach((btn) => {
+        const groupName = btn.getAttribute('data-toggle-group');
+        const stack = document.querySelector(`.accordion-stack[data-group="${groupName}"]`);
+        updateGroupButtonLabel(stack);
+
+        btn.addEventListener('click', () => {
+          if (!stack) return;
+          const cards = Array.from(stack.querySelectorAll('.accordion-card'));
+          const shouldExpand = !cards.every((c) => c.classList.contains('is-open'));
+
+          cards.forEach((card) => {
+            card.classList.toggle('is-open', shouldExpand);
+            const trigger = card.querySelector('.accordion-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', String(shouldExpand));
+          });
+
+          btn.textContent = shouldExpand ? 'Collapse All' : 'Expand All';
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         2. Interactive Tech Stack & Tools Glassy Pills Inspector
+         -------------------------------------------------------------------- */
+      const techPills = document.querySelectorAll('.tech-pill');
+      const inspectorTitle = document.getElementById('inspectorTitle');
+      const inspectorCategory = document.getElementById('inspectorCategory');
+      const inspectorDesc = document.getElementById('inspectorDesc');
+      const techInspector = document.getElementById('techInspector');
+
+      techPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          techPills.forEach((p) => {
+            p.classList.remove('active');
+            p.setAttribute('aria-selected', 'false');
+          });
+
+          pill.classList.add('active');
+          pill.setAttribute('aria-selected', 'true');
+
+          // Subtle glass refresh transition
+          techInspector.style.opacity = '0.55';
+          techInspector.style.transform = 'translateY(3px)';
+
+          setTimeout(() => {
+            inspectorTitle.textContent = pill.getAttribute('data-title');
+            inspectorCategory.textContent = pill.getAttribute('data-category');
+            inspectorDesc.textContent = pill.getAttribute('data-desc');
+            techInspector.style.opacity = '1';
+            techInspector.style.transform = 'translateY(0)';
+          }, 120);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         3. One-Click Copy Email with Glass Toast Notification
+         -------------------------------------------------------------------- */
+      const toast = document.getElementById('glassToast');
+      let toastTimeout;
+
+      function copyEmailToClipboard() {
+        // Fallback-safe copy using temporary textarea + execCommand
+        const tempInput = document.createElement('textarea');
+        tempInput.value = EMAIL_ADDRESS;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL_ADDRESS).catch(() => {});
+          }
+        }
+
+        document.body.removeChild(tempInput);
+
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      document.getElementById('heroCopyEmailBtn')?.addEventListener('click', copyEmailToClipboard);
+      document.getElementById('navCopyEmailBtn')?.addEventListener('click', copyEmailToClipboard);
+    });
+  </script>
+</body>
+</html>
