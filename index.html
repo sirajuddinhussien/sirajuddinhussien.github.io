@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #0d0707;
-      --card-bg: linear-gradient(155deg, rgba(42, 19, 18, 0.88) 0%, rgba(22, 11, 12, 0.94) 100%);
-      --card-border: rgba(255, 132, 102, 0.20);
-      --card-border-hover: rgba(255, 132, 102, 0.45);
+      --bg-base: #160b0b;
+      --card-bg: linear-gradient(155deg, rgba(116, 62, 56, 0.68) 0%, rgba(74, 37, 37, 0.78) 100%);
+      --card-border: rgba(255, 168, 142, 0.30);
+      --card-border-hover: rgba(255, 185, 160, 0.55);
       --orange: #ff7b54;
       --coral: #ff4b5c;
-      --amber: #ffb26b;
-      --text-main: #fff5f2;
-      --text-muted: #cbb2ad;
-      --text-dim: #947a75;
+      --amber: #ffc085;
+      --text-main: #fff7f5;
+      --text-muted: #ebd3ce;
+      --text-dim: #bfa19b;
     }
 
     * {
@@ -31,8 +31,8 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(255, 107, 74, 0.22), transparent 65%),
-        radial-gradient(ellipse 60% 40% at 90% 35%, rgba(255, 75, 92, 0.12), transparent 60%);
+        radial-gradient(ellipse 85% 50% at 50% -5%, rgba(255, 118, 84, 0.28), transparent 68%),
+        radial-gradient(ellipse 65% 45% at 90% 35%, rgba(255, 85, 98, 0.16), transparent 62%);
       background-repeat: no-repeat;
       color: var(--text-main);
       line-height: 1.6;
@@ -53,8 +53,9 @@
       padding: 12px 18px;
       margin-bottom: 28px;
       border-radius: 16px;
-      background: rgba(28, 13, 13, 0.92);
+      background: linear-gradient(155deg, rgba(108, 56, 51, 0.72) 0%, rgba(70, 35, 35, 0.82) 100%);
       border: 1px solid var(--card-border);
+      box-shadow: inset 0 1px 0 rgba(255, 225, 215, 0.20);
     }
 
     .brand {
@@ -87,12 +88,12 @@
       text-decoration: none;
       cursor: pointer;
       overflow: hidden;
-      border: 1px solid rgba(255, 185, 165, 0.45);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.36) 0%, rgba(255, 75, 92, 0.26) 100%);
+      border: 1px solid rgba(255, 200, 182, 0.50);
+      background: linear-gradient(135deg, rgba(255, 128, 88, 0.42) 0%, rgba(255, 78, 95, 0.32) 100%);
       box-shadow:
-        inset 0 1px 1px rgba(255, 240, 235, 0.58),
+        inset 0 1px 1px rgba(255, 245, 240, 0.62),
         inset 0 -2px 4px rgba(255, 65, 85, 0.30),
-        0 6px 18px rgba(255, 82, 72, 0.20);
+        0 6px 18px rgba(255, 82, 72, 0.22);
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -100,7 +101,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.30) 50%, transparent 75%);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
       transform: translateX(-120%);
       transition: transform 0.45s ease;
       pointer-events: none;
@@ -108,8 +109,8 @@
 
     .glass-btn:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 215, 200, 0.78);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.52) 0%, rgba(255, 75, 92, 0.40) 100%);
+      border-color: rgba(255, 222, 210, 0.82);
+      background: linear-gradient(135deg, rgba(255, 128, 88, 0.58) 0%, rgba(255, 78, 95, 0.46) 100%);
     }
 
     .glass-btn:hover::after {
@@ -127,11 +128,11 @@
     }
 
     .glass-btn.secondary {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 110, 90, 0.12) 100%);
-      border-color: rgba(255, 160, 140, 0.28);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 120, 98, 0.16) 100%);
+      border-color: rgba(255, 180, 160, 0.35);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.32),
-        0 4px 12px rgba(0, 0, 0, 0.25);
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        0 4px 12px rgba(0, 0, 0, 0.22);
     }
 
     .btn-arrow {
@@ -145,11 +146,11 @@
 
     /* Compact Expandable Hero Card */
     .hero {
-      padding: 24px 26px;
+      padding: 26px 28px;
       border-radius: 22px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 215, 200, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 228, 218, 0.22);
       margin-bottom: 28px;
       transition: border-color 0.2s ease;
     }
@@ -169,7 +170,7 @@
     .hero-heading-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -178,34 +179,34 @@
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.02em;
-      background: linear-gradient(95deg, #ffffff 15%, #ffbe9d 65%, #ff7582 100%);
+      background: linear-gradient(95deg, #ffffff 15%, #ffc5a6 65%, #ff828e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Transparent Blended Affiliation Logos (No Background) */
+    /* Larger Transparent Blended Affiliation Logos */
     .hero-logos {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
 
     .affil-logo {
-      height: 34px;
+      height: 46px;
       width: auto;
       object-fit: contain;
       display: block;
       background: transparent;
       border: none;
       padding: 0;
-      filter: drop-shadow(0 2px 8px rgba(255, 175, 145, 0.24));
+      filter: drop-shadow(0 0 10px rgba(255, 225, 210, 0.35));
     }
 
     .hero-sub {
       font-size: 1rem;
       font-weight: 600;
       color: var(--amber);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     /* Slide-down About Me Biodata Drawer */
@@ -226,7 +227,7 @@
     .about-inner {
       margin-top: 22px;
       padding-top: 22px;
-      border-top: 1px solid rgba(255, 132, 102, 0.18);
+      border-top: 1px solid rgba(255, 175, 150, 0.24);
       display: grid;
       grid-template-columns: 150px 1fr;
       gap: 24px;
@@ -245,7 +246,7 @@
       height: 144px;
       border-radius: 22px;
       padding: 4px;
-      background: linear-gradient(135deg, rgba(255, 135, 95, 0.75), rgba(255, 75, 92, 0.55));
+      background: linear-gradient(135deg, rgba(255, 145, 105, 0.80), rgba(255, 82, 98, 0.60));
       box-shadow: 0 10px 24px rgba(255, 82, 72, 0.22);
     }
 
@@ -255,7 +256,7 @@
       object-fit: cover;
       border-radius: 18px;
       display: block;
-      background: #1a0d0d;
+      background: #241212;
     }
 
     .scholar-tag {
@@ -265,8 +266,8 @@
       color: var(--amber);
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 123, 84, 0.14);
-      border: 1px solid rgba(255, 145, 110, 0.30);
+      background: rgba(255, 140, 105, 0.18);
+      border: 1px solid rgba(255, 165, 135, 0.36);
       text-align: center;
     }
 
@@ -280,8 +281,8 @@
     .bio-item {
       padding: 10px 13px;
       border-radius: 12px;
-      background: rgba(255, 115, 90, 0.06);
-      border: 1px solid rgba(255, 132, 102, 0.14);
+      background: rgba(255, 200, 180, 0.09);
+      border: 1px solid rgba(255, 175, 150, 0.20);
     }
 
     .bio-item.full {
@@ -348,7 +349,7 @@
       border-radius: 18px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 215, 200, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 228, 218, 0.18);
       transition: border-color 0.18s ease;
     }
 
@@ -392,8 +393,8 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       color: var(--amber);
-      background: rgba(255, 123, 84, 0.14);
-      border: 1px solid rgba(255, 132, 102, 0.25);
+      background: rgba(255, 140, 105, 0.18);
+      border: 1px solid rgba(255, 168, 142, 0.30);
     }
 
     .glass-toggle-icon {
@@ -406,15 +407,15 @@
       font-size: 1.1rem;
       font-weight: 700;
       color: #fff;
-      border: 1px solid rgba(255, 185, 165, 0.42);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.34), rgba(255, 75, 92, 0.24));
-      box-shadow: inset 0 1px 1px rgba(255, 245, 240, 0.55);
+      border: 1px solid rgba(255, 200, 182, 0.48);
+      background: linear-gradient(135deg, rgba(255, 128, 88, 0.40), rgba(255, 78, 95, 0.30));
+      box-shadow: inset 0 1px 1px rgba(255, 245, 240, 0.58);
       transition: transform 0.22s ease, background 0.22s ease;
     }
 
     .exp-card.open .glass-toggle-icon {
       transform: rotate(45deg);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.55), rgba(255, 75, 92, 0.45));
+      background: linear-gradient(135deg, rgba(255, 128, 88, 0.62), rgba(255, 78, 95, 0.50));
     }
 
     .exp-body-wrap {
@@ -433,7 +434,7 @@
 
     .exp-inner {
       padding: 14px 20px 18px;
-      border-top: 1px solid rgba(255, 132, 102, 0.12);
+      border-top: 1px solid rgba(255, 175, 150, 0.18);
       color: var(--text-muted);
       font-size: 0.92rem;
     }
@@ -451,7 +452,7 @@
       border-radius: 20px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 215, 200, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 228, 218, 0.18);
     }
 
     .pill-grid {
@@ -468,28 +469,28 @@
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
-      border: 1px solid rgba(255, 170, 150, 0.30);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.18), rgba(255, 75, 92, 0.12));
-      box-shadow: inset 0 1px 1px rgba(255, 240, 235, 0.35);
+      border: 1px solid rgba(255, 185, 165, 0.36);
+      background: linear-gradient(135deg, rgba(255, 132, 95, 0.24), rgba(255, 82, 98, 0.18));
+      box-shadow: inset 0 1px 1px rgba(255, 245, 240, 0.42);
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .skill-pill:hover,
     .skill-pill.active {
       transform: translateY(-2px);
-      border-color: rgba(255, 210, 195, 0.72);
-      background: linear-gradient(135deg, rgba(255, 123, 84, 0.44), rgba(255, 75, 92, 0.34));
+      border-color: rgba(255, 220, 208, 0.78);
+      background: linear-gradient(135deg, rgba(255, 132, 95, 0.50), rgba(255, 82, 98, 0.40));
       box-shadow:
-        inset 0 1px 1px rgba(255, 250, 245, 0.6),
-        0 6px 16px rgba(255, 82, 72, 0.22);
+        inset 0 1px 1px rgba(255, 250, 245, 0.65),
+        0 6px 16px rgba(255, 82, 72, 0.24);
     }
 
     .skill-detail {
       margin-top: 16px;
       padding: 14px 16px;
       border-radius: 12px;
-      background: rgba(255, 110, 85, 0.08);
-      border: 1px solid rgba(255, 145, 115, 0.24);
+      background: rgba(255, 200, 180, 0.10);
+      border: 1px solid rgba(255, 175, 150, 0.26);
       font-size: 0.9rem;
       color: var(--text-muted);
     }
@@ -502,7 +503,7 @@
     footer {
       margin-top: 44px;
       padding-top: 22px;
-      border-top: 1px solid rgba(255, 132, 102, 0.16);
+      border-top: 1px solid rgba(255, 168, 142, 0.22);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -539,7 +540,7 @@
     @media (max-width: 680px) {
       .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
       .hero { padding: 20px 18px; }
-      .affil-logo { height: 28px; }
+      .affil-logo { height: 36px; }
       .about-inner { grid-template-columns: 1fr; }
       .avatar-col { flex-direction: row; align-items: center; }
       .avatar-frame { width: 92px; height: 92px; border-radius: 18px; }
