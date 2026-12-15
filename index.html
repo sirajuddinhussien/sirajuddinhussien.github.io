@@ -9,41 +9,56 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Palette: Near-black, crisp white, and light-blue highlights */
-      --bg-base: #09090b;
-      --bg-elevated: #111114;
-      --bg-glow-top: rgba(56, 189, 248, 0.08);
-      --bg-glow-side: rgba(125, 211, 252, 0.04);
-      --sidebar-bg: rgba(12, 12, 15, 0.86);
+      /* Light theme palette: Crisp white/light-grey, near-black text, light-blue accents */
+      --bg-base: #f5f7fa;
+      --bg-top: #ffffff;
+      --bg-elevated: #ffffff;
+      --bg-glow-top: rgba(56, 189, 248, 0.14);
+      --bg-glow-side: rgba(125, 211, 252, 0.10);
+      --sidebar-bg: rgba(255, 255, 255, 0.78);
 
-      /* Glassmorphism surfaces & borders */
-      --glass-bg: rgba(255, 255, 255, 0.035);
-      --glass-bg-hover: rgba(255, 255, 255, 0.06);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.045);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-border-hover: rgba(56, 189, 248, 0.45);
-      --glass-highlight: rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-      --glass-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 24px rgba(56, 189, 248, 0.10);
+      /* Light glassmorphism surfaces & borders */
+      --glass-bg: rgba(255, 255, 255, 0.70);
+      --glass-bg-hover: rgba(255, 255, 255, 0.88);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --glass-border-hover: rgba(56, 189, 248, 0.65);
+      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --glass-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.09), 0 0 22px rgba(56, 189, 248, 0.22);
       --glass-blur: blur(14px);
-      --logo-badge-bg: rgba(255, 255, 255, 0.92);
-      --logo-badge-border: rgba(255, 255, 255, 0.28);
 
       /* Typography colours (WCAG AA+) */
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-dim: #94a3b8;
+      --text-main: #0a0a0a;
+      --text-muted: #444444;
+      --text-dim: #57606a;
 
-      /* Accent: Light blue (active nav, hover borders, tags/date pills, links, chevrons) */
+      /* Accent: Light blue for fills/borders/glows; darker sky blue for WCAG AA text/links/icons */
       --accent: #38bdf8;
       --accent-light: #7dd3fc;
-      --accent-bg: rgba(56, 189, 248, 0.12);
-      --accent-bg-strong: rgba(56, 189, 248, 0.20);
-      --accent-border: rgba(56, 189, 248, 0.36);
+      --accent-text: #0369a1;
+      --accent-icon: #0284c7;
+      --icon-muted: #6b7280;
+      --section-icon-bg: rgba(56, 189, 248, 0.12);
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --accent-bg-strong: rgba(56, 189, 248, 0.22);
+      --accent-border: rgba(56, 189, 248, 0.50);
+      --accent-glow: 0 8px 22px rgba(56, 189, 248, 0.28);
 
-      /* Toast & focus */
-      --toast-bg: rgba(17, 17, 20, 0.94);
-      --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+      /* Buttons (Primary: black fill/white text; Secondary: white fill/light-blue border) */
+      --btn-primary-bg: #0a0a0a;
+      --btn-primary-text: #ffffff;
+      --btn-primary-border: #0a0a0a;
+      --btn-secondary-bg: rgba(255, 255, 255, 0.90);
+      --btn-secondary-text: #0a0a0a;
+      --btn-secondary-border: var(--accent-border);
+
+      /* Scrollbar, toast & focus */
+      --scrollbar-track: transparent;
+      --scrollbar-thumb: rgba(0, 0, 0, 0.14);
+      --scrollbar-thumb-hover: rgba(0, 0, 0, 0.24);
+      --toast-bg: rgba(255, 255, 255, 0.95);
+      --focus-ring: 0 0 0 2px var(--bg-top), 0 0 0 4px var(--accent);
 
       /* Consistent spacing, radii & typography */
       --sidebar-w: 272px;
@@ -78,7 +93,8 @@
       background-color: var(--bg-base);
       background-image:
         radial-gradient(ellipse 80% 45% at 60% -8%, var(--bg-glow-top), transparent 68%),
-        radial-gradient(ellipse 60% 40% at 95% 32%, var(--bg-glow-side), transparent 64%);
+        radial-gradient(ellipse 60% 40% at 95% 32%, var(--bg-glow-side), transparent 64%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 100%);
       background-repeat: no-repeat;
       color: var(--text-main);
       line-height: 1.6;
@@ -110,6 +126,25 @@
       flex-direction: column;
       gap: var(--space-4);
       z-index: 50;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    .repo-sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .repo-sidebar::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+
+    .repo-sidebar::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: var(--radius-pill);
+    }
+
+    .repo-sidebar::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
     }
 
     .repo-header {
@@ -117,7 +152,7 @@
       border-radius: var(--radius-md);
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
     }
 
     .repo-title-row {
@@ -125,7 +160,7 @@
       align-items: center;
       gap: var(--space-2);
       text-decoration: none;
-      color: var(--accent-light);
+      color: var(--accent-text);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
@@ -157,7 +192,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--accent-light);
+      color: var(--accent-text);
       background: var(--accent-bg);
       border: 1px solid var(--accent-border);
     }
@@ -204,30 +239,49 @@
       transform: translateX(2px);
     }
 
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--icon-muted);
+      transition: color var(--ease-out);
+    }
+
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .icon-repo {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-icon);
+    }
+
+    .icon-branch {
+      width: 13px;
+      height: 13px;
+      color: var(--accent-icon);
+    }
+
+    .icon-nav {
+      width: 18px;
+      height: 18px;
+    }
+
+    .tree-item:hover .icon-nav,
+    .tree-item.active .icon-nav {
+      color: var(--accent-icon);
+    }
+
     .tree-item.active {
-      color: var(--accent-light);
+      color: var(--accent-text);
       font-weight: 600;
       background: var(--accent-bg);
       border-color: var(--accent-border);
       box-shadow: inset 0 1px 0 var(--glass-highlight);
-    }
-
-    .tree-icon {
-      width: 18px;
-      text-align: center;
-      font-size: 0.92rem;
-      flex-shrink: 0;
-    }
-
-    .tree-ext {
-      margin-left: auto;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-dim);
-    }
-
-    .tree-item.active .tree-ext {
-      color: var(--accent-light);
     }
 
     .sidebar-footer {
@@ -264,26 +318,19 @@
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--btn-primary-text);
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-subtle);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        0 4px 16px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--btn-primary-border);
+      background: var(--btn-primary-bg);
+      box-shadow: var(--glass-shadow);
       transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
     }
 
     .glass-btn:hover {
       transform: translateY(-1px);
-      border-color: var(--glass-border-hover);
-      background: var(--glass-bg-hover);
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        0 8px 20px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
     }
 
     .glass-btn:active {
@@ -291,21 +338,25 @@
     }
 
     .glass-btn.sm {
-      padding: 7px 13px;
+      padding: 7px 14px;
       font-size: 0.82rem;
       border-radius: var(--radius-sm);
     }
 
     .glass-btn.link-accent {
-      color: var(--accent-light);
-      border-color: var(--accent-border);
-      background: var(--accent-bg);
+      color: var(--btn-secondary-text);
+      border-color: var(--btn-secondary-border);
+      background: var(--btn-secondary-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
     }
 
     .glass-btn.link-accent:hover {
-      color: var(--text-main);
+      color: var(--accent-text);
       border-color: var(--accent);
-      background: var(--accent-bg-strong);
+      background: var(--bg-top);
+      box-shadow: var(--accent-glow);
     }
 
     .btn-arrow {
@@ -333,10 +384,6 @@
       box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
       margin-bottom: var(--space-8);
       transition: border-color var(--ease-out);
-    }
-
-    .hero.expanded {
-      border-color: var(--glass-border);
     }
 
     .hero-compact {
@@ -370,26 +417,20 @@
     .hero-logos {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-2);
-    }
-
-    .affil-logo-badge {
-      height: 38px;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--logo-badge-bg);
-      border: 1px solid var(--logo-badge-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      gap: var(--space-3);
     }
 
     .affil-logo {
-      height: 100%;
+      height: clamp(1.6rem, 3.2vw, 2.1rem);
       width: auto;
       object-fit: contain;
       display: block;
+      mix-blend-mode: multiply;
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .hero-sub {
@@ -457,7 +498,7 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 600;
-      color: var(--accent-light);
+      color: var(--accent-text);
       padding: var(--space-1) 10px;
       border-radius: var(--radius-pill);
       background: var(--accent-bg);
@@ -534,10 +575,26 @@
     }
 
     .section-title h2 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
       font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--text-main);
+    }
+
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--section-icon-bg);
+      color: var(--accent-icon);
+    }
+
+    .section-icon svg {
+      width: 20px;
+      height: 20px;
     }
 
     .section-hint {
@@ -600,7 +657,12 @@
       object-fit: contain;
       flex-shrink: 0;
       display: block;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+      mix-blend-mode: multiply;
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .exp-left {
@@ -628,7 +690,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 500;
-      color: var(--accent-light);
+      color: var(--accent-text);
       background: var(--accent-bg);
       border: 1px solid var(--accent-border);
     }
@@ -640,7 +702,7 @@
       border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
-      color: var(--accent-light);
+      color: var(--accent-text);
       background: var(--glass-bg-subtle);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-highlight);
@@ -735,7 +797,7 @@
       border: 1px solid var(--glass-border);
       background: var(--glass-bg-subtle);
       box-shadow: inset 0 1px 0 var(--glass-highlight);
-      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out);
+      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
     }
 
     .skill-pill:hover {
@@ -743,10 +805,11 @@
       color: var(--text-main);
       border-color: var(--glass-border-hover);
       background: var(--glass-bg-hover);
+      box-shadow: var(--accent-glow);
     }
 
     .skill-pill.active {
-      color: var(--accent-light);
+      color: var(--accent-text);
       border-color: var(--accent-border);
       background: var(--accent-bg-strong);
     }
@@ -762,7 +825,7 @@
     }
 
     .skill-detail strong {
-      color: var(--accent-light);
+      color: var(--accent-text);
     }
 
     /* =========================================================
@@ -789,7 +852,7 @@
       border-radius: var(--radius-md);
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--accent-light);
+      color: var(--accent-text);
       background: var(--toast-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
@@ -824,8 +887,7 @@
 
       .repo-branch-row,
       .files-label,
-      .sidebar-footer,
-      .tree-ext {
+      .sidebar-footer {
         display: none;
       }
 
@@ -873,11 +935,6 @@
         scroll-margin-top: 112px;
       }
 
-      .affil-logo-badge {
-        height: 32px;
-        padding: 4px 8px;
-      }
-
       .edu-logo {
         width: 38px;
         height: 38px;
@@ -923,11 +980,25 @@
   <aside class="repo-sidebar" aria-label="Portfolio Navigation">
     <div class="repo-header">
       <a href="#about" class="repo-title-row" id="repoBrandLink">
-        <span aria-hidden="true">📁</span>
+        <span class="icon icon-repo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+          </svg>
+        </span>
         <span>sirajuddinhussien.github.io</span>
       </a>
       <div class="repo-branch-row">
-        <span class="branch-pill">⎇ main</span>
+        <span class="branch-pill">
+          <span class="icon icon-branch" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="6" x2="6" y1="3" y2="15" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <path d="M18 9a9 9 0 0 1-9 9" />
+            </svg>
+          </span>
+          <span>main</span>
+        </span>
         <span class="repo-tag">e-Portfolio</span>
       </div>
     </div>
@@ -936,29 +1007,52 @@
 
     <nav class="repo-tree" id="repoTree">
       <a href="#about" class="tree-item active" data-nav="about">
-        <span class="tree-icon" aria-hidden="true">👤</span>
+        <span class="icon icon-nav" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </span>
         <span>About Me</span>
-        <span class="tree-ext">.md</span>
       </a>
       <a href="#education" class="tree-item" data-nav="education">
-        <span class="tree-icon" aria-hidden="true">🎓</span>
+        <span class="icon icon-nav" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+            <path d="M22 10v6" />
+            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+          </svg>
+        </span>
         <span>Education</span>
-        <span class="tree-ext">.md</span>
       </a>
       <a href="#leadership" class="tree-item" data-nav="leadership">
-        <span class="tree-icon" aria-hidden="true">💼</span>
+        <span class="icon icon-nav" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </span>
         <span>Leadership</span>
-        <span class="tree-ext">.md</span>
       </a>
       <a href="#projects" class="tree-item" data-nav="projects">
-        <span class="tree-icon" aria-hidden="true">🚀</span>
+        <span class="icon icon-nav" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 7v14" />
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+          </svg>
+        </span>
         <span>Coursework</span>
-        <span class="tree-ext">.md</span>
       </a>
       <a href="#skills" class="tree-item" data-nav="skills">
-        <span class="tree-icon" aria-hidden="true">🛠️</span>
+        <span class="icon icon-nav" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" x2="20" y1="19" y2="19" />
+          </svg>
+        </span>
         <span>Skills</span>
-        <span class="tree-ext">.json</span>
       </a>
     </nav>
 
@@ -978,12 +1072,8 @@
             <div class="hero-heading-row">
               <h1>Sirajuddin Portfolio</h1>
               <div class="hero-logos">
-                <span class="affil-logo-badge">
-                  <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
-                </span>
-                <span class="affil-logo-badge">
-                  <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
-                </span>
+                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
+                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
               </div>
             </div>
             <div class="hero-sub">Computer Science Student in UTM</div>
@@ -1041,9 +1131,9 @@
                 </p>
 
                 <div class="hero-actions">
-                  <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm link-accent">GitHub Profile ↗</a>
+                  <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm">GitHub Profile ↗</a>
                   <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm link-accent">LinkedIn ↗</a>
-                  <button type="button" class="glass-btn sm" id="copyEmailBtn">Copy Email</button>
+                  <button type="button" class="glass-btn sm link-accent" id="copyEmailBtn">Copy Email</button>
                 </div>
               </div>
             </div>
@@ -1053,7 +1143,16 @@
 
       <!-- Education & Milestones -->
       <div class="section-title" id="education">
-        <h2>🎓 Education &amp; Milestones</h2>
+        <h2>
+          <span class="icon section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+              <path d="M22 10v6" />
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+            </svg>
+          </span>
+          <span>Education &amp; Milestones</span>
+        </h2>
         <span class="section-hint">Click to expand</span>
       </div>
       <div class="stack">
@@ -1144,7 +1243,17 @@
 
       <!-- Leadership & Involvement -->
       <div class="section-title" id="leadership">
-        <h2>💼 Leadership &amp; Involvement</h2>
+        <h2>
+          <span class="icon section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span>Leadership &amp; Involvement</span>
+        </h2>
         <span class="section-hint">Click to expand</span>
       </div>
       <div class="stack">
@@ -1199,7 +1308,15 @@
 
       <!-- Coursework & Repositories -->
       <div class="section-title" id="projects">
-        <h2>🚀 Coursework &amp; Repositories</h2>
+        <h2>
+          <span class="icon section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 7v14" />
+              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+            </svg>
+          </span>
+          <span>Coursework &amp; Repositories</span>
+        </h2>
         <span class="section-hint">Click to expand</span>
       </div>
       <div class="stack">
@@ -1222,7 +1339,7 @@
                 <p class="exp-desc">
                   Hands-on assignments and digital tool workflows completed for SCST1133 Data Engineering Ecosystem at UTM.
                 </p>
-                <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="glass-btn sm link-accent">Open Repository ↗</a>
+                <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="glass-btn sm">Open Repository ↗</a>
               </div>
             </div>
           </div>
@@ -1231,7 +1348,15 @@
 
       <!-- Interactive Skills & Tools -->
       <div class="section-title" id="skills">
-        <h2>🛠️ Interactive Tech Stack &amp; Skills</h2>
+        <h2>
+          <span class="icon section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" x2="20" y1="19" y2="19" />
+            </svg>
+          </span>
+          <span>Interactive Tech Stack &amp; Skills</span>
+        </h2>
         <span class="section-hint">Tap a pill to inspect</span>
       </div>
       <div class="skills-box">
