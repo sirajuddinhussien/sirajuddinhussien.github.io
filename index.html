@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -831,7 +831,31 @@
         justify-content: center;
       }
     }
-  </style>
+  </style><style>
+  /* Eliminate expensive live blur on large static cards while keeping translucent tint */
+  section, article, header, footer,
+  [class*="card"], [class*="glass"], [class*="panel"], [class*="bento"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(26, 15, 14, 0.82) !important;
+    contain: layout style paint;
+  }
+
+  /* Keep the super-glassy refractive look on interactive buttons only */
+  button, a[class*="btn"], a[class*="button"], [role="button"], summary {
+    backdrop-filter: blur(10px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+    transform: translateZ(0);
+  }
+
+  /* Replace heavy CSS filter:blur() glow orbs with zero-lag radial gradients */
+  [class*="orb"], [class*="blob"], [class*="glow"], [class*="ambient"] {
+    filter: none !important;
+    animation: none !important;
+    background: radial-gradient(circle, rgba(255, 123, 84, 0.20) 0%, rgba(255, 75, 92, 0.07) 45%, transparent 70%) !important;
+    transform: translateZ(0);
+  }
+</style>
 </head>
 <body>
 
