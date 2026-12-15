@@ -166,6 +166,13 @@
       flex-wrap: wrap;
     }
 
+    .hero-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     .hero-title-group h1 {
       font-size: clamp(1.6rem, 3.6vw, 2.25rem);
       font-weight: 800;
@@ -174,6 +181,24 @@
       background: linear-gradient(95deg, #ffffff 15%, #ffbe9d 65%, #ff7582 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    /* Transparent Blended Affiliation Logos (No Background) */
+    .hero-logos {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .affil-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+      border: none;
+      padding: 0;
+      filter: drop-shadow(0 2px 8px rgba(255, 175, 145, 0.24));
     }
 
     .hero-sub {
@@ -514,6 +539,7 @@
     @media (max-width: 680px) {
       .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
       .hero { padding: 20px 18px; }
+      .affil-logo { height: 28px; }
       .about-inner { grid-template-columns: 1fr; }
       .avatar-col { flex-direction: row; align-items: center; }
       .avatar-frame { width: 92px; height: 92px; border-radius: 18px; }
@@ -539,7 +565,13 @@
     <section class="hero" id="heroCard">
       <div class="hero-compact">
         <div class="hero-title-group">
-          <h1>Sirajuddin Portfolio</h1>
+          <div class="hero-heading-row">
+            <h1>Sirajuddin Portfolio</h1>
+            <div class="hero-logos">
+              <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
+              <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
+            </div>
+          </div>
           <div class="hero-sub">Computer Science Student in UTM</div>
         </div>
         <button type="button" class="glass-btn" id="aboutToggleBtn" aria-expanded="false">
