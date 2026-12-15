@@ -1042,7 +1042,7 @@
       setAboutExpanded(!heroCard.classList.contains('expanded'));
     });
 
-    // Smooth Scroll + Active State for Left Sidebar Links
+    // Smooth Scroll + Active State for Left Sidebar Links (No URL hash history entries)
     const treeItems = document.querySelectorAll('.tree-item');
 
     function scrollToSection(href, navKey) {
@@ -1062,8 +1062,6 @@
         const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
       }
-
-      history.replaceState(null, '', href);
     }
 
     treeItems.forEach(item => {
@@ -1081,7 +1079,6 @@
         el.classList.toggle('active', el.dataset.nav === 'about');
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      history.replaceState(null, '', '#about');
     });
 
     // Expandable glass cards
