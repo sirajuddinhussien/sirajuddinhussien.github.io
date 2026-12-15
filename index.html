@@ -10,6 +10,7 @@
   <style>
     :root {
       --bg-base: #160b0b;
+      --sidebar-bg: linear-gradient(180deg, rgba(48, 23, 23, 0.96) 0%, rgba(28, 13, 14, 0.98) 100%);
       --card-bg: linear-gradient(155deg, rgba(116, 62, 56, 0.68) 0%, rgba(74, 37, 37, 0.78) 100%);
       --card-border: rgba(255, 168, 142, 0.30);
       --card-border-hover: rgba(255, 185, 160, 0.55);
@@ -19,6 +20,7 @@
       --text-main: #fff7f5;
       --text-muted: #ebd3ce;
       --text-dim: #bfa19b;
+      --sidebar-w: 265px;
     }
 
     * {
@@ -31,45 +33,156 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 85% 50% at 50% -5%, rgba(255, 118, 84, 0.28), transparent 68%),
-        radial-gradient(ellipse 65% 45% at 90% 35%, rgba(255, 85, 98, 0.16), transparent 62%);
+        radial-gradient(ellipse 85% 50% at 60% -5%, rgba(255, 118, 84, 0.28), transparent 68%),
+        radial-gradient(ellipse 65% 45% at 92% 35%, rgba(255, 85, 98, 0.16), transparent 62%);
       background-repeat: no-repeat;
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 28px 20px 80px;
+    /* =========================================================
+       FIXED GITHUB-STYLE REPO SIDEBAR (LEFT)
+       ========================================================= */
+    .repo-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      overflow-y: auto;
+      padding: 22px 14px 32px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 50;
     }
 
-    /* Lightweight Top Bar */
-    .topbar {
+    .repo-header {
+      padding: 12px 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 175, 150, 0.08);
+      border: 1px solid rgba(255, 168, 142, 0.22);
+    }
+
+    .repo-title-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
-      margin-bottom: 28px;
-      border-radius: 16px;
-      background: linear-gradient(155deg, rgba(108, 56, 51, 0.72) 0%, rgba(70, 35, 35, 0.82) 100%);
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 0 rgba(255, 225, 215, 0.20);
-    }
-
-    .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--amber);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      text-decoration: none;
+      color: var(--amber);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .repo-branch-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .branch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: rgba(255, 128, 88, 0.20);
+      border: 1px solid rgba(255, 185, 165, 0.30);
+    }
+
+    .files-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      padding: 0 8px;
+    }
+
+    /* GitHub File-Tree Navigation List */
+    .repo-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tree-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tree-item:hover {
+      color: #ffffff;
+      background: rgba(255, 140, 105, 0.16);
+      border-color: rgba(255, 185, 165, 0.28);
+      transform: translateX(2px);
+    }
+
+    .tree-item.active {
+      color: #ffffff;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(255, 128, 88, 0.34) 0%, rgba(255, 78, 95, 0.24) 100%);
+      border-color: rgba(255, 200, 182, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255, 245, 240, 0.45);
+    }
+
+    .tree-icon {
+      width: 18px;
+      text-align: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .tree-ext {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 0;
+      border-top: 1px solid rgba(255, 168, 142, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       MAIN CONTENT AREA (OFFSET RIGHT OF FIXED SIDEBAR)
+       ========================================================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 26px 80px;
     }
 
     /* Super-Glassy Interactive Buttons */
@@ -175,7 +288,7 @@
     }
 
     .hero-title-group h1 {
-      font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+      font-size: clamp(1.6rem, 3.4vw, 2.2rem);
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.02em;
@@ -184,7 +297,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Larger Transparent Blended Affiliation Logos */
+    /* Transparent Blended Affiliation Logos */
     .hero-logos {
       display: inline-flex;
       align-items: center;
@@ -373,6 +486,23 @@
       cursor: pointer;
     }
 
+    .exp-left-with-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .edu-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+      filter: drop-shadow(0 0 8px rgba(255, 225, 210, 0.30));
+    }
+
     .exp-left h3 {
       font-size: 1.02rem;
       font-weight: 700;
@@ -537,10 +667,42 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 680px) {
-      .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+    /* Responsive fallback for narrow / mobile screens */
+    @media (max-width: 860px) {
+      .repo-sidebar {
+        position: sticky;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      .repo-branch-row, .files-label, .sidebar-footer, .tree-ext {
+        display: none;
+      }
+      .repo-header {
+        padding: 8px 12px;
+      }
+      .repo-tree {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .tree-item {
+        white-space: nowrap;
+        padding: 7px 12px;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .container {
+        padding: 20px 16px 70px;
+      }
       .hero { padding: 20px 18px; }
       .affil-logo { height: 36px; }
+      .edu-logo { width: 40px; height: 40px; }
       .about-inner { grid-template-columns: 1fr; }
       .avatar-col { flex-direction: row; align-items: center; }
       .avatar-frame { width: 92px; height: 92px; border-radius: 18px; }
@@ -550,260 +712,311 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Navigation -->
-    <nav class="topbar">
-      <a href="#" class="brand">sirajuddinhussien.github.io</a>
-      <div class="nav-links">
-        <a href="#education" class="glass-btn sm secondary">Education</a>
-        <a href="#leadership" class="glass-btn sm secondary">Leadership</a>
-        <a href="#projects" class="glass-btn sm secondary">Coursework</a>
-        <a href="#skills" class="glass-btn sm secondary">Skills</a>
+  <!-- Fixed GitHub-Repo Style Left Sidebar -->
+  <aside class="repo-sidebar" aria-label="Portfolio Navigation">
+    <div class="repo-header">
+      <a href="#about" class="repo-title-row">
+        <span>📁</span>
+        <span>sirajuddinhussien.github.io</span>
+      </a>
+      <div class="repo-branch-row">
+        <span class="branch-pill">⎇ main</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-dim);">e-Portfolio</span>
       </div>
+    </div>
+
+    <div class="files-label">Sections</div>
+
+    <!-- Add more sections anytime by duplicating a .tree-item link below -->
+    <nav class="repo-tree" id="repoTree">
+      <a href="#about" class="tree-item active" data-nav="about">
+        <span class="tree-icon">👤</span>
+        <span>About Me</span>
+        <span class="tree-ext">.md</span>
+      </a>
+      <a href="#education" class="tree-item" data-nav="education">
+        <span class="tree-icon">🎓</span>
+        <span>Education</span>
+        <span class="tree-ext">.md</span>
+      </a>
+      <a href="#leadership" class="tree-item" data-nav="leadership">
+        <span class="tree-icon">💼</span>
+        <span>Leadership</span>
+        <span class="tree-ext">.md</span>
+      </a>
+      <a href="#projects" class="tree-item" data-nav="projects">
+        <span class="tree-icon">🚀</span>
+        <span>Coursework</span>
+        <span class="tree-ext">.md</span>
+      </a>
+      <a href="#skills" class="tree-item" data-nav="skills">
+        <span class="tree-icon">🛠️</span>
+        <span>Skills</span>
+        <span class="tree-ext">.json</span>
+      </a>
     </nav>
 
-    <!-- Compact Hero + Expandable About Me -->
-    <section class="hero" id="heroCard">
-      <div class="hero-compact">
-        <div class="hero-title-group">
-          <div class="hero-heading-row">
-            <h1>Sirajuddin Portfolio</h1>
-            <div class="hero-logos">
-              <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
-              <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
-            </div>
-          </div>
-          <div class="hero-sub">Computer Science Student in UTM</div>
-        </div>
-        <button type="button" class="glass-btn" id="aboutToggleBtn" aria-expanded="false">
-          <span id="aboutBtnLabel">About Me</span>
-          <span class="btn-arrow">▾</span>
-        </button>
-      </div>
+    <div class="sidebar-footer">
+      UTM · Data Engineering<br />
+      Johor Bahru, Malaysia
+    </div>
+  </aside>
 
-      <div class="about-drawer-wrap">
-        <div class="about-drawer">
-          <div class="about-inner">
-            <div class="avatar-col">
-              <div class="avatar-frame">
-                <img src="https://github.com/sirajuddinhussien.png" alt="Mohamad Sirajuddin Hussien Bin Alminraz" />
-              </div>
-              <span class="scholar-tag">UTM Undergraduate</span>
-            </div>
-
-            <div class="biodata-col">
-              <div class="biodata-grid">
-                <div class="bio-item full">
-                  <span class="bio-label">Full Name</span>
-                  <span class="bio-value">Mohamad Sirajuddin Hussien Bin Alminraz</span>
-                </div>
-                <div class="bio-item full">
-                  <span class="bio-label">Course / Programme</span>
-                  <span class="bio-value">Bachelor in Computer Science (Data Engineering) with Honours</span>
-                </div>
-                <div class="bio-item">
-                  <span class="bio-label">Current Semester</span>
-                  <span class="bio-value">Year 1 · Semester 1 (Oct 2026)</span>
-                </div>
-                <div class="bio-item">
-                  <span class="bio-label">Current CGPA</span>
-                  <span class="bio-value">In Progress</span>
-                </div>
-                <div class="bio-item">
-                  <span class="bio-label">Campus &amp; Location</span>
-                  <span class="bio-value">UTM Johor Bahru, Malaysia</span>
-                </div>
-                <div class="bio-item">
-                  <span class="bio-label">Sponsorship</span>
-                  <span class="bio-value">IESP MARA</span>
-                </div>
-              </div>
-
-              <p class="bio-desc">
-                First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM) with a strong engineering foundation from Kolej MARA Kuala Nerang. Now focused on C++, Python, cloud infrastructure, and data-driven AI systems.
-              </p>
-
-              <div class="hero-actions">
-                <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm">GitHub Profile ↗</a>
-                <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm secondary">LinkedIn ↗</a>
-                <button type="button" class="glass-btn sm secondary" id="copyEmailBtn">Copy Email</button>
+  <!-- Main Scrollable Content -->
+  <div class="main-wrapper">
+    <div class="container">
+      <!-- Compact Hero + Expandable About Me -->
+      <section class="hero" id="about">
+        <div class="hero-compact">
+          <div class="hero-title-group">
+            <div class="hero-heading-row">
+              <h1>Sirajuddin Portfolio</h1>
+              <div class="hero-logos">
+                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
+                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
               </div>
             </div>
+            <div class="hero-sub">Computer Science Student in UTM</div>
           </div>
+          <button type="button" class="glass-btn" id="aboutToggleBtn" aria-expanded="false">
+            <span id="aboutBtnLabel">About Me</span>
+            <span class="btn-arrow">▾</span>
+          </button>
+        </div>
+
+        <div class="about-drawer-wrap">
+          <div class="about-drawer">
+            <div class="about-inner">
+              <div class="avatar-col">
+                <div class="avatar-frame">
+                  <img src="https://github.com/sirajuddinhussien.png" alt="Mohamad Sirajuddin Hussien Bin Alminraz" />
+                </div>
+                <span class="scholar-tag">UTM Undergraduate</span>
+              </div>
+
+              <div class="biodata-col">
+                <div class="biodata-grid">
+                  <div class="bio-item full">
+                    <span class="bio-label">Full Name</span>
+                    <span class="bio-value">Mohamad Sirajuddin Hussien Bin Alminraz</span>
+                  </div>
+                  <div class="bio-item full">
+                    <span class="bio-label">Course / Programme</span>
+                    <span class="bio-value">Bachelor in Computer Science (Data Engineering) with Honours</span>
+                  </div>
+                  <div class="bio-item">
+                    <span class="bio-label">Current Semester</span>
+                    <span class="bio-value">Year 1 · Semester 1 (Oct 2026)</span>
+                  </div>
+                  <div class="bio-item">
+                    <span class="bio-label">Current CGPA</span>
+                    <span class="bio-value">In Progress</span>
+                  </div>
+                  <div class="bio-item">
+                    <span class="bio-label">Campus &amp; Location</span>
+                    <span class="bio-value">UTM Johor Bahru, Malaysia</span>
+                  </div>
+                  <div class="bio-item">
+                    <span class="bio-label">Sponsorship</span>
+                    <span class="bio-value">IESP MARA</span>
+                  </div>
+                </div>
+
+                <p class="bio-desc">
+                  First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM) with a strong engineering foundation from Kolej MARA Kuala Nerang. Now focused on C++, Python, cloud infrastructure, and data-driven AI systems.
+                </p>
+
+                <div class="hero-actions">
+                  <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm">GitHub Profile ↗</a>
+                  <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm secondary">LinkedIn ↗</a>
+                  <button type="button" class="glass-btn sm secondary" id="copyEmailBtn">Copy Email</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education (All cards start closed; CGPA shown inside expanded view) -->
+      <div class="section-title" id="education">
+        <h2>🎓 Education & Milestones</h2>
+        <span class="section-hint">Click to expand</span>
+      </div>
+      <div class="stack">
+        <article class="exp-card">
+          <button type="button" class="exp-trigger" aria-expanded="false">
+            <div class="exp-left-with-logo">
+              <img src="./assets/utm.png" alt="UTM Logo" class="edu-logo" />
+              <div class="exp-left">
+                <h3>Universiti Teknologi Malaysia (UTM)</h3>
+                <div class="exp-meta">Bachelor in Computer Science (Data Engineering) with Honours</div>
+                <span class="exp-badge">Oct 2026 – Present · Johor Bahru</span>
+              </div>
+            </div>
+            <span class="glass-toggle-icon">+</span>
+          </button>
+          <div class="exp-body-wrap">
+            <div class="exp-body">
+              <div class="exp-inner">
+                <ul>
+                  <li>Sponsored scholar under the <strong>MARA IPMA Excellent Students Program (IESP)</strong>.</li>
+                  <li>Year 1 coursework covering Fundamental Programming Concepts (C++), Data Engineering Ecosystem (SCST1133), Discrete Structure, Computer System &amp; Organization, and Cloud Computing.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button type="button" class="exp-trigger" aria-expanded="false">
+            <div class="exp-left-with-logo">
+              <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" class="edu-logo" />
+              <div class="exp-left">
+                <h3>Kolej MARA Kuala Nerang</h3>
+                <div class="exp-meta">Foundation in Engineering &amp; Technology</div>
+                <span class="exp-badge">Jul 2025 – May 2026</span>
+              </div>
+            </div>
+            <span class="glass-toggle-icon">+</span>
+          </button>
+          <div class="exp-body-wrap">
+            <div class="exp-body">
+              <div class="exp-inner">
+                <ul>
+                  <li>Graduated with a perfect <strong>CGPA 4.00</strong> across calculus, differential equations, discrete mathematics, physics, chemistry, and C++ programming.</li>
+                  <li>Competed as a participant in <strong>Mathematic Olympiad (IMONST) 2025</strong> and <strong>Kangaroo Maths 2026</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button type="button" class="exp-trigger" aria-expanded="false">
+            <div class="exp-left-with-logo">
+              <img src="./assets/mrsm.png" alt="MRSM Arau Logo" class="edu-logo" />
+              <div class="exp-left">
+                <h3>MRSM Arau</h3>
+                <div class="exp-meta">Secondary Education · SPM 6A+ 3A</div>
+                <span class="exp-badge">May 2023 – Jan 2025</span>
+              </div>
+            </div>
+            <span class="glass-toggle-icon">+</span>
+          </button>
+          <div class="exp-body-wrap">
+            <div class="exp-body">
+              <div class="exp-inner">
+                <ul>
+                  <li>Achieved <strong>6A+ 3A</strong> in SPM and graduated with <strong>CGPA 3.89</strong>.</li>
+                  <li>Selected participant in the <strong>International Mathematical Olympiad National Selection Test (IMONST) 2025</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Leadership & Involvement -->
+      <div class="section-title" id="leadership">
+        <h2>💼 Leadership & Involvement</h2>
+        <span class="section-hint">Click to expand</span>
+      </div>
+      <div class="stack">
+        <article class="exp-card">
+          <button type="button" class="exp-trigger" aria-expanded="false">
+            <div class="exp-left">
+              <h3>Vice President II — Badan Wakil Pelajar (Student Representative Council)</h3>
+              <div class="exp-meta">MRSM Arau</div>
+              <span class="exp-badge">2023 – 2024</span>
+            </div>
+            <span class="glass-toggle-icon">+</span>
+          </button>
+          <div class="exp-body-wrap">
+            <div class="exp-body">
+              <div class="exp-inner">
+                <ul>
+                  <li>Represented the student body, coordinated campus-wide student initiatives, and collaborated with school administration on welfare and academic programs.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button type="button" class="exp-trigger" aria-expanded="false">
+            <div class="exp-left">
+              <h3>Additional Mathematics Peer Mentor</h3>
+              <div class="exp-meta">SPM 2024 Cohort · MRSM Arau</div>
+              <span class="exp-badge">2024</span>
+            </div>
+            <span class="glass-toggle-icon">+</span>
+          </button>
+          <div class="exp-body-wrap">
+            <div class="exp-body">
+              <div class="exp-inner">
+                <ul>
+                  <li>Led peer-tutoring sessions and structured problem-solving drills in Additional Mathematics to help fellow candidates prepare for SPM 2024.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Coursework & Repositories -->
+      <div class="section-title" id="projects">
+        <h2>🚀 Coursework & Repositories</h2>
+        <span class="section-hint">Click to expand</span>
+      </div>
+      <div class="stack">
+        <article class="exp-card open">
+          <button type="button" class="exp-trigger" aria-expanded="true">
+            <div class="exp-left">
+              <h3>SCST1133 Digital Tools — Data Engineering Ecosystem</h3>
+              <div class="exp-meta">Universiti Teknologi Malaysia · Public Repository</div>
+              <span class="exp-badge">GitHub · Year 1 Coursework</span>
+            </div>
+            <span class="glass-toggle-icon">+</span>
+          </button>
+          <div class="exp-body-wrap">
+            <div class="exp-body">
+              <div class="exp-inner">
+                <p style="margin-bottom: 12px;">
+                  Hands-on assignments and digital tool workflows completed for SCST1133 Data Engineering Ecosystem at UTM.
+                </p>
+                <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="glass-btn sm">Open Repository ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Skills & Tools -->
+      <div class="section-title" id="skills">
+        <h2>🛠️ Interactive Tech Stack & Skills</h2>
+        <span class="section-hint">Tap a pill to inspect</span>
+      </div>
+      <div class="skills-box">
+        <div class="pill-grid" id="pillGrid">
+          <button type="button" class="skill-pill active" data-title="Python" data-desc="Writing clean scripts, practicing data manipulation, and building foundational data engineering workflows.">Python</button>
+          <button type="button" class="skill-pill" data-title="C++" data-desc="Core structured programming, algorithms, and problem-solving for Year 1 Computer Science coursework.">C++</button>
+          <button type="button" class="skill-pill" data-title="Data Engineering" data-desc="Studying the end-to-end data lifecycle, storage architectures, and cloud data ecosystems.">Data Engineering</button>
+          <button type="button" class="skill-pill" data-title="VS Code" data-desc="Primary code editor configured for C++, Python, Markdown documentation, and Git version control.">VS Code</button>
+          <button type="button" class="skill-pill" data-title="Deeds Simulator" data-desc="Designing, testing, and simulating digital logic circuits for Computer System & Organization labs.">Deeds Simulator</button>
+          <button type="button" class="skill-pill" data-title="Git & GitHub" data-desc="Managing coursework repositories, version history, GitHub Profile READMEs, and GitHub Pages deployments.">Git &amp; GitHub</button>
+          <button type="button" class="skill-pill" data-title="Microsoft Office Suite" data-desc="Proficient in Excel for structured data analysis, Word for technical reports, and PowerPoint for clear visual decks.">Excel · Word · PowerPoint</button>
+          <button type="button" class="skill-pill" data-title="Presentation & Pitching" data-desc="Translating technical concepts and project proposals into structured, persuasive presentations.">Presentation &amp; Pitching</button>
+        </div>
+        <div class="skill-detail" id="skillDetail">
+          <strong>Python:</strong> Writing clean scripts, practicing data manipulation, and building foundational data engineering workflows.
         </div>
       </div>
-    </section>
 
-    <!-- Education (Click any card to expand) -->
-    <div class="section-title" id="education">
-      <h2>🎓 Education & Milestones</h2>
-      <span class="section-hint">Click to expand</span>
+      <footer>
+        <span>© 2026 Mohamad Sirajuddin Hussien Bin Alminraz</span>
+        <span>sirajuddin07@graduate.utm.my</span>
+      </footer>
     </div>
-    <div class="stack">
-      <article class="exp-card open">
-        <button type="button" class="exp-trigger" aria-expanded="true">
-          <div class="exp-left">
-            <h3>Universiti Teknologi Malaysia (UTM)</h3>
-            <div class="exp-meta">Bachelor in Computer Science (Data Engineering) with Honours</div>
-            <span class="exp-badge">Oct 2026 – Present · Johor Bahru</span>
-          </div>
-          <span class="glass-toggle-icon">+</span>
-        </button>
-        <div class="exp-body-wrap">
-          <div class="exp-body">
-            <div class="exp-inner">
-              <ul>
-                <li>Sponsored scholar under the <strong>MARA IPMA Excellent Students Program (IESP)</strong>.</li>
-                <li>Year 1 coursework covering Fundamental Programming Concepts (C++), Data Engineering Ecosystem (SCST1133), Discrete Structure, Computer System &amp; Organization, and Cloud Computing.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="exp-card">
-        <button type="button" class="exp-trigger" aria-expanded="false">
-          <div class="exp-left">
-            <h3>Kolej MARA Kuala Nerang</h3>
-            <div class="exp-meta">Foundation in Engineering &amp; Technology</div>
-            <span class="exp-badge">Jul 2025 – May 2026 · CGPA 4.00</span>
-          </div>
-          <span class="glass-toggle-icon">+</span>
-        </button>
-        <div class="exp-body-wrap">
-          <div class="exp-body">
-            <div class="exp-inner">
-              <ul>
-                <li>Graduated with a perfect <strong>4.00 CGPA</strong> across calculus, differential equations, discrete mathematics, physics, chemistry, and C++ programming.</li>
-                <li>Competed as a participant in <strong>Mathematic Olympiad (IMONST) 2025</strong> and <strong>Kangaroo Maths 2026</strong>.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="exp-card">
-        <button type="button" class="exp-trigger" aria-expanded="false">
-          <div class="exp-left">
-            <h3>MRSM Arau</h3>
-            <div class="exp-meta">Secondary Education · SPM 6A+ 3A</div>
-            <span class="exp-badge">May 2023 – Jan 2025 · CGPA 3.89</span>
-          </div>
-          <span class="glass-toggle-icon">+</span>
-        </button>
-        <div class="exp-body-wrap">
-          <div class="exp-body">
-            <div class="exp-inner">
-              <ul>
-                <li>Achieved <strong>6A+ 3A</strong> in SPM and a <strong>3.89 CGPA</strong>.</li>
-                <li>Selected participant in the <strong>International Mathematical Olympiad National Selection Test (IMONST) 2025</strong>.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- Leadership & Involvement -->
-    <div class="section-title" id="leadership">
-      <h2>💼 Leadership & Involvement</h2>
-      <span class="section-hint">Click to expand</span>
-    </div>
-    <div class="stack">
-      <article class="exp-card">
-        <button type="button" class="exp-trigger" aria-expanded="false">
-          <div class="exp-left">
-            <h3>Vice President II — Badan Wakil Pelajar (Student Representative Council)</h3>
-            <div class="exp-meta">MRSM Arau</div>
-            <span class="exp-badge">2023 – 2024</span>
-          </div>
-          <span class="glass-toggle-icon">+</span>
-        </button>
-        <div class="exp-body-wrap">
-          <div class="exp-body">
-            <div class="exp-inner">
-              <ul>
-                <li>Represented the student body, coordinated campus-wide student initiatives, and collaborated with school administration on welfare and academic programs.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="exp-card">
-        <button type="button" class="exp-trigger" aria-expanded="false">
-          <div class="exp-left">
-            <h3>Additional Mathematics Peer Mentor</h3>
-            <div class="exp-meta">SPM 2024 Cohort · MRSM Arau</div>
-            <span class="exp-badge">2024</span>
-          </div>
-          <span class="glass-toggle-icon">+</span>
-        </button>
-        <div class="exp-body-wrap">
-          <div class="exp-body">
-            <div class="exp-inner">
-              <ul>
-                <li>Led peer-tutoring sessions and structured problem-solving drills in Additional Mathematics to help fellow candidates prepare for SPM 2024.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- Coursework & Repositories -->
-    <div class="section-title" id="projects">
-      <h2>🚀 Coursework & Repositories</h2>
-      <span class="section-hint">Click to expand</span>
-    </div>
-    <div class="stack">
-      <article class="exp-card open">
-        <button type="button" class="exp-trigger" aria-expanded="true">
-          <div class="exp-left">
-            <h3>SCST1133 Digital Tools — Data Engineering Ecosystem</h3>
-            <div class="exp-meta">Universiti Teknologi Malaysia · Public Repository</div>
-            <span class="exp-badge">GitHub · Year 1 Coursework</span>
-          </div>
-          <span class="glass-toggle-icon">+</span>
-        </button>
-        <div class="exp-body-wrap">
-          <div class="exp-body">
-            <div class="exp-inner">
-              <p style="margin-bottom: 12px;">
-                Hands-on assignments and digital tool workflows completed for SCST1133 Data Engineering Ecosystem at UTM.
-              </p>
-              <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="glass-btn sm">Open Repository ↗</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- Interactive Skills & Tools -->
-    <div class="section-title" id="skills">
-      <h2>🛠️ Interactive Tech Stack & Skills</h2>
-      <span class="section-hint">Tap a pill to inspect</span>
-    </div>
-    <div class="skills-box">
-      <div class="pill-grid" id="pillGrid">
-        <button type="button" class="skill-pill active" data-title="Python" data-desc="Writing clean scripts, practicing data manipulation, and building foundational data engineering workflows.">Python</button>
-        <button type="button" class="skill-pill" data-title="C++" data-desc="Core structured programming, algorithms, and problem-solving for Year 1 Computer Science coursework.">C++</button>
-        <button type="button" class="skill-pill" data-title="Data Engineering" data-desc="Studying the end-to-end data lifecycle, storage architectures, and cloud data ecosystems.">Data Engineering</button>
-        <button type="button" class="skill-pill" data-title="VS Code" data-desc="Primary code editor configured for C++, Python, Markdown documentation, and Git version control.">VS Code</button>
-        <button type="button" class="skill-pill" data-title="Deeds Simulator" data-desc="Designing, testing, and simulating digital logic circuits for Computer System & Organization labs.">Deeds Simulator</button>
-        <button type="button" class="skill-pill" data-title="Git & GitHub" data-desc="Managing coursework repositories, version history, GitHub Profile READMEs, and GitHub Pages deployments.">Git &amp; GitHub</button>
-        <button type="button" class="skill-pill" data-title="Microsoft Office Suite" data-desc="Proficient in Excel for structured data analysis, Word for technical reports, and PowerPoint for clear visual decks.">Excel · Word · PowerPoint</button>
-        <button type="button" class="skill-pill" data-title="Presentation & Pitching" data-desc="Translating technical concepts and project proposals into structured, persuasive presentations.">Presentation &amp; Pitching</button>
-      </div>
-      <div class="skill-detail" id="skillDetail">
-        <strong>Python:</strong> Writing clean scripts, practicing data manipulation, and building foundational data engineering workflows.
-      </div>
-    </div>
-
-    <footer>
-      <span>© 2026 Mohamad Sirajuddin Hussien Bin Alminraz</span>
-      <span>sirajuddin07@graduate.utm.my</span>
-    </footer>
   </div>
 
   <div class="toast" id="toast">Copied sirajuddin07@graduate.utm.my</div>
@@ -814,11 +1027,27 @@
     const aboutToggleBtn = document.getElementById('aboutToggleBtn');
     const aboutBtnLabel = document.getElementById('aboutBtnLabel');
 
+    function setAboutExpanded(expand) {
+      heroCard.classList.toggle('expanded', expand);
+      aboutToggleBtn.classList.toggle('active', expand);
+      aboutToggleBtn.setAttribute('aria-expanded', String(expand));
+      aboutBtnLabel.textContent = expand ? 'Hide Bio' : 'About Me';
+    }
+
     aboutToggleBtn.addEventListener('click', () => {
-      const isExpanded = heroCard.classList.toggle('expanded');
-      aboutToggleBtn.classList.toggle('active', isExpanded);
-      aboutToggleBtn.setAttribute('aria-expanded', String(isExpanded));
-      aboutBtnLabel.textContent = isExpanded ? 'Hide Bio' : 'About Me';
+      setAboutExpanded(!heroCard.classList.contains('expanded'));
+    });
+
+    // Left Sidebar Navigation Active State + Auto-Open About Me when clicked
+    const treeItems = document.querySelectorAll('.tree-item');
+    treeItems.forEach(item => {
+      item.addEventListener('click', () => {
+        treeItems.forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+        if (item.dataset.nav === 'about') {
+          setAboutExpanded(true);
+        }
+      });
     });
 
     // Expandable glass cards
