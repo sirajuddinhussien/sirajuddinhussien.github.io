@@ -18,15 +18,16 @@
       --sidebar-bg: rgba(255, 255, 255, 0.78);
 
       /* Light glassmorphism surfaces & borders */
-      --glass-bg: rgba(255, 255, 255, 0.70);
-      --glass-bg-hover: rgba(255, 255, 255, 0.88);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.62);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-surface: rgba(255, 255, 255, 0.88);
+      --glass-surface-hover: rgba(255, 255, 255, 0.96);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.72);
       --glass-border: rgba(0, 0, 0, 0.08);
       --glass-border-hover: rgba(56, 189, 248, 0.65);
       --glass-highlight: rgba(255, 255, 255, 0.95);
-      --glass-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --glass-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.09), 0 0 22px rgba(56, 189, 248, 0.22);
-      --glass-blur: blur(14px);
+      --glass-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --glass-shadow-hover: 0 8px 22px rgba(56, 189, 248, 0.20);
+      --glass-blur: blur(10px);
 
       /* Typography colours (WCAG AA+) */
       --text-main: #0a0a0a;
@@ -96,6 +97,7 @@
         radial-gradient(ellipse 60% 40% at 95% 32%, var(--bg-glow-side), transparent 64%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 100%);
       background-repeat: no-repeat;
+      background-attachment: scroll;
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -150,9 +152,9 @@
     .repo-header {
       padding: var(--space-3) var(--space-4);
       border-radius: var(--radius-md);
-      background: var(--glass-bg);
+      background: var(--glass-surface);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      box-shadow: var(--glass-shadow);
     }
 
     .repo-title-row {
@@ -229,12 +231,12 @@
       font-size: 0.88rem;
       font-weight: 500;
       border: 1px solid transparent;
-      transition: background var(--ease-out), border-color var(--ease-out), color var(--ease-out), transform var(--ease-out);
+      transition: background-color var(--ease-out), border-color var(--ease-out), color var(--ease-out), transform var(--ease-out);
     }
 
     .tree-item:hover {
       color: var(--text-main);
-      background: var(--glass-bg-hover);
+      background: var(--glass-surface-hover);
       border-color: var(--glass-border-hover);
       transform: translateX(2px);
     }
@@ -281,7 +283,6 @@
       font-weight: 600;
       background: var(--accent-bg);
       border-color: var(--accent-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .sidebar-footer {
@@ -324,7 +325,7 @@
       border: 1px solid var(--btn-primary-border);
       background: var(--btn-primary-bg);
       box-shadow: var(--glass-shadow);
-      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
+      transition: transform var(--ease-out), border-color var(--ease-out), background-color var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
     }
 
     .glass-btn:hover {
@@ -347,9 +348,7 @@
       color: var(--btn-secondary-text);
       border-color: var(--btn-secondary-border);
       background: var(--btn-secondary-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      box-shadow: var(--glass-shadow);
     }
 
     .glass-btn.link-accent:hover {
@@ -381,8 +380,10 @@
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      border-top-color: var(--glass-highlight);
+      box-shadow: var(--glass-shadow);
       margin-bottom: var(--space-8);
+      contain: layout style;
       transition: border-color var(--ease-out);
     }
 
@@ -425,7 +426,6 @@
       width: auto;
       object-fit: contain;
       display: block;
-      mix-blend-mode: multiply;
       background: transparent;
       border: none;
       padding: 0;
@@ -448,6 +448,10 @@
       transition: grid-template-rows var(--ease-out), opacity var(--ease-out);
     }
 
+    .hero.is-animating .about-drawer-wrap {
+      will-change: grid-template-rows, opacity;
+    }
+
     .hero.expanded .about-drawer-wrap {
       grid-template-rows: 1fr;
       opacity: 1;
@@ -456,6 +460,7 @@
     .about-drawer {
       overflow: hidden;
       min-height: 0;
+      contain: layout paint;
     }
 
     .about-inner {
@@ -482,7 +487,7 @@
       padding: 3px;
       background: var(--glass-bg-subtle);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      box-shadow: var(--glass-shadow);
     }
 
     .avatar-frame img {
@@ -523,7 +528,6 @@
       border-radius: var(--radius-md);
       background: var(--glass-bg-subtle);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .bio-item.full {
@@ -611,25 +615,33 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
+      content-visibility: auto;
+      contain-intrinsic-size: auto 240px;
     }
 
     .exp-card {
       border-radius: var(--radius-lg);
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
+      background: var(--glass-surface);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      border-top-color: var(--glass-highlight);
+      box-shadow: var(--glass-shadow);
       cursor: pointer;
       user-select: none;
-      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), box-shadow var(--ease-out);
+      contain: layout style;
+      transition: transform var(--ease-out), border-color var(--ease-out), background-color var(--ease-out), box-shadow var(--ease-out);
     }
 
     .exp-card:hover {
       transform: translateY(-2px);
-      background: var(--glass-bg-hover);
+      background: var(--glass-surface-hover);
       border-color: var(--glass-border-hover);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-hover);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .exp-card.is-animating,
+    .exp-card.is-animating .exp-chevron,
+    .exp-card.is-animating .exp-body-wrap {
+      will-change: transform, opacity;
     }
 
     .exp-card.open {
@@ -657,7 +669,6 @@
       object-fit: contain;
       flex-shrink: 0;
       display: block;
-      mix-blend-mode: multiply;
       background: transparent;
       border: none;
       padding: 0;
@@ -705,8 +716,7 @@
       color: var(--accent-text);
       background: var(--glass-bg-subtle);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
-      transition: border-color var(--ease-out), background var(--ease-out), color var(--ease-out);
+      transition: border-color var(--ease-out), background-color var(--ease-out), color var(--ease-out);
     }
 
     .exp-card:hover .exp-chevron-wrap,
@@ -741,6 +751,7 @@
     .exp-body {
       overflow: hidden;
       min-height: 0;
+      contain: layout paint;
     }
 
     .exp-inner {
@@ -773,11 +784,13 @@
     .skills-box {
       padding: var(--space-5);
       border-radius: var(--radius-lg);
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
+      background: var(--glass-surface);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      border-top-color: var(--glass-highlight);
+      box-shadow: var(--glass-shadow);
+      contain: layout style;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 200px;
     }
 
     .pill-grid {
@@ -796,15 +809,14 @@
       cursor: pointer;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg-subtle);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
-      transition: transform var(--ease-out), border-color var(--ease-out), background var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
+      transition: transform var(--ease-out), border-color var(--ease-out), background-color var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
     }
 
     .skill-pill:hover {
       transform: translateY(-1px);
       color: var(--text-main);
       border-color: var(--glass-border-hover);
-      background: var(--glass-bg-hover);
+      background: var(--glass-surface-hover);
       box-shadow: var(--accent-glow);
     }
 
@@ -842,6 +854,8 @@
       gap: var(--space-3);
       font-size: 0.85rem;
       color: var(--text-dim);
+      content-visibility: auto;
+      contain-intrinsic-size: auto 60px;
     }
 
     .toast {
@@ -854,10 +868,8 @@
       font-weight: 600;
       color: var(--accent-text);
       background: var(--toast-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--accent-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      box-shadow: var(--glass-shadow);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -973,6 +985,19 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1072,8 +1097,8 @@
             <div class="hero-heading-row">
               <h1>Sirajuddin Portfolio</h1>
               <div class="hero-logos">
-                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" />
-                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" />
+                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" width="104" height="34" decoding="async" />
+                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" width="28" height="34" decoding="async" />
               </div>
             </div>
             <div class="hero-sub">Computer Science Student in UTM</div>
@@ -1093,7 +1118,7 @@
             <div class="about-inner">
               <div class="avatar-col">
                 <div class="avatar-frame">
-                  <img src="https://github.com/sirajuddinhussien.png" alt="Mohamad Sirajuddin Hussien Bin Alminraz" />
+                  <img src="https://github.com/sirajuddinhussien.png" alt="Mohamad Sirajuddin Hussien Bin Alminraz" width="134" height="134" decoding="async" />
                 </div>
                 <span class="scholar-tag">UTM Undergraduate</span>
               </div>
@@ -1159,7 +1184,7 @@
         <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
           <div class="exp-header">
             <div class="exp-left-with-logo">
-              <img src="./assets/utmcircle.png" alt="UTM Logo" class="edu-logo" />
+              <img src="./assets/utmcircle.png" alt="UTM Logo" class="edu-logo" width="46" height="46" loading="lazy" decoding="async" />
               <div class="exp-left">
                 <h3>Universiti Teknologi Malaysia (UTM)</h3>
                 <div class="exp-meta">Bachelor in Computer Science (Data Engineering) with Honours</div>
@@ -1187,7 +1212,7 @@
         <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
           <div class="exp-header">
             <div class="exp-left-with-logo">
-              <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" class="edu-logo" />
+              <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" class="edu-logo" width="46" height="46" loading="lazy" decoding="async" />
               <div class="exp-left">
                 <h3>Kolej MARA Kuala Nerang</h3>
                 <div class="exp-meta">Foundation in Engineering &amp; Technology</div>
@@ -1215,7 +1240,7 @@
         <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
           <div class="exp-header">
             <div class="exp-left-with-logo">
-              <img src="./assets/mrsm.png" alt="MRSM Arau Logo" class="edu-logo" />
+              <img src="./assets/mrsm.png" alt="MRSM Arau Logo" class="edu-logo" width="46" height="46" loading="lazy" decoding="async" />
               <div class="exp-left">
                 <h3>MRSM Arau</h3>
                 <div class="exp-meta">Secondary Education · Science Stream</div>
@@ -1385,30 +1410,70 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Copied sirajuddin07@graduate.utm.my</div>
 
   <script>
-    // Expandable Hero "About Me" Drawer (open by default on page load)
+    // Cached DOM references
+    const mainContainer = document.querySelector('.container');
     const heroCard = document.getElementById('about');
     const aboutToggleBtn = document.getElementById('aboutToggleBtn');
     const aboutBtnLabel = document.getElementById('aboutBtnLabel');
+    const repoTree = document.getElementById('repoTree');
+    const repoBrandLink = document.getElementById('repoBrandLink');
+    const treeItems = Array.from(document.querySelectorAll('.tree-item'));
+    const pillGrid = document.getElementById('pillGrid');
+    const skillPills = Array.from(pillGrid.querySelectorAll('.skill-pill'));
+    const detailBox = document.getElementById('skillDetail');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
 
-    function setAboutExpanded(expand) {
+    const sectionTargets = new Map();
+    treeItems.forEach((el) => {
+      const href = el.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.getElementById(href.slice(1));
+        if (target) sectionTargets.set(href, target);
+      }
+    });
+
+    // Track mobile breakpoint with rAF-throttled passive resize listener
+    const mobileQuery = window.matchMedia('(max-width: 860px)');
+    let isMobileLayout = mobileQuery.matches;
+    let resizeRaf = 0;
+
+    window.addEventListener('resize', () => {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        isMobileLayout = mobileQuery.matches;
+        resizeRaf = 0;
+      });
+    }, { passive: true });
+
+    // Apply will-change only while an element is actively animating
+    function markAnimating(el) {
+      clearTimeout(el._animTimer);
+      el.classList.add('is-animating');
+      el._animTimer = setTimeout(() => {
+        el.classList.remove('is-animating');
+      }, 280);
+    }
+
+    // Expandable Hero "About Me" Drawer (open by default on page load)
+    function setAboutExpanded(expand, animate = true) {
       if (!heroCard || !aboutToggleBtn || !aboutBtnLabel) return;
+      if (animate) markAnimating(heroCard);
       heroCard.classList.toggle('expanded', expand);
       aboutToggleBtn.classList.toggle('active', expand);
       aboutToggleBtn.setAttribute('aria-expanded', String(expand));
       aboutBtnLabel.textContent = expand ? 'Hide Bio' : 'About Me';
     }
 
-    setAboutExpanded(true);
+    setAboutExpanded(true, false);
 
     aboutToggleBtn.addEventListener('click', () => {
       setAboutExpanded(!heroCard.classList.contains('expanded'));
     });
 
-    // Smooth Scroll + Active State for Left Sidebar Links
-    const treeItems = document.querySelectorAll('.tree-item');
-
+    // Smooth Scroll + Active State for Left Sidebar Links (Event Delegation)
     function scrollToSection(href, navKey) {
-      const target = document.querySelector(href);
+      const target = sectionTargets.get(href);
       if (!target) return;
 
       treeItems.forEach((el) => {
@@ -1421,69 +1486,67 @@
         return;
       }
 
-      const isMobile = window.innerWidth <= 860;
-      const offset = isMobile ? 112 : 32;
+      const offset = isMobileLayout ? 112 : 32;
       const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
     }
 
-    treeItems.forEach((item) => {
-      item.addEventListener('click', (e) => {
-        const href = item.getAttribute('href');
-        if (!href || !href.startsWith('#')) return;
-        e.preventDefault();
-        scrollToSection(href, item.dataset.nav);
-      });
+    repoTree.addEventListener('click', (e) => {
+      const item = e.target.closest('.tree-item');
+      if (!item) return;
+      const href = item.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      scrollToSection(href, item.dataset.nav);
     });
 
-    document.getElementById('repoBrandLink').addEventListener('click', (e) => {
+    repoBrandLink.addEventListener('click', (e) => {
       e.preventDefault();
       scrollToSection('#about', 'about');
     });
 
-    // Whole-card expandable cards (click + Enter/Space keyboard support)
+    // Whole-card expandable cards via Event Delegation (click + Enter/Space)
     function toggleExpCard(card) {
+      markAnimating(card);
       const isOpen = card.classList.toggle('open');
       card.setAttribute('aria-expanded', String(isOpen));
     }
 
-    document.querySelectorAll('.exp-card').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        toggleExpCard(card);
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.target !== card) return;
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleExpCard(card);
-        }
-      });
+    mainContainer.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      const card = e.target.closest('.exp-card');
+      if (card) toggleExpCard(card);
     });
 
-    // Interactive skill pill inspector
-    const skillPills = document.querySelectorAll('.skill-pill');
-    const detailBox = document.getElementById('skillDetail');
+    mainContainer.addEventListener('keydown', (e) => {
+      const card = e.target;
+      if (!card.classList || !card.classList.contains('exp-card')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleExpCard(card);
+      }
+    });
 
-    skillPills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        skillPills.forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
+    // Interactive skill pill inspector via Event Delegation
+    pillGrid.addEventListener('click', (e) => {
+      const pill = e.target.closest('.skill-pill');
+      if (!pill || pill.classList.contains('active')) return;
 
-        const title = document.createElement('strong');
-        title.textContent = `${pill.dataset.title}: `;
-        detailBox.replaceChildren(title, document.createTextNode(pill.dataset.desc || ''));
-      });
+      skillPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      const title = document.createElement('strong');
+      title.textContent = `${pill.dataset.title}: `;
+      detailBox.replaceChildren(title, document.createTextNode(pill.dataset.desc || ''));
     });
 
     // One-click email copy
-    const toast = document.getElementById('toast');
-    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+    let toastTimer = 0;
+    copyEmailBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('sirajuddin07@graduate.utm.my').catch(() => {});
       toast.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     });
   </script>
 </body>
