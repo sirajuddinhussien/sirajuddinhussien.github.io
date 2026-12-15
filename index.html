@@ -569,6 +569,8 @@
        SECTION HEADINGS
        ========================================================= */
     .section-title {
+      position: relative;
+      z-index: 0;
       scroll-margin-top: var(--space-8);
       display: flex;
       align-items: center;
@@ -612,14 +614,15 @@
        WHOLE-CARD EXPANDABLE GLASS CARDS
        ========================================================= */
     .stack {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
-      content-visibility: auto;
-      contain-intrinsic-size: auto 240px;
     }
 
     .exp-card {
+      position: relative;
       border-radius: var(--radius-lg);
       background: var(--glass-surface);
       border: 1px solid var(--glass-border);
@@ -627,11 +630,12 @@
       box-shadow: var(--glass-shadow);
       cursor: pointer;
       user-select: none;
-      contain: layout style;
       transition: transform var(--ease-out), border-color var(--ease-out), background-color var(--ease-out), box-shadow var(--ease-out);
     }
 
-    .exp-card:hover {
+    .exp-card:hover,
+    .exp-card:focus-visible {
+      z-index: 2;
       transform: translateY(-2px);
       background: var(--glass-surface-hover);
       border-color: var(--glass-border-hover);
