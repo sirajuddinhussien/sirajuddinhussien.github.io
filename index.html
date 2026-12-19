@@ -86,8 +86,8 @@
       --btn-solid-ink: #0b0d11;
       --btn-solid-hover: #dbe2ea;
 
-      --logo-plate: #ffffff;
-      --logo-pad: 4px 8px;
+      --logo-plate: transparent;
+      --logo-pad: 0px;
       --backdrop: rgba(0, 0, 0, 0.82);
     }
 
@@ -348,29 +348,30 @@
       border-bottom: 1px solid var(--line);
     }
 
-    /* Solid crisp portrait on the left, info shifted naturally toward center-right */
     .hero-grid {
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: 44px;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 40px;
       align-items: center;
     }
 
     .avatar-box {
-      width: 220px;
-      height: 220px;
-      border-radius: 12px;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
       overflow: hidden;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-subtle);
-      box-shadow: 0 8px 24px -16px rgba(10, 12, 16, 0.2);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--line-strong), 0 14px 32px -12px rgba(10, 12, 16, 0.25);
+      background: #0b0d11;
     }
 
     .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: 50% 54%;
+      transform: scale(2.15);
+      transform-origin: 50% 54%;
       display: block;
     }
 
@@ -443,11 +444,11 @@
 
     /* Hairline 4-Cell Spec Strip */
     .spec-strip {
-      margin-top: 32px;
+      margin-top: 36px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--bg-glass);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -588,6 +589,14 @@
       height: 100%;
       object-fit: contain;
       display: block;
+    }
+
+    /* Dark mode: soft white bloom hugs logo shapes instead of white box */
+    [data-theme="dark"] .affil-lockup img,
+    [data-theme="dark"] .edu-mark img {
+      filter:
+        drop-shadow(0 0 6px rgba(255, 255, 255, 0.75))
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.35));
     }
 
     .edu-school {
@@ -1130,7 +1139,9 @@
       .band-rail {
         position: static;
       }
+    }
 
+    @media (max-width: 640px) {
       .spec-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1276,10 +1287,10 @@
         <div class="hero-grid">
           <div class="avatar-box">
             <img
-              src="https://github.com/sirajuddinhussien.png"
+              src="./assets/sirajuddin-github-pic.jpg"
               alt="Mohamad Sirajuddin Hussien Bin Alminraz"
-              width="220"
-              height="220"
+              width="224"
+              height="224"
               fetchpriority="high"
               decoding="async"
             />
@@ -1299,7 +1310,7 @@
 
             <p class="hero-degree">Bachelor in Computer Science (Data Engineering) with Honours · UTM</p>
             <p class="hero-bio">
-              First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM) with a 4.00 engineering foundation from Kolej MARA Kuala Nerang. Focused on C++, Python, cloud infrastructure, and data-driven AI systems.
+              First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM). Focused on C++, Python, cloud infrastructure, and data-driven AI systems.
             </p>
 
             <div class="hero-actions">
@@ -1391,8 +1402,6 @@
               </div>
               <div class="metric-row">
                 <span class="chip chip-key">CGPA 4.00</span>
-                <span class="chip">IMONST 2025</span>
-                <span class="chip">Kangaroo Maths 2026</span>
               </div>
               <ul class="edu-bullets">
                 <li>Graduated with a perfect <strong>CGPA 4.00</strong> across calculus, differential equations, discrete mathematics, physics, chemistry, and C++ programming.</li>
@@ -1419,7 +1428,6 @@
               <div class="metric-row">
                 <span class="chip chip-key">SPM 6A+ 3A</span>
                 <span class="chip">CGPA 3.89</span>
-                <span class="chip chip-medal">MyNSO 2024 Silver</span>
               </div>
               <ul class="edu-bullets">
                 <li>Achieved <strong>6A+ 3A</strong> in SPM 2024 and graduated with <strong>CGPA 3.89</strong>.</li>
@@ -1828,7 +1836,7 @@
               <div class="ledger-year">2023 – 2024</div>
               <div>
                 <div class="ledger-top">
-                  <h4 class="ledger-title">Vice President, Student Representative Council</h4>
+                  <h4 class="ledger-title">Member, Student Representative Council</h4>
                   <span class="chip">Leadership</span>
                 </div>
                 <div class="ledger-org">MRSM Arau</div>
