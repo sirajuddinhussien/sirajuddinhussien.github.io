@@ -3,89 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sirajuddin Portfolio | Computer Science Student in UTM</title>
+  <title>Mohamad Sirajuddin Hussien — Computer Science (Data Engineering), UTM</title>
+  <meta name="description" content="e-Portfolio of Mohamad Sirajuddin Hussien Bin Alminraz, Computer Science (Data Engineering) undergraduate at Universiti Teknologi Malaysia (UTM)." />
+  <meta property="og:title" content="Mohamad Sirajuddin Hussien — Data Engineering Portfolio" />
+  <meta property="og:description" content="Year 1 Computer Science (Data Engineering) undergraduate at Universiti Teknologi Malaysia (UTM), Johor Bahru, Malaysia." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('siraj-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      /* Light theme palette: crisp white/light-grey surfaces, near-black text, sky-blue accent */
-      --bg-base: #f5f7fa;
-      --bg-top: #ffffff;
-      --bg-elevated: #ffffff;
-      --bg-glow-top: rgba(56, 189, 248, 0.14);
-      --bg-glow-side: rgba(125, 211, 252, 0.10);
-      --sidebar-bg: rgba(255, 255, 255, 0.78);
+      /* Paper-crisp Light Palette */
+      --bg: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --bg-subtle: #f7f8fa;
+      --bg-hover: rgba(15, 23, 42, 0.032);
+      --line: #e5e7eb;
+      --line-strong: #cbd5e1;
+      --grid-line: rgba(15, 23, 42, 0.04);
 
-      /* Light surfaces & borders */
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-surface: rgba(255, 255, 255, 0.88);
-      --glass-surface-hover: rgba(255, 255, 255, 0.96);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(0, 0, 0, 0.08);
-      --glass-border-hover: rgba(56, 189, 248, 0.65);
-      --glass-highlight: rgba(255, 255, 255, 0.95);
-      --glass-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      --glass-shadow-hover: 0 8px 22px rgba(56, 189, 248, 0.20);
-      --glass-blur: blur(10px);
+      --ink: #0a0c10;
+      --ink-2: #374151;
+      --ink-3: #64748b;
 
-      /* Typography colours (WCAG AA+) */
-      --text-main: #0a0a0a;
-      --text-muted: #444444;
-      --text-dim: #57606a;
+      --accent: #0057d9;
+      --accent-soft: rgba(0, 87, 217, 0.07);
+      --accent-line: rgba(0, 87, 217, 0.24);
 
-      /* Accent: light blue for fills/borders/glows; darker sky blue for WCAG AA text/links/icons */
-      --accent: #38bdf8;
-      --accent-light: #7dd3fc;
-      --accent-text: #0369a1;
-      --accent-icon: #0284c7;
-      --icon-muted: #6b7280;
-      --section-icon-bg: rgba(56, 189, 248, 0.12);
-      --accent-bg: rgba(56, 189, 248, 0.14);
-      --accent-bg-strong: rgba(56, 189, 248, 0.22);
-      --accent-border: rgba(56, 189, 248, 0.50);
-      --accent-glow: 0 8px 22px rgba(56, 189, 248, 0.28);
+      --gold: #9a5b00;
+      --gold-soft: rgba(217, 119, 6, 0.09);
+      --gold-line: rgba(217, 119, 6, 0.28);
 
-      /* Code previews & missing image placeholders */
-      --code-bg: #f8fafc;
-      --code-text: #1e293b;
-      --placeholder-bg: #eef2f6;
-      --lightbox-backdrop: rgba(10, 10, 10, 0.72);
+      --btn-solid-bg: #0a0c10;
+      --btn-solid-ink: #ffffff;
+      --btn-solid-hover: #1f2937;
 
-      /* Buttons (Primary: black fill/white text; Secondary: white fill/light-blue border) */
-      --btn-primary-bg: #0a0a0a;
-      --btn-primary-text: #ffffff;
-      --btn-primary-border: #0a0a0a;
-      --btn-secondary-bg: rgba(255, 255, 255, 0.90);
-      --btn-secondary-text: #0a0a0a;
-      --btn-secondary-border: var(--accent-border);
+      --logo-plate: transparent;
+      --logo-pad: 0px;
+      --backdrop: rgba(10, 12, 16, 0.72);
+      --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 
-      /* Scrollbar, toast & focus */
-      --scrollbar-track: transparent;
-      --scrollbar-thumb: rgba(0, 0, 0, 0.14);
-      --scrollbar-thumb-hover: rgba(0, 0, 0, 0.24);
-      --toast-bg: rgba(255, 255, 255, 0.95);
-      --focus-ring: 0 0 0 2px var(--bg-top), 0 0 0 4px var(--accent);
-
-      /* Consistent spacing, radii & typography */
-      --sidebar-w: 272px;
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --radius-pill: 999px;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --ease-out: 250ms ease;
+      --max-w: 1040px;
+      --rail-w: 204px;
+      --nav-h: 56px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    * {
+    [data-theme="dark"] {
+      --bg: #0b0d11;
+      --bg-glass: rgba(11, 13, 17, 0.86);
+      --bg-subtle: #12161f;
+      --bg-hover: rgba(255, 255, 255, 0.04);
+      --line: #1e2430;
+      --line-strong: #323b4d;
+      --grid-line: rgba(255, 255, 255, 0.032);
+
+      --ink: #f3f5f8;
+      --ink-2: #b8c0cc;
+      --ink-3: #7d8796;
+
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.10);
+      --accent-line: rgba(88, 166, 255, 0.30);
+
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.10);
+      --gold-line: rgba(251, 191, 36, 0.28);
+
+      --btn-solid-bg: #f3f5f8;
+      --btn-solid-ink: #0b0d11;
+      --btn-solid-hover: #dbe2ea;
+
+      --logo-plate: #ffffff;
+      --logo-pad: 4px 8px;
+      --backdrop: rgba(0, 0, 0, 0.82);
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -93,799 +99,865 @@
 
     html {
       scroll-behavior: smooth;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
     }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 60% -8%, var(--bg-glow-top), transparent 68%),
-        radial-gradient(ellipse 60% 40% at 95% 32%, var(--bg-glow-side), transparent 64%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 100%);
-      background-repeat: no-repeat;
-      background-attachment: scroll;
-      color: var(--text-main);
+      color: var(--ink);
+      background-color: var(--bg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
       overflow-x: clip;
+      position: relative;
     }
 
-    /* Set pointer affordance once in the base layer */
-    a[href],
-    button:not(:disabled),
-    [role="button"] {
-      cursor: pointer;
-    }
-
-    button:disabled {
-      cursor: default;
-    }
-
-    :is(a, button, [role="button"]):focus-visible {
-      outline: none;
-      box-shadow: var(--focus-ring);
-    }
-
-    /* Fixed GitHub-style left repository sidebar */
-    .repo-sidebar {
+    /* Subtle top-anchored grid that softly fades out down the page */
+    body::before {
+      content: '';
       position: fixed;
       top: 0;
       left: 0;
-      width: var(--sidebar-w);
+      right: 0;
       height: 100vh;
-      overflow-y: auto;
-      padding: var(--space-6) var(--space-4) var(--space-8);
-      background: var(--sidebar-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border-right: 1px solid var(--glass-border);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      z-index: 50;
-      scrollbar-width: thin;
-      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: top center;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 88%);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 88%);
+      pointer-events: none;
+      z-index: -1;
     }
 
-    .repo-sidebar::-webkit-scrollbar {
-      width: 6px;
+    a[href], button:not(:disabled) {
+      cursor: pointer;
     }
 
-    .repo-sidebar::-webkit-scrollbar-track {
-      background: var(--scrollbar-track);
+    :is(a, button, [tabindex]):focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
     }
 
-    .repo-sidebar::-webkit-scrollbar-thumb {
-      background: var(--scrollbar-thumb);
-      border-radius: var(--radius-pill);
-    }
-
-    .repo-sidebar::-webkit-scrollbar-thumb:hover {
-      background: var(--scrollbar-thumb-hover);
-    }
-
-    .repo-header {
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-md);
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-
-    .repo-title-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      text-decoration: none;
-      color: var(--accent-text);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      border-radius: var(--space-1);
-      transition: color var(--ease-out);
-    }
-
-    .repo-title-row:hover {
-      color: var(--text-main);
-    }
-
-    .repo-branch-row {
-      margin-top: var(--space-3);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-    }
-
-    .branch-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent-text);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-    }
-
-    .repo-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-dim);
-    }
-
-    .files-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      padding: 0 var(--space-2);
-    }
-
-    .repo-tree {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .tree-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      padding: 10px var(--space-3);
-      min-height: 42px;
-      border-radius: var(--radius-md);
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid transparent;
-      transition: background-color var(--ease-out), border-color var(--ease-out), color var(--ease-out), transform var(--ease-out);
-    }
-
-    .tree-item:hover {
-      color: var(--text-main);
-      background: var(--glass-surface-hover);
-      border-color: var(--glass-border-hover);
-      transform: translateX(2px);
-    }
-
-    .icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--icon-muted);
-      transition: color var(--ease-out);
-    }
-
-    .icon svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .icon-repo {
-      width: 16px;
-      height: 16px;
-      color: var(--accent-icon);
-    }
-
-    .icon-branch {
-      width: 13px;
-      height: 13px;
-      color: var(--accent-icon);
-    }
-
-    .icon-nav {
-      width: 18px;
-      height: 18px;
-    }
-
-    .tree-item:hover .icon-nav,
-    .tree-item.active .icon-nav {
-      color: var(--accent-icon);
-    }
-
-    .tree-item.active {
-      color: var(--accent-text);
-      font-weight: 600;
-      background: var(--accent-bg);
-      border-color: var(--accent-border);
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      padding: var(--space-3) var(--space-2) 0;
-      border-top: 1px solid var(--glass-border);
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      line-height: 1.55;
-    }
-
-    /* Main scrollable area */
-    .main-wrapper {
-      display: block;
-      margin-left: var(--sidebar-w);
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: var(--space-8) var(--space-6) 72px;
-    }
-
-    /* Buttons and action links */
-    .glass-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-2);
-      padding: 10px 18px;
-      min-height: 44px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--btn-primary-text);
-      text-decoration: none;
-      border: 1px solid var(--btn-primary-border);
-      background: var(--btn-primary-bg);
-      box-shadow: var(--glass-shadow);
-      transition: transform var(--ease-out), border-color var(--ease-out), background-color var(--ease-out), color var(--ease-out), box-shadow var(--ease-out);
-    }
-
-    .glass-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-      box-shadow: var(--accent-glow);
-    }
-
-    .glass-btn:active {
-      transform: scale(0.98);
-    }
-
-    .glass-btn.sm {
-      padding: 7px 14px;
-      min-height: 36px;
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 100;
+      padding: 8px 14px;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-ink);
       font-size: 0.82rem;
-      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: top var(--ease);
     }
 
-    .glass-btn.link-accent {
-      color: var(--btn-secondary-text);
-      border-color: var(--btn-secondary-border);
-      background: var(--btn-secondary-bg);
-      box-shadow: var(--glass-shadow);
+    .skip-link:focus {
+      top: 12px;
     }
 
-    .glass-btn.link-accent:hover {
-      color: var(--accent-text);
-      border-color: var(--accent);
-      background: var(--bg-top);
-      box-shadow: var(--accent-glow);
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
     }
 
-    .btn-arrow {
-      display: inline-flex;
-      align-items: center;
-      color: var(--accent-light);
-      transition: transform var(--ease-out);
+    /* ================= Top Precision Bar ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .glass-btn.active .btn-arrow {
-      transform: rotate(180deg);
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 1.5px;
+      width: 0%;
+      background: var(--accent);
+      pointer-events: none;
+      transition: width 60ms linear;
     }
 
-    /* Header and About Me card */
-    .hero {
-      scroll-margin-top: var(--space-8);
-      padding: var(--space-6);
-      border-radius: var(--radius-lg);
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      box-shadow: var(--glass-shadow);
-      margin-bottom: var(--space-8);
-      contain: layout style;
-      transition: border-color var(--ease-out);
-    }
-
-    .hero-compact {
+    .topbar-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-5);
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .hero-title-group {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .hero-heading-row {
-      display: flex;
-      align-items: center;
-      gap: var(--space-4);
-      flex-wrap: wrap;
-    }
-
-    .hero-title-group h1 {
-      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-    }
-
-    .hero-logos {
+    .site-id {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-3);
+      gap: 4px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      border-radius: 4px;
     }
 
-    .affil-logo {
-      height: clamp(1.6rem, 3.2vw, 2.1rem);
-      width: auto;
-      object-fit: contain;
-      display: block;
-      background: transparent;
-      border: none;
-      padding: 0;
-      border-radius: 0;
-      box-shadow: none;
+    .site-id-slash {
+      color: var(--ink-3);
+      font-weight: 400;
     }
 
-    .hero-sub {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: var(--space-1);
-    }
-
-    /* Slide-down About Me drawer */
-    .about-drawer-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows var(--ease-out), opacity var(--ease-out);
-    }
-
-    .hero.is-animating .about-drawer-wrap {
-      will-change: grid-template-rows, opacity;
-    }
-
-    .hero.expanded .about-drawer-wrap {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .about-drawer {
-      overflow: hidden;
-      min-height: 0;
-      contain: layout paint;
-    }
-
-    .about-inner {
-      margin-top: var(--space-5);
-      padding-top: var(--space-5);
-      border-top: 1px solid var(--glass-border);
-      display: grid;
-      grid-template-columns: 148px 1fr;
-      gap: var(--space-6);
-      align-items: start;
-    }
-
-    .avatar-col {
+    .topnav {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: var(--space-3);
+      gap: 26px;
+      height: 100%;
     }
 
-    .avatar-frame {
-      width: 140px;
-      height: 140px;
-      border-radius: var(--radius-lg);
-      padding: 3px;
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+    .topnav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      transition: color var(--ease);
+      white-space: nowrap;
     }
 
-    .avatar-frame img {
+    .topnav a:hover {
+      color: var(--ink);
+    }
+
+    .topnav a.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .topnav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--bg-glass);
+      color: var(--ink-2);
+      border-radius: 6px;
+      transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      min-height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--line-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-solid {
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-ink);
+      border-color: var(--btn-solid-bg);
+      font-weight: 600;
+    }
+
+    .btn-solid:hover {
+      background: var(--btn-solid-hover);
+      border-color: var(--btn-solid-hover);
+      color: var(--btn-solid-ink);
+    }
+
+    .btn-xs {
+      padding: 5px 11px;
+      min-height: 30px;
+      font-size: 0.78rem;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ================= Hero Dossier ================= */
+    .hero {
+      padding: 52px 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Solid crisp portrait on the left, info shifted naturally toward center-right */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .avatar-box {
+      width: 220px;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-subtle);
+      box-shadow: 0 8px 24px -16px rgba(10, 12, 16, 0.2);
+    }
+
+    .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: calc(var(--radius-lg) - 3px);
+      object-position: center top;
       display: block;
-      background: var(--bg-elevated);
     }
 
-    .scholar-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--accent-text);
-      padding: var(--space-1) 10px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      text-align: center;
-    }
-
-    .biodata-col {
+    .hero-copy {
       min-width: 0;
     }
 
-    .biodata-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3);
-      margin-bottom: var(--space-4);
+    .hero-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
-    .bio-item {
-      min-width: 0;
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-md);
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
+    .hero-name {
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink);
     }
 
-    .bio-item.full {
-      grid-column: 1 / -1;
-    }
-
-    .bio-label {
-      display: block;
+    .hero-fullname {
+      margin-top: 5px;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-dim);
-      margin-bottom: 2px;
+      font-size: 0.77rem;
+      color: var(--ink-3);
     }
 
-    .bio-value {
+    .affil-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: var(--logo-pad);
+      background: var(--logo-plate);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .affil-lockup img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-main);
-      word-break: break-word;
     }
 
-    .bio-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: var(--space-4);
-      line-height: 1.65;
+    .hero-degree {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .hero-bio {
+      margin-top: 8px;
+      max-width: 58ch;
+      font-size: 0.93rem;
+      color: var(--ink-2);
+      line-height: 1.62;
     }
 
     .hero-actions {
+      margin-top: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2);
-    }
-
-    /* Section headings and subgroup labels */
-    .section-title {
-      position: relative;
-      z-index: 0;
-      scroll-margin-top: var(--space-8);
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      margin: var(--space-8) 0 var(--space-3);
+      gap: 8px;
     }
 
-    .section-title h2 {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text-main);
+    /* Hairline 4-Cell Spec Strip */
+    .spec-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
     }
 
-    .section-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
-      background: var(--section-icon-bg);
-      color: var(--accent-icon);
+    .spec-cell {
+      padding: 15px 18px;
+      min-width: 0;
+      transition: background-color var(--ease);
     }
 
-    .section-icon svg {
-      width: 20px;
-      height: 20px;
+    .spec-cell:hover {
+      background: var(--bg-hover);
     }
 
-    .section-hint {
+    .spec-cell + .spec-cell {
+      border-left: 1px solid var(--line);
+    }
+
+    .spec-key {
+      display: block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      white-space: nowrap;
+      font-size: 0.69rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 4px;
     }
 
-    .subgroup {
-      margin-top: var(--space-5);
+    .spec-val {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.38;
     }
 
-    .subgroup:first-of-type {
-      margin-top: var(--space-3);
+    /* ================= Asymmetric Editorial Sections ================= */
+    .band {
+      padding: 58px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: var(--nav-h);
     }
 
-    .subgroup:not(:has(.exp-card)) {
-      display: none;
+    .band-grid {
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
     }
 
-    .subgroup-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-bottom: var(--space-3);
-      padding: 0 2px;
+    .band-rail {
+      position: sticky;
+      top: calc(var(--nav-h) + 28px);
     }
 
-    .subgroup-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-
-    .subgroup-note {
+    .band-num {
+      display: block;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-dim);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
     }
 
-    /* Whole-card expandable cards (no backdrop-filter for scroll/hover performance) */
-    .stack {
-      position: relative;
-      z-index: 1;
+    .band-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* ================= Education Rows ================= */
+    .edu-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
     }
 
-    .exp-card {
-      position: relative;
-      scroll-margin-top: var(--space-8);
-      border-radius: var(--radius-lg);
-      background: var(--glass-surface);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-highlight);
-      box-shadow: var(--glass-shadow);
-      user-select: none;
-      transition: transform var(--ease-out), border-color var(--ease-out), background-color var(--ease-out), box-shadow var(--ease-out);
+    .edu-row {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
     }
 
-    .exp-card:hover,
-    .exp-card:focus-visible {
-      z-index: 2;
-      transform: translateY(-2px);
-      background: var(--glass-surface-hover);
-      border-color: var(--glass-border-hover);
-      box-shadow: var(--glass-shadow-hover);
+    .edu-row:first-child {
+      padding-top: 0;
+      border-top: none;
     }
 
-    .exp-card.is-animating,
-    .exp-card.is-animating .exp-chevron,
-    .exp-card.is-animating .exp-body-wrap {
-      will-change: transform, opacity;
+    .edu-row:last-child {
+      padding-bottom: 0;
     }
 
-    .exp-card.open {
-      border-color: var(--glass-border-hover);
-    }
-
-    .exp-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      padding: var(--space-5);
-    }
-
-    .exp-left-with-logo {
-      display: flex;
-      align-items: center;
-      gap: var(--space-4);
-      min-width: 0;
-    }
-
-    .edu-logo {
-      width: 46px;
-      height: 46px;
-      object-fit: contain;
-      flex-shrink: 0;
-      display: block;
-      background: transparent;
-      border: none;
-      padding: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .exp-left {
-      min-width: 0;
-    }
-
-    .exp-left h3,
-    .exp-left h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 3px;
-      line-height: 1.35;
-    }
-
-    .exp-meta {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    .exp-badge {
-      display: inline-block;
-      margin-top: var(--space-2);
-      padding: 2px 9px;
-      border-radius: var(--radius-sm);
+    .edu-time {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--accent-text);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
+      font-size: 0.76rem;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+      padding-top: 3px;
     }
 
-    .exp-chevron-wrap {
+    .edu-time .loc {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    .edu-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .edu-mark {
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
-      color: var(--accent-text);
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
-      transition: border-color var(--ease-out), background-color var(--ease-out), color var(--ease-out);
+      border-radius: 6px;
+      background: var(--logo-plate);
+      padding: 2px;
     }
 
-    .exp-card:hover .exp-chevron-wrap,
-    .exp-card.open .exp-chevron-wrap {
-      border-color: var(--accent-border);
-      background: var(--accent-bg);
-    }
-
-    .exp-chevron {
-      width: 16px;
-      height: 16px;
+    .edu-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       display: block;
-      transition: transform var(--ease-out);
     }
 
-    .exp-card.open .exp-chevron {
-      transform: rotate(180deg);
+    .edu-school {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.3;
     }
 
-    .exp-body-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows var(--ease-out), opacity var(--ease-out);
+    .edu-prog {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      margin-top: 2px;
     }
 
-    .exp-card.open .exp-body-wrap {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .exp-body {
-      overflow: hidden;
-      min-height: 0;
-      contain: layout paint;
-    }
-
-    .exp-inner {
-      padding: var(--space-4) var(--space-5) var(--space-5);
-      border-top: 1px solid var(--glass-border);
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      user-select: text;
+    .metric-row {
+      margin-top: 10px;
       display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .exp-inner ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
-    .exp-inner strong {
-      color: var(--text-main);
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+    }
+
+    .chip-key {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+    }
+
+    .chip-medal {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-line);
       font-weight: 600;
     }
 
-    .card-actions {
+    .edu-bullets {
+      margin-top: 10px;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+
+    .edu-bullets strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ================= Coursework & Projects ================= */
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 0 2px 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      white-space: nowrap;
+      transition: color var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .tab-count {
+      margin-left: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+
+    .entries {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entry {
+      position: relative;
+      padding: 20px 14px 20px 16px;
+      margin-left: -16px;
+      border-bottom: 1px solid var(--line);
+      border-left: 2px solid transparent;
+      scroll-margin-top: calc(var(--nav-h) + 24px);
+      transition: border-left-color var(--ease), background-color var(--ease);
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .entry:hover {
+      border-left-color: var(--line-strong);
+      background: var(--bg-hover);
+    }
+
+    .entry[hidden] {
+      display: none;
+    }
+
+    .entry.is-flash {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .entry-kind {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .entry-meta {
+      margin-top: 3px;
+      font-size: 0.83rem;
+      color: var(--ink-3);
+    }
+
+    .entry-body {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.58;
+      max-width: 66ch;
+    }
+
+    .entry-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .entry-actions {
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-2);
+      gap: 8px;
     }
 
-    .plain-status {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-dim);
-    }
-
-    .inline-ref {
-      color: var(--accent-text);
-      font-weight: 600;
+    .text-link {
+      color: var(--accent);
+      font-weight: 500;
       text-decoration: underline;
       text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
     }
 
-    .inline-ref:hover {
-      color: var(--text-main);
+    .text-link:hover {
+      color: var(--ink);
     }
 
-    /* Scrollable plain-CSS code preview */
-    .code-preview {
-      max-width: 100%;
-      max-height: 220px;
-      overflow: auto;
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-md);
-      background: var(--code-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--code-text);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.55;
-      white-space: pre;
-      tab-size: 2;
+    /* ================= Skills Matrix ================= */
+    .matrix {
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Visual evidence 16:9 gallery and neutral placeholders */
-    .media-gallery {
+    .matrix-row {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: var(--space-3);
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
     }
 
-    .media-gallery[hidden] {
+    .matrix-row:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .matrix-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .matrix-cat {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-top: 3px;
+    }
+
+    .skill-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .skill-item h3 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .skill-item p {
+      margin-top: 3px;
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .skill-refs {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 0.8rem;
+    }
+
+    /* ================= Achievements & Leadership Ledger ================= */
+    .sub-head {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sub-block + .sub-block {
+      margin-top: 32px;
+    }
+
+    .sub-block[hidden],
+    .sub-block:not(:has(.ledger-row)) {
+      display: none;
+    }
+
+    .ledger-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ledger-year {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+      padding-top: 2px;
+    }
+
+    .ledger-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ledger-org {
+      font-size: 0.83rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .ledger-note {
+      margin-top: 6px;
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+
+    /* ================= Progressive Evidence Thumbnails ================= */
+    .media-strip {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+
+    .media-strip[hidden] {
       display: none;
     }
 
     .media-slot {
       position: relative;
       aspect-ratio: 16 / 9;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--glass-border);
-      background: var(--placeholder-bg);
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-subtle);
       overflow: hidden;
+    }
+
+    .media-slot.is-missing {
+      display: none;
     }
 
     .media-trigger {
@@ -896,12 +968,6 @@
       border: none;
       background: transparent;
       position: relative;
-      overflow: hidden;
-      border-radius: inherit;
-    }
-
-    .media-trigger:focus-visible {
-      box-shadow: var(--focus-ring);
     }
 
     .media-slot img {
@@ -910,7 +976,7 @@
       object-fit: cover;
       display: block;
       opacity: 0;
-      transition: opacity var(--ease-out), transform var(--ease-out);
+      transition: opacity var(--ease), transform 240ms ease;
     }
 
     .media-slot.is-loaded img {
@@ -918,128 +984,121 @@
     }
 
     .media-slot.is-loaded .media-trigger:hover img {
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
 
-    .media-slot.is-missing img {
-      display: none;
-    }
-
-    .media-placeholder {
+    .media-tag {
       position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-3);
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-dim);
-      background: var(--placeholder-bg);
+      left: 6px;
+      bottom: 6px;
+      max-width: calc(100% - 12px);
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(10, 12, 16, 0.78);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
     }
 
-    .media-slot.is-missing .media-placeholder {
-      display: flex;
-    }
-
-    /* Native accessible lightbox */
+    /* ================= Lightbox ================= */
     dialog.lightbox {
       margin: auto;
       padding: 0;
       max-width: min(92vw, 960px);
       max-height: 92vh;
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
     dialog.lightbox::backdrop {
-      background: var(--lightbox-backdrop);
+      background: var(--backdrop);
+      backdrop-filter: blur(3px);
     }
 
     .lightbox-inner {
-      padding: var(--space-4);
+      padding: 16px;
     }
 
-    .lightbox-top {
+    .lightbox-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
-      margin-bottom: var(--space-3);
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .lightbox-caption {
-      font-size: 0.9rem;
+    .lightbox-cap {
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--ink);
     }
 
-    .lightbox-close {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--glass-border);
-      background: var(--bg-base);
-      color: var(--text-main);
-      transition: border-color var(--ease-out), background-color var(--ease-out);
-    }
-
-    .lightbox-close:hover {
-      border-color: var(--glass-border-hover);
-      background: var(--accent-bg);
-    }
-
-    .lightbox-media {
+    .lightbox-img {
       display: block;
       max-width: 100%;
       max-height: 76vh;
       width: auto;
       height: auto;
       margin: 0 auto;
-      border-radius: var(--radius-md);
+      border-radius: 6px;
       object-fit: contain;
     }
 
-    /* Footer & toast */
+    /* ================= Footer & Toast ================= */
     footer {
-      margin-top: 44px;
-      padding-top: var(--space-5);
-      border-top: 1px solid var(--glass-border);
+      padding: 28px 0 48px;
+      font-size: 0.82rem;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: var(--space-3);
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      content-visibility: auto;
-      contain-intrinsic-size: auto 60px;
+      gap: 12px;
+    }
+
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .footer-right a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .footer-right a:hover {
+      color: var(--ink);
+      text-decoration: underline;
     }
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      padding: 11px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent-text);
-      background: var(--toast-bg);
-      border: 1px solid var(--accent-border);
-      box-shadow: var(--glass-shadow);
+      bottom: 20px;
+      right: 20px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-ink);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
-      transition: opacity var(--ease-out), transform var(--ease-out);
-      z-index: 60;
+      transition: opacity var(--ease), transform var(--ease);
+      z-index: 90;
     }
 
     .toast.show {
@@ -1047,619 +1106,764 @@
       transform: translateY(0);
     }
 
-    /* Tablet and narrow layout adjustments (<= 860px) */
-    @media (max-width: 860px) {
-      .repo-sidebar {
-        position: sticky;
-        top: 0;
-        width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--glass-border);
-        padding: var(--space-3) var(--space-4);
-        gap: var(--space-2);
+    /* ================= Responsive ================= */
+    @media (max-width: 880px) {
+      .wrap {
+        padding: 0 20px;
       }
 
-      .repo-branch-row,
-      .files-label,
-      .sidebar-footer {
-        display: none;
+      .hero-grid {
+        grid-template-columns: 184px minmax(0, 1fr);
+        gap: 28px;
       }
 
-      .repo-header {
-        padding: var(--space-2) var(--space-3);
+      .avatar-box {
+        width: 184px;
+        height: 184px;
       }
 
-      .repo-tree {
-        flex-direction: row;
-        overflow-x: auto;
-        gap: 6px;
-        padding-bottom: 2px;
-        scrollbar-width: none;
-      }
-
-      .repo-tree::-webkit-scrollbar {
-        display: none;
-      }
-
-      .tree-item {
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 9px 12px;
-        min-height: 44px;
-        font-size: 0.84rem;
-      }
-
-      .tree-item:hover {
-        transform: none;
-      }
-
-      .main-wrapper {
-        margin-left: 0;
-      }
-
-      .container {
-        padding: var(--space-5) var(--space-4) 64px;
-      }
-
-      .hero {
-        scroll-margin-top: 112px;
-        padding: var(--space-5);
-      }
-
-      .section-title,
-      .exp-card {
-        scroll-margin-top: 112px;
-      }
-
-      .edu-logo {
-        width: 38px;
-        height: 38px;
-      }
-
-      .exp-header {
-        padding: var(--space-4);
-        gap: var(--space-3);
-      }
-
-      .exp-inner {
-        padding: var(--space-3) var(--space-4) var(--space-4);
-      }
-
-      .glass-btn.sm {
-        min-height: 44px;
-        padding: 9px 14px;
-      }
-
-      .about-inner {
+      .band-grid {
         grid-template-columns: 1fr;
-        gap: var(--space-4);
+        gap: 22px;
       }
 
-      .avatar-col {
-        flex-direction: row;
-        align-items: center;
+      .band-rail {
+        position: static;
       }
 
-      .avatar-frame {
-        width: 88px;
-        height: 88px;
-        border-radius: var(--radius-md);
+      .spec-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .avatar-frame img {
-        border-radius: calc(var(--radius-md) - 3px);
+      .spec-cell:nth-child(3) {
+        border-left: none;
+        border-top: 1px solid var(--line);
       }
 
-      .biodata-grid {
-        grid-template-columns: 1fr;
+      .spec-cell:nth-child(4) {
+        border-top: 1px solid var(--line);
       }
     }
 
-    @media (max-width: 520px) {
-      .media-gallery {
+    @media (max-width: 680px) {
+      .topbar {
+        height: auto;
+      }
+
+      .topbar-inner {
+        flex-wrap: wrap;
+        padding: 10px 0 0;
+        gap: 8px;
+      }
+
+      .topnav {
+        order: 3;
+        width: 100%;
+        height: 40px;
+        gap: 18px;
+        overflow-x: auto;
+        border-top: 1px solid var(--line);
+        scrollbar-width: none;
+      }
+
+      .topnav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero {
+        padding: 32px 0 32px;
+      }
+
+      .hero-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .avatar-box {
+        width: 148px;
+        height: 148px;
+      }
+
+      .edu-row,
+      .matrix-row,
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .band {
+        padding: 40px 0;
+        scroll-margin-top: 96px;
+      }
+
+      .entry {
+        margin-left: 0;
+        padding: 18px 8px 18px 12px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .spec-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-cell + .spec-cell {
+        border-left: none;
+        border-top: 1px solid var(--line);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
     }
+
+    /* Clean Print / Resume Export */
+    @media print {
+      body::before, .topbar, .tab-bar, .hero-actions, .entry-actions, .media-strip, .toast {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .hero { padding: 16px 0 20px; }
+      .band { padding: 20px 0; break-inside: avoid; }
+      .band-grid { grid-template-columns: 150px 1fr; gap: 20px; }
+      .band-rail { position: static; }
+    }
   </style>
 </head>
 <body>
-  <!-- Fixed GitHub-repo style left sidebar -->
-  <aside class="repo-sidebar" aria-label="Portfolio Navigation">
-    <div class="repo-header">
-      <a href="#about" class="repo-title-row" id="repoBrandLink">
-        <span class="icon icon-repo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
-          </svg>
-        </span>
-        <span>sirajuddinhussien.github.io</span>
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="site-id">
+        <span>sirajuddinhussien</span><span class="site-id-slash">ePortfolio</span>
       </a>
-      <div class="repo-branch-row">
-        <span class="branch-pill">
-          <span class="icon icon-branch" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="6" x2="6" y1="3" y2="15" />
-              <circle cx="18" cy="6" r="3" />
-              <circle cx="6" cy="18" r="3" />
-              <path d="M18 9a9 9 0 0 1-9 9" />
-            </svg>
-          </span>
-          <span>main</span>
-        </span>
-        <span class="repo-tag">e-Portfolio</span>
+
+      <nav class="topnav" aria-label="Primary Navigation">
+        <a href="#education" data-nav="education">Education</a>
+        <a href="#projects" data-nav="projects">Coursework</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#achievements" data-nav="achievements">Achievements</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
 
-    <div class="files-label">Sections</div>
+  <main id="content">
+    <!-- Hero Dossier -->
+    <section class="hero" id="top" aria-label="Profile">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="avatar-box">
+            <img
+              src="https://github.com/sirajuddinhussien.png"
+              alt="Mohamad Sirajuddin Hussien Bin Alminraz"
+              width="220"
+              height="220"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
 
-    <nav class="repo-tree" id="repoTree">
-      <a href="#about" class="tree-item active" data-nav="about">
-        <span class="icon icon-nav" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-        </span>
-        <span>About Me</span>
-      </a>
-      <a href="#education" class="tree-item" data-nav="education">
-        <span class="icon icon-nav" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-            <path d="M22 10v6" />
-            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-          </svg>
-        </span>
-        <span>Education</span>
-      </a>
-      <a href="#certificates-achievements" class="tree-item" data-nav="certificates-achievements">
-        <span class="icon icon-nav" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="6" />
-            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-          </svg>
-        </span>
-        <span>Certificates &amp; Achievements</span>
-      </a>
-      <a href="#projects" class="tree-item" data-nav="projects">
-        <span class="icon icon-nav" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 7v14" />
-            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-          </svg>
-        </span>
-        <span>Coursework</span>
-      </a>
-      <a href="#skills" class="tree-item" data-nav="skills">
-        <span class="icon icon-nav" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="4 17 10 11 4 5" />
-            <line x1="12" x2="20" y1="19" y2="19" />
-          </svg>
-        </span>
-        <span>Skills</span>
-      </a>
-    </nav>
-
-    <div class="sidebar-footer">
-      UTM · Data Engineering<br />
-      Johor Bahru, Malaysia
-    </div>
-  </aside>
-
-  <!-- Main scrollable content -->
-  <main class="main-wrapper">
-    <div class="container">
-      <!-- Header & Default-Expanded About Me Card -->
-      <section class="hero expanded" id="about">
-        <div class="hero-compact">
-          <div class="hero-title-group">
-            <div class="hero-heading-row">
-              <h1>Sirajuddin Portfolio</h1>
-              <div class="hero-logos">
-                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" class="affil-logo" width="104" height="34" decoding="async" />
-                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" class="affil-logo" width="28" height="34" decoding="async" />
+          <div class="hero-copy">
+            <div class="hero-header-row">
+              <div>
+                <h1 class="hero-name">Sirajuddin Hussien</h1>
+                <div class="hero-fullname">Mohamad Sirajuddin Hussien Bin Alminraz</div>
+              </div>
+              <div class="affil-lockup" aria-label="Affiliations">
+                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" height="30" decoding="async" data-hide-on-error />
+                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" height="30" decoding="async" data-hide-on-error />
               </div>
             </div>
-            <div class="hero-sub">Computer Science Student in UTM</div>
-          </div>
-          <button type="button" class="glass-btn active" id="aboutToggleBtn" aria-expanded="true">
-            <span id="aboutBtnLabel">Hide Bio</span>
-            <span class="btn-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-        </div>
 
-        <div class="about-drawer-wrap">
-          <div class="about-drawer">
-            <div class="about-inner">
-              <div class="avatar-col">
-                <div class="avatar-frame">
-                  <img src="https://github.com/sirajuddinhussien.png" alt="Mohamad Sirajuddin Hussien Bin Alminraz" width="134" height="134" fetchpriority="high" decoding="async" />
-                </div>
-                <span class="scholar-tag">UTM Undergraduate</span>
-              </div>
+            <p class="hero-degree">Bachelor in Computer Science (Data Engineering) with Honours · UTM</p>
+            <p class="hero-bio">
+              First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM) with a 4.00 engineering foundation from Kolej MARA Kuala Nerang. Focused on C++, Python, cloud infrastructure, and data-driven AI systems.
+            </p>
 
-              <div class="biodata-col">
-                <div class="biodata-grid">
-                  <div class="bio-item full">
-                    <span class="bio-label">Full Name</span>
-                    <span class="bio-value">Mohamad Sirajuddin Hussien Bin Alminraz</span>
-                  </div>
-                  <div class="bio-item full">
-                    <span class="bio-label">Course / Programme</span>
-                    <span class="bio-value">Bachelor in Computer Science (Data Engineering) with Honours</span>
-                  </div>
-                  <div class="bio-item">
-                    <span class="bio-label">Current Semester</span>
-                    <span class="bio-value">Year 1 · Semester 1 (Oct 2026)</span>
-                  </div>
-                  <div class="bio-item">
-                    <span class="bio-label">Current CGPA</span>
-                    <span class="bio-value">In Progress</span>
-                  </div>
-                  <div class="bio-item">
-                    <span class="bio-label">Campus &amp; Location</span>
-                    <span class="bio-value">UTM Johor Bahru, Malaysia</span>
-                  </div>
-                  <div class="bio-item">
-                    <span class="bio-label">Sponsorship</span>
-                    <span class="bio-value">IESP MARA</span>
-                  </div>
-                </div>
-
-                <p class="bio-desc">
-                  First-year Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM) with a strong engineering foundation from Kolej MARA Kuala Nerang. Now focused on C++, Python, cloud infrastructure, and data-driven AI systems.
-                </p>
-
-                <div class="hero-actions">
-                  <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="glass-btn sm">GitHub Profile ↗</a>
-                  <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="glass-btn sm link-accent">LinkedIn ↗</a>
-                  <button type="button" class="glass-btn sm link-accent" id="copyEmailBtn">Copy Email</button>
-                </div>
-              </div>
+            <div class="hero-actions">
+              <a href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener" class="btn btn-solid">
+                <span>GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener" class="btn">
+                <span>LinkedIn</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <button type="button" class="btn" id="copyEmailBtn" data-copy-email>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="copyEmailLabel">sirajuddin07@graduate.utm.my</span>
+              </button>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- Education -->
-      <div class="section-title" id="education">
-        <h2>
-          <span class="icon section-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-              <path d="M22 10v6" />
-              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-            </svg>
-          </span>
-          <span>Education </span>
-        </h2>
-        <span class="section-hint">Click to expand</span>
+        <div class="spec-strip" role="list" aria-label="Academic Profile">
+          <div class="spec-cell" role="listitem">
+            <span class="spec-key">Year / Sem</span>
+            <span class="spec-val">Year 1 · Semester 1</span>
+          </div>
+          <div class="spec-cell" role="listitem">
+            <span class="spec-key">CGPA</span>
+            <span class="spec-val">In Progress</span>
+          </div>
+          <div class="spec-cell" role="listitem">
+            <span class="spec-key">Campus</span>
+            <span class="spec-val">UTM Johor Bahru</span>
+          </div>
+          <div class="spec-cell" role="listitem">
+            <span class="spec-key">Sponsorship</span>
+            <span class="spec-val">IESP MARA</span>
+          </div>
+        </div>
       </div>
-      <div class="stack">
-        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-          <div class="exp-header">
-            <div class="exp-left-with-logo">
-              <img src="./assets/utmcircle.png" alt="UTM Logo" class="edu-logo" width="46" height="46" loading="lazy" decoding="async" />
-              <div class="exp-left">
-                <h3>Universiti Teknologi Malaysia (UTM)</h3>
-                <div class="exp-meta">Bachelor in Computer Science (Data Engineering) with Honours</div>
-                <span class="exp-badge">Oct 2026 – Present · Johor Bahru, Johor</span>
-              </div>
-            </div>
-            <span class="exp-chevron-wrap" aria-hidden="true">
-              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </div>
-          <div class="exp-body-wrap">
-            <div class="exp-body">
-              <div class="exp-inner">
-                <ul>
-                  <li>Sponsored scholar under the <strong>MARA IPMA Excellent Students Program (IESP)</strong>.</li>
-                  <li>Year 1 coursework covering Fundamental Programming Concepts (C++), Data Engineering Ecosystem (SCST1133), Discrete Structure, Computer System &amp; Organization, and Cloud Computing.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
+    </section>
 
-        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-          <div class="exp-header">
-            <div class="exp-left-with-logo">
-              <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" class="edu-logo" width="46" height="46" loading="lazy" decoding="async" />
-              <div class="exp-left">
-                <h3>Kolej MARA Kuala Nerang</h3>
-                <div class="exp-meta">Foundation in Engineering &amp; Technology</div>
-                <span class="exp-badge">July 2025 – May 2026 · Kuala Nerang, Kedah</span>
-              </div>
-            </div>
-            <span class="exp-chevron-wrap" aria-hidden="true">
-              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </div>
-          <div class="exp-body-wrap">
-            <div class="exp-body">
-              <div class="exp-inner">
-                <ul>
-                  <li>Graduated with a perfect <strong>CGPA 4.00</strong> across calculus, differential equations, discrete mathematics, physics, chemistry, and C++ programming.</li>
-                  <li>Competed as a participant in <strong>Mathematic Olympiad (IMONST) 2025</strong> and <strong>Kangaroo Maths 2026</strong>.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
+    <!-- Education -->
+    <section class="band" id="education" aria-labelledby="edu-heading">
+      <div class="wrap band-grid">
+        <div class="band-rail">
+          <span class="band-num">01</span>
+          <h2 class="band-title" id="edu-heading">Education</h2>
+        </div>
 
-        <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-          <div class="exp-header">
-            <div class="exp-left-with-logo">
-              <img src="./assets/mrsm.png" alt="MRSM Arau Logo" class="edu-logo" width="46" height="46" loading="lazy" decoding="async" />
-              <div class="exp-left">
-                <h3>MRSM Arau</h3>
-                <div class="exp-meta">Secondary Education · Science Stream</div>
-                <span class="exp-badge">May 2023 – Jan 2025 · Arau, Perlis</span>
-              </div>
+        <div class="edu-list">
+          <article class="edu-row">
+            <div class="edu-time">
+              Oct 2026 – Present
+              <span class="loc">Johor Bahru, Johor</span>
             </div>
-            <span class="exp-chevron-wrap" aria-hidden="true">
-              <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </div>
-          <div class="exp-body-wrap">
-            <div class="exp-body">
-              <div class="exp-inner">
-                <ul>
-                  <li>Achieved <strong>6A+ 3A</strong> in SPM 2024 and graduated with <strong>CGPA 3.89</strong>.</li>
-                  <li>Selected participant in the <strong>Malaysia Nuclear Science Olympiad 2024</strong>.</li>
-                </ul>
+            <div>
+              <div class="edu-head">
+                <div class="edu-mark">
+                  <img src="./assets/utmcircle.png" alt="UTM Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
+                </div>
+                <div>
+                  <h3 class="edu-school">Universiti Teknologi Malaysia (UTM)</h3>
+                  <div class="edu-prog">Bachelor in Computer Science (Data Engineering) with Honours</div>
+                </div>
               </div>
+              <div class="metric-row">
+                <span class="chip chip-key">IESP MARA Scholar</span>
+              </div>
+              <ul class="edu-bullets">
+                <li>Sponsored scholar under the <strong>MARA IPMA Excellent Students Program (IESP)</strong>.</li>
+                <li>Year 1 coursework covering Fundamental Programming Concepts (C++), Data Engineering Ecosystem (SCST1133), Discrete Structure, Computer System &amp; Organization, and Cloud Computing.</li>
+              </ul>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <article class="edu-row">
+            <div class="edu-time">
+              Jul 2025 – May 2026
+              <span class="loc">Kuala Nerang, Kedah</span>
+            </div>
+            <div>
+              <div class="edu-head">
+                <div class="edu-mark">
+                  <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
+                </div>
+                <div>
+                  <h3 class="edu-school">Kolej MARA Kuala Nerang</h3>
+                  <div class="edu-prog">Foundation in Engineering &amp; Technology</div>
+                </div>
+              </div>
+              <div class="metric-row">
+                <span class="chip chip-key">CGPA 4.00</span>
+                <span class="chip">IMONST 2025</span>
+                <span class="chip">Kangaroo Maths 2026</span>
+              </div>
+              <ul class="edu-bullets">
+                <li>Graduated with a perfect <strong>CGPA 4.00</strong> across calculus, differential equations, discrete mathematics, physics, chemistry, and C++ programming.</li>
+                <li>Competed in the <strong>Mathematics Olympiad (IMONST) 2025</strong> and <strong>Kangaroo Maths 2026</strong>.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="edu-row">
+            <div class="edu-time">
+              May 2023 – Jan 2025
+              <span class="loc">Arau, Perlis</span>
+            </div>
+            <div>
+              <div class="edu-head">
+                <div class="edu-mark">
+                  <img src="./assets/mrsm.png" alt="MRSM Arau Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
+                </div>
+                <div>
+                  <h3 class="edu-school">MRSM Arau</h3>
+                  <div class="edu-prog">Secondary Education · Science Stream</div>
+                </div>
+              </div>
+              <div class="metric-row">
+                <span class="chip chip-key">SPM 6A+ 3A</span>
+                <span class="chip">CGPA 3.89</span>
+                <span class="chip chip-medal">MyNSO 2024 Silver</span>
+              </div>
+              <ul class="edu-bullets">
+                <li>Achieved <strong>6A+ 3A</strong> in SPM 2024 and graduated with <strong>CGPA 3.89</strong>.</li>
+                <li>Silver Medalist in the <strong>Malaysia Nuclear Science Olympiad (MyNSO) 2024</strong>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <!-- Certificates & Achievements -->
-      <section aria-labelledby="achievements-heading">
-        <div class="section-title" id="certificates-achievements">
-          <h2 id="achievements-heading">
-            <span class="icon section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="6" />
-                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-              </svg>
-            </span>
-            <span>Certificates &amp; Achievements</span>
-          </h2>
-          <span class="section-hint">Click to expand</span>
+    <!-- Coursework & Projects -->
+    <section class="band" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap band-grid">
+        <div class="band-rail">
+          <span class="band-num">02</span>
+          <h2 class="band-title" id="projects-heading">Coursework &amp; Projects</h2>
         </div>
 
-        <!-- Group: Achievements -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Achievements</h3>
+        <div>
+          <div class="tab-bar" role="tablist" aria-label="Filter coursework and projects">
+            <button type="button" class="tab-btn active" data-filter="all" aria-pressed="true">All<span class="tab-count">7</span></button>
+            <button type="button" class="tab-btn" data-filter="utm" aria-pressed="false">UTM Coursework<span class="tab-count">3</span></button>
+            <button type="button" class="tab-btn" data-filter="talk" aria-pressed="false">Industry Talks<span class="tab-count">2</span></button>
+            <button type="button" class="tab-btn" data-filter="foundation" aria-pressed="false">Foundation<span class="tab-count">2</span></button>
           </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Malaysia Nuclear Science Olympiad (MyNSO)</h4>
-                  <div class="exp-meta">Silver Medal</div>
-                  <span class="exp-badge">2024</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+
+          <div class="entries">
+            <!-- SCST1133 Repo -->
+            <article class="entry" id="repo-scst1133" data-cat="utm">
+              <div class="entry-top">
+                <h3 class="entry-title">SCST1133: Data Engineering Ecosystem</h3>
+                <span class="entry-kind">Public Repository</span>
               </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Silver Medal, 2024. Followed by a national selection workshop to choose Malaysia's representatives; I attended but was not selected.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="MyNSO 2024 Silver Medal">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Malaysia Nuclear Science Olympiad 2024 image">
-                          <img src="./assets/achievements/mynso-2024.png" alt="Malaysia Nuclear Science Olympiad (MyNSO) Silver Medal 2024" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">MyNSO 2024 Silver Medal</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="entry-meta">Universiti Teknologi Malaysia · Year 1 Coursework · Section 02</div>
+              <p class="entry-body">
+                Assignments and digital tool workflows for SCST1133 at UTM.
+              </p>
+              <div class="entry-actions">
+                <a href="https://github.com/sirajuddinhussien/scst1133/tree/b05a3245980cef91884af88fed838c16b34d711e/submissions/section-02/A26CS0447-Sirajuddin" target="_blank" rel="noopener" class="btn btn-solid btn-xs">Open Repository ↗</a>
               </div>
             </article>
 
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Kangaroo Maths 2026</h4>
-                  <div class="exp-meta">Represented Kolej MARA Kuala Nerang</div>
-                  <span class="exp-badge">2026</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+            <!-- Assignment 1 -->
+            <article class="entry" id="assignment-1-video" data-cat="utm">
+              <div class="entry-top">
+                <h3 class="entry-title">Assignment 1: Data Engineering Lifecycle Video</h3>
+                <span class="entry-kind">Group S2-G06</span>
               </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Nationwide high-level mathematics competition in Malaysia. Represented Kolej MARA Kuala Nerang.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Kangaroo Maths 2026">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Kangaroo Maths 2026 image">
-                          <img src="./assets/achievements/kangaroo-maths-2026.png" alt="Kangaroo Maths 2026 competition record" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Kangaroo Maths 2026</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="entry-meta">Section 2 · Group S2-G06 · Canva</div>
+              <p class="entry-body">
+                Data Engineering Lifecycle video (Canva) and written report for Group S2-G06.
+              </p>
+              <div class="entry-actions">
+                <a href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" class="btn btn-solid btn-xs">Watch on YouTube ↗</a>
+                <a href="docs/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
               </div>
             </article>
 
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>IMONST 2025</h4>
-                  <div class="exp-meta">International Mathematical Olympiad National Selection Test</div>
-                  <span class="exp-badge">2025</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+            <!-- Assignment 2 -->
+            <article class="entry" id="assignment-2-report" data-cat="utm">
+              <div class="entry-top">
+                <h3 class="entry-title">Assignment 2: Industry Talk Report &amp; Academic Writing</h3>
+                <span class="entry-kind">Group S2-G06</span>
               </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>National selection test to choose Malaysia's representatives for the International Mathematical Olympiad.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="IMONST 2025">
-                        <button type="button" class="media-trigger" aria-label="Enlarge IMONST 2025 image">
-                          <img src="./assets/achievements/imonst-2025.png" alt="IMONST 2025 participation record" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">IMONST 2025</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="entry-meta">Section 2 · Group S2-G06</div>
+              <p class="entry-body">
+                Based on the Retail360 case study from the <a href="#talk-ortech" class="text-link" data-jump="talk-ortech">ORTech Industry Talk</a>.
+              </p>
+              <div class="entry-actions">
+                <a href="docs/assignment2/assignment-2-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
               </div>
             </article>
-          </div>
-        </div>
 
-        <!-- Group: Programs Joined -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Programs Joined</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Additional Mathematics Peer Mentor</h4>
-                  <div class="exp-meta">MRSM Arau</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+            <!-- Creative Thinking Industry Talk -->
+            <article class="entry" id="talk-creative-thinking" data-cat="talk">
+              <div class="entry-top">
+                <h3 class="entry-title">Creative Thinking Industry Talk</h3>
+                <span class="entry-kind">3 Nov 2026</span>
               </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Led peer-tutoring sessions and structured problem-solving drills in Additional Mathematics to help fellow candidates prepare for SPM 2024.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Additional Mathematics Peer Mentor">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Additional Mathematics Peer Mentor image">
-                          <img src="./assets/achievements/addmath-peer-mentor.png" alt="Additional Mathematics Peer Mentor at MRSM Arau" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Additional Mathematics Peer Mentor</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="entry-meta">Dr. Zahari Othman, Director, Center for Teaching Thinking and Innovation · BK1, Block N28, UTM</div>
+              <p class="entry-body">
+                <strong>Case study:</strong> RapidKL Data Engineering Lifecycle.
+              </p>
+              <div class="entry-actions">
+                <a href="docs/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
+              </div>
+            </article>
+
+            <!-- ORTech Industry Talk -->
+            <article class="entry" id="talk-ortech" data-cat="talk">
+              <div class="entry-top">
+                <h3 class="entry-title">ORTech Industry Talk</h3>
+                <span class="entry-kind">24 Nov 2026</span>
+              </div>
+              <div class="entry-meta">Muhammad Haziq, Manager, Analytics Engineering, ORTech · DK7, Block N24, UTM</div>
+              <p class="entry-body">
+                <strong>Case study:</strong> Retail360.
+              </p>
+              <div class="entry-actions">
+                <a href="docs/assignment2/assignment-2-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
+              </div>
+            </article>
+
+            <!-- Foundation Project: Python -->
+            <article class="entry" id="project-python-dinner" data-cat="foundation">
+              <div class="entry-top">
+                <h3 class="entry-title">Dinner Booking Program (Python Project)</h3>
+                <span class="entry-kind">Python · CLI</span>
+              </div>
+              <div class="entry-meta">Kolej MARA Kuala Nerang · Console Booking System</div>
+              <p class="entry-body">
+                Console program for table bookings, package selection, receipts, and sales reporting.
+              </p>
+              <div class="entry-actions">
+                <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/main.py" target="_blank" rel="noopener" class="btn btn-solid btn-xs">View Source (main.py) ↗</a>
+              </div>
+            </article>
+
+            <!-- Foundation Project: C++ -->
+            <article class="entry" id="project-cpp-restaurant" data-cat="foundation">
+              <div class="entry-top">
+                <h3 class="entry-title">Restaurant Ordering System (C++)</h3>
+                <span class="entry-kind">C++ · File I/O</span>
+              </div>
+              <div class="entry-meta">Kolej MARA Kuala Nerang · Console Ordering &amp; Sales System</div>
+              <p class="entry-body">
+                Console ordering system with admin login, billing, SST calculation, and file-based sales logs.
+              </p>
+              <div class="entry-actions">
+                <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/restaurant_ordering.cpp" target="_blank" rel="noopener" class="btn btn-solid btn-xs">View Source (.cpp) ↗</a>
               </div>
             </article>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Group: Leadership -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Leadership</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Member, Student Representative Council</h4>
-                  <div class="exp-meta">MRSM Arau</div>
-                  <span class="exp-badge">2023 – 2024</span>
+    <!-- Skills & Tools -->
+    <section class="band" id="skills" aria-labelledby="skills-heading">
+      <div class="wrap band-grid">
+        <div class="band-rail">
+          <span class="band-num">03</span>
+          <h2 class="band-title" id="skills-heading">Skills &amp; Tools</h2>
+        </div>
+
+        <div class="matrix">
+          <div class="matrix-row">
+            <div class="matrix-cat">Programming</div>
+            <div class="skill-stack">
+              <div class="skill-item">
+                <h3>Python</h3>
+                <p>Scripting, data manipulation, and console applications.</p>
+                <div class="skill-refs">
+                  <a href="#project-python-dinner" class="text-link" data-jump="project-python-dinner">Dinner Booking Program (Python Project)</a>
                 </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Python Project">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Python project screenshot">
+                      <img src="./assets/skills/python-dinner-booking.png" alt="Dinner Booking Program Python project screenshot" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Python Project</span>
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Represented the student body, coordinated campus-wide student initiatives, and collaborated with school administration on welfare and academic programs.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Student Representative Council MRSM Arau">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Student Representative Council MRSM Arau image">
-                          <img src="./assets/achievements/src-mrsm-arau.png" alt="Student Representative Council MRSM Arau" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Student Representative Council MRSM Arau</span>
-                        </button>
-                      </div>
-                    </div>
+
+              <div class="skill-item">
+                <h3>C++</h3>
+                <p>Structured programming, algorithms, file I/O, and UTM Year 1 coursework.</p>
+                <div class="skill-refs">
+                  <a href="#project-cpp-restaurant" class="text-link" data-jump="project-cpp-restaurant">Restaurant Ordering System (C++)</a>
+                  <a href="https://github.com/sirajuddinhussien/SCSE1013" target="_blank" rel="noopener" class="text-link">SCSE1013 Repository ↗</a>
+                </div>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Restaurant Ordering System (C++)">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Restaurant Ordering System image">
+                      <img src="./assets/skills/cpp-restaurant-system.png" alt="Restaurant Ordering System in C++" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Restaurant System</span>
+                    </button>
+                  </div>
+                  <div class="media-slot" data-label="SCSE1013 C++ Repository">
+                    <button type="button" class="media-trigger" aria-label="Enlarge SCSE1013 C++ coursework image">
+                      <img src="./assets/skills/cpp-scse1013.png" alt="SCSE1013 Fundamentals Programming Concept C++ exercises" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">SCSE1013</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <div class="matrix-cat">Dev Tools</div>
+            <div class="skill-stack">
+              <div class="skill-item">
+                <h3>Git &amp; GitHub</h3>
+                <p>Repository management, version control, and GitHub Pages deployments.</p>
+                <div class="skill-refs">
+                  <a href="https://github.com/sirajuddinhussien/scst1133-exercises" target="_blank" rel="noopener" class="text-link">SCST1133 Exercises ↗</a>
+                  <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="text-link">SCST1133 Digital Tools ↗</a>
+                </div>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="GitHub Exercises">
+                    <button type="button" class="media-trigger" aria-label="Enlarge GitHub exercises screenshot">
+                      <img src="./assets/skills/github-exercises.png" alt="SCST1133 exercises GitHub repository screenshot" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">GitHub Exercises</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <h3>VS Code</h3>
+                <p>Configured for C++, Python, Markdown documentation, and Git.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="VS Code Workspace">
+                    <button type="button" class="media-trigger" aria-label="Enlarge VS Code workspace screenshot">
+                      <img src="./assets/skills/vscode-setup.png" alt="VS Code editor workspace screenshot" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">VS Code</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <h3>Deeds Simulator</h3>
+                <p>Digital logic circuit design and simulation for Computer System &amp; Organization labs.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Deeds Simulator">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Deeds Simulator screenshot">
+                      <img src="./assets/skills/deeds-simulator.png" alt="Deeds Simulator digital logic circuit lab" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Deeds Simulator</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <div class="matrix-cat">Docs &amp; Visuals</div>
+            <div class="skill-stack">
+              <div class="skill-item">
+                <h3>Canva</h3>
+                <p>Video visuals and presentation graphics for group coursework.</p>
+                <div class="skill-refs">
+                  <a href="#assignment-1-video" class="text-link" data-jump="assignment-1-video">Assignment 1: Data Engineering Lifecycle Video</a>
+                </div>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Canva Project">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Canva design screenshot">
+                      <img src="./assets/skills/canva-assignment1.png" alt="Canva layout for Assignment 1 Data Engineering Lifecycle video" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Canva</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <h3>Excel · Word · PowerPoint</h3>
+                <p>Data tables in Excel, technical reports in Word, and slide decks in PowerPoint.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Microsoft Office Suite">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Microsoft Office Suite screenshot">
+                      <img src="./assets/skills/office-suite.png" alt="Excel, Word, and PowerPoint coursework example" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Office Suite</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <div class="matrix-cat">Communication</div>
+            <div class="skill-stack">
+              <div class="skill-item">
+                <h3>Presentations, Pitching &amp; Slides</h3>
+                <p>Coursework presentations, pitching sessions, and technical slide decks.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Presentation">
+                    <button type="button" class="media-trigger" aria-label="Enlarge presentation photo">
+                      <img src="./assets/presentations/presentation.png" alt="Coursework presentation photo" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Presentation</span>
+                    </button>
+                  </div>
+                  <div class="media-slot" data-label="Pitching">
+                    <button type="button" class="media-trigger" aria-label="Enlarge pitching session photo">
+                      <img src="./assets/presentations/pitching.png" alt="Project pitching session photo" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Pitching</span>
+                    </button>
+                  </div>
+                  <div class="media-slot" data-label="Slides">
+                    <button type="button" class="media-trigger" aria-label="Enlarge presentation slides screenshot">
+                      <img src="./assets/presentations/slides.png" alt="Coursework presentation slides" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Slides</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Leadership -->
+    <section class="band" id="achievements" aria-labelledby="achievements-heading">
+      <div class="wrap band-grid">
+        <div class="band-rail">
+          <span class="band-num">04</span>
+          <h2 class="band-title" id="achievements-heading">Achievements &amp; Leadership</h2>
+        </div>
+
+        <div>
+          <div class="sub-block">
+            <h3 class="sub-head">Achievements</h3>
+
+            <!-- 1. Most Significant -->
+            <article class="ledger-row">
+              <div class="ledger-year">2024</div>
+              <div>
+                <div class="ledger-top">
+                  <h4 class="ledger-title">Malaysia Nuclear Science Olympiad (MyNSO)</h4>
+                  <span class="chip chip-medal">Silver Medal</span>
+                </div>
+                <p class="ledger-note">Silver Medal, 2024. Attended the national selection workshop for Malaysia's international squad.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="MyNSO 2024 Silver Medal">
+                    <button type="button" class="media-trigger" aria-label="Enlarge MyNSO 2024 Silver Medal image">
+                      <img src="./assets/achievements/mynso-2024.png" alt="Malaysia Nuclear Science Olympiad Silver Medal 2024" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">MyNSO 2024</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. -->
+            <article class="ledger-row">
+              <div class="ledger-year">2025</div>
+              <div>
+                <div class="ledger-top">
+                  <h4 class="ledger-title">IMONST 2025</h4>
+                  <span class="chip chip-key">National Selection</span>
+                </div>
+                <div class="ledger-org">International Mathematical Olympiad National Selection Test</div>
+                <p class="ledger-note">National selection test for Malaysia's International Mathematical Olympiad team.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="IMONST 2025">
+                    <button type="button" class="media-trigger" aria-label="Enlarge IMONST 2025 image">
+                      <img src="./assets/achievements/imonst-2025.png" alt="IMONST 2025 participation record" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">IMONST 2025</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. -->
+            <article class="ledger-row">
+              <div class="ledger-year">2026</div>
+              <div>
+                <div class="ledger-top">
+                  <h4 class="ledger-title">Malaysia Testing Cup 2026</h4>
+                  <span class="chip chip-key">Software Testing</span>
+                </div>
+                <div class="ledger-org">Malaysian Software Testing Board (MSTB)</div>
+                <p class="ledger-note">Nationwide real-time software testing competition covering QA, exploratory testing, and defect reporting.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Malaysia Testing Cup 2026">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Malaysia Testing Cup 2026 image">
+                      <img src="./assets/achievements/malaysia-testing-cup.png" alt="Malaysia Testing Cup 2026 competition record" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Malaysia Testing Cup 2026</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. -->
+            <article class="ledger-row">
+              <div class="ledger-year">2026</div>
+              <div>
+                <div class="ledger-top">
+                  <h4 class="ledger-title">Kangaroo Maths 2026</h4>
+                  <span class="chip">National Competition</span>
+                </div>
+                <div class="ledger-org">Represented Kolej MARA Kuala Nerang</div>
+                <p class="ledger-note">Nationwide mathematics competition in Malaysia.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Kangaroo Maths 2026">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Kangaroo Maths 2026 image">
+                      <img src="./assets/achievements/kangaroo-maths-2026.png" alt="Kangaroo Maths 2026 competition record" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Kangaroo Maths 2026</span>
+                    </button>
                   </div>
                 </div>
               </div>
             </article>
           </div>
-        </div>
 
-        <!-- Group: Certificates (hidden automatically while .stack has zero .exp-card entries) -->
-        <div class="subgroup" data-empty-hide>
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Certificates</h3>
-          </div>
-          <div class="stack">
-            <!-- To add a certificate, uncomment and duplicate this card block:
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Certificate Title</h4>
-                  <div class="exp-meta">Issuing Organization</div>
-                  <span class="exp-badge">Year</span>
+          <div class="sub-block">
+            <h3 class="sub-head">Leadership</h3>
+            <article class="ledger-row">
+              <div class="ledger-year">2023 – 2024</div>
+              <div>
+                <div class="ledger-top">
+                  <h4 class="ledger-title">Vice President, Student Representative Council</h4>
+                  <span class="chip">Leadership</span>
                 </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
+                <div class="ledger-org">MRSM Arau</div>
+                <p class="ledger-note">Represented the student body and coordinated welfare and academic initiatives with school administration.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Student Representative Council MRSM Arau">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Student Representative Council MRSM Arau image">
+                      <img src="./assets/achievements/src-mrsm-arau.png" alt="Student Representative Council MRSM Arau" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">SRC MRSM Arau</span>
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Short factual description of the certificate.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Certificate Preview">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Certificate image">
-                          <img src="./assets/certs/certificate-1.png" alt="Certificate preview" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Certificate Preview</span>
-                        </button>
-                      </div>
-                    </div>
+            </article>
+          </div>
+
+          <!-- Certificates (automatically hidden until you uncomment an entry) -->
+          <div class="sub-block" data-empty-hide>
+            <h3 class="sub-head">Certificates</h3>
+            <!-- Uncomment and duplicate to add a certificate:
+            <article class="ledger-row">
+              <div class="ledger-year">2026</div>
+              <div>
+                <div class="ledger-top">
+                  <h4 class="ledger-title">Certificate Title</h4>
+                  <span class="chip">Verified</span>
+                </div>
+                <div class="ledger-org">Issuing Organization</div>
+                <p class="ledger-note">Short factual description of the certificate.</p>
+                <div class="media-strip">
+                  <div class="media-slot" data-label="Certificate Preview">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Certificate image">
+                      <img src="./assets/certs/certificate-1.png" alt="Certificate preview" width="640" height="360" loading="lazy" decoding="async" />
+                      <span class="media-tag">Certificate</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1667,850 +1871,211 @@
             -->
           </div>
         </div>
-      </section>
-
-      <!-- Coursework & Repositories -->
-      <section aria-labelledby="coursework-heading">
-        <div class="section-title" id="projects">
-          <h2 id="coursework-heading">
-            <span class="icon section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 7v14" />
-                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-              </svg>
-            </span>
-            <span>Coursework &amp; Repositories</span>
-          </h2>
-          <span class="section-hint">Click to expand</span>
-        </div>
-
-        <!-- Existing Repository Entry -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">UTM Coursework Repository</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>SCST1133: Data Engineering Ecosystem</h4>
-                  <div class="exp-meta">Universiti Teknologi Malaysia · Public Repository</div>
-                  <span class="exp-badge">GitHub · Year 1 Coursework</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>
-                      Hands-on assignments and digital tool workflows completed for SCST1133 Data Engineering Ecosystem at UTM.
-                    </p>
-                    <div class="card-actions">
-                      <a href="https://github.com/sirajuddinhussien/scst1133/tree/b05a3245980cef91884af88fed838c16b34d711e/submissions/section-02/A26CS0447-Sirajuddin" target="_blank" rel="noopener" class="glass-btn sm">Open Repository ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Group: Industry Talk -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Industry Talk</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" id="talk-creative-thinking" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Creative Thinking Industry Talk</h4>
-                  <div class="exp-meta">Speaker: Dr. Zahari Othman, Director, Center for Teaching Thinking and Innovation</div>
-                  <span class="exp-badge">3 November 2026 · BK1, Block N28, UTM</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p><strong>Case study:</strong> RapidKL Data Engineering Lifecycle, explaining how data in RapidKL moves using the 5 stages of the data engineering lifecycle: generalization, storage, ingestion, transformation, and serving.</p>
-                    <div class="card-actions">
-                      <a href="docs/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="glass-btn sm" data-check-file>Read the report (PDF)</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" id="talk-ortech" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>ORTech Industry Talk</h4>
-                  <div class="exp-meta">Speaker: Muhammad Haziq, Manager, Analytics Engineering, ORTech</div>
-                  <span class="exp-badge">24 November 2026 · DK7, Block N24, UTM</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p><strong>Case study:</strong> Retail360, a company with 10 convenience stores that relied on manual daily sales and weekly Excel reports. The talk covered the speaker's experience, what ORTech does, steps to handle data engineering, project management, and self-reflection.</p>
-                    <div class="card-actions">
-                      <a href="docs/assignment2/assignment-2-report.pdf" target="_blank" rel="noopener" class="glass-btn sm" data-check-file>Read the report (PDF)</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Group: Group Assignments & Projects -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Group Assignments &amp; Projects</h3>
-            <span class="subgroup-note">Section 2 · Group S2-G06 · Private repository</span>
-          </div>
-          <div class="stack">
-            <article class="exp-card" id="assignment-1-video" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Assignment 1: Data Engineering Lifecycle Video</h4>
-                  <div class="exp-meta">Section 2 · Group S2-G06 · Tools used: Canva</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Data Engineering Lifecycle video prepared for Section 2, Group S2-G06 using Canva.</p>
-                    <div class="card-actions">
-                      <a href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" class="glass-btn sm">Watch on YouTube</a>
-                      <a href="docs/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="glass-btn sm link-accent" data-check-file>Read the report (PDF)</a>
-                      <span class="plain-status">Private repository</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" id="assignment-2-report" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Assignment 2: Industry Talk Report &amp; Academic Writing</h4>
-                  <div class="exp-meta">Section 2 · Group S2-G06</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Based on the ORTech case study covered in <a href="#talk-ortech" class="inline-ref" data-open-card="talk-ortech">ORTech Industry Talk</a> above.</p>
-                    <div class="card-actions">
-                      <span class="plain-status">Private repository</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Personal Projects (commented out until personal projects exist):
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Personal Projects</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Project Title</h4>
-                  <div class="exp-meta">Short subtitle</div>
-                  <span class="exp-badge">Tech stack</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Project description.</p>
-                    <div class="card-actions">
-                      <a href="#" target="_blank" rel="noopener" class="glass-btn sm">Open Repository</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-        -->
-
-        <!-- Group: Foundation Projects (Kolej MARA Kuala Nerang) -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Foundation Projects</h3>
-            <span class="subgroup-note">Kolej MARA Kuala Nerang</span>
-          </div>
-          <div class="stack">
-            <article class="exp-card" id="project-python-dinner" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Mother's Day Dinner Booking Program</h4>
-                  <div class="exp-meta">Kolej MARA Kuala Nerang · Console Booking System</div>
-                  <span class="exp-badge">Python</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Console program for booking tables at a dinner event. It manages 5 tables with a maximum of 6 guests each, offers Silver (RM 80), Gold (RM 90), and Platinum (RM 100) packages per person, validates input, prints a customer receipt with a 40% deposit and the remaining balance, and ends with a sales report showing bookings, customers, and revenue per package.</p>
-                    <pre class="code-preview"><code>available_table -= 1
-total_customer += attendee_number
-deposit = receipt_price*(40/100)
-balance = receipt_price - deposit
-table_display = table_booked*2
-
-print("Client's Name : ", client_name)
-print("Number of people per table : ", attendee_number)
-print("Assigned table number : ",table_display)
-print("Package chosen : ", package_type)
-print("Total Price : RM ", receipt_price)
-print("Deposit (40% of total price) : RM ", deposit)</code></pre>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Mother's Day Dinner Booking Program">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Mother's Day Dinner Booking Program screenshot">
-                          <img src="./assets/projects/mothers-day-booking.png" alt="Mother's Day Dinner Booking Program console output" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Mother's Day Dinner Booking Program</span>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="card-actions">
-                      <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/main.py" target="_blank" rel="noopener" class="glass-btn sm" data-check-file>View source</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" id="project-cpp-restaurant" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Abang Faqih Big Boy Restaurant Ordering System</h4>
-                  <div class="exp-meta">Kolej MARA Kuala Nerang · Console Ordering &amp; Sales System</div>
-                  <span class="exp-badge">C++</span>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Console ordering system for a restaurant with five set meals. An admin logs in with a username and password checked against a text file, with 3 attempts. The program takes a customer's details and orders, validates quantities, calculates SST and the final price, handles payment and balance, and writes an end-of-day sales summary to a text file. Built with functions, arrays, loops, file input/output, and input validation.</p>
-                    <pre class="code-preview"><code>ifstream file1("adminpw.txt");
-
-if (file1.is_open()) {
-  while (file1 &gt;&gt; fileUser &gt;&gt; filePass) {
-    if (inputUser == fileUser &amp;&amp; inputPass == filePass) {
-      success1 = true;
-      break;
-    }
-  }
-  file1.close();
-}</code></pre>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Abang Faqih Big Boy Restaurant Ordering System">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Abang Faqih Big Boy Restaurant Ordering System screenshot">
-                          <img src="./assets/projects/restaurant-ordering-cpp.png" alt="Abang Faqih Big Boy Restaurant Ordering System console output" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Abang Faqih Big Boy Restaurant Ordering System</span>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="card-actions">
-                      <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/restaurant_ordering.cpp" target="_blank" rel="noopener" class="glass-btn sm" data-check-file>View source</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills & Tools -->
-      <section aria-labelledby="skills-heading">
-        <div class="section-title" id="skills">
-          <h2 id="skills-heading">
-            <span class="icon section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="4 17 10 11 4 5" />
-                <line x1="12" x2="20" y1="19" y2="19" />
-              </svg>
-            </span>
-            <span>Skills &amp; Tools</span>
-          </h2>
-          <span class="section-hint">Click to expand</span>
-        </div>
-
-        <!-- Group: Programming -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Programming</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Python</h4>
-                  <div class="exp-meta">Scripts, data manipulation, and foundation project</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Writing clean scripts, practicing data manipulation, and building foundational workflows.</p>
-                    <ul>
-                      <li>Related project: <a href="#project-python-dinner" class="inline-ref" data-open-card="project-python-dinner">Mother's Day Dinner Booking Program</a> (Kolej MARA Kuala Nerang)</li>
-                    </ul>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Python Project">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Python project evidence image">
-                          <img src="./assets/skills/python-dinner-booking.png" alt="Python foundation project screenshot" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Python Project</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>C++</h4>
-                  <div class="exp-meta">Structured programming, file I/O, and Year 1 coursework</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Core structured programming, algorithms, file I/O, and Year 1 Computer Science coursework.</p>
-                    <ul>
-                      <li>Foundation project: <a href="#project-cpp-restaurant" class="inline-ref" data-open-card="project-cpp-restaurant">Abang Faqih Big Boy Restaurant Ordering System</a></li>
-                      <li>UTM coursework repository: <a href="https://github.com/sirajuddinhussien/SCSE1013" target="_blank" rel="noopener" class="inline-ref">SCSE1013 Fundamentals Programming Concept</a></li>
-                    </ul>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="C++ Restaurant System">
-                        <button type="button" class="media-trigger" aria-label="Enlarge C++ restaurant ordering system image">
-                          <img src="./assets/skills/cpp-restaurant-system.png" alt="Abang Faqih Big Boy Restaurant Ordering System in C++" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">C++ Restaurant System</span>
-                        </button>
-                      </div>
-                      <div class="media-slot" data-label="SCSE1013 C++ Repository">
-                        <button type="button" class="media-trigger" aria-label="Enlarge SCSE1013 C++ coursework image">
-                          <img src="./assets/skills/cpp-scse1013.png" alt="SCSE1013 Fundamentals Programming Concept C++ exercises" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">SCSE1013 C++ Repository</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Group: Tools -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Tools</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Git &amp; GitHub</h4>
-                  <div class="exp-meta">Coursework repositories, version history, and GitHub Pages</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Managing coursework repositories, version history, and GitHub Pages deployments.</p>
-                    <ul>
-                      <li>Exercises repository: <a href="https://github.com/sirajuddinhussien/scst1133-exercises" target="_blank" rel="noopener" class="inline-ref">SCST1133 Exercises</a></li>
-                      <li>Digital tools repository: <a href="https://github.com/sirajuddinhussien/scst1133-digital-tools" target="_blank" rel="noopener" class="inline-ref">SCST1133 Digital Tools</a></li>
-                    </ul>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="GitHub Exercises">
-                        <button type="button" class="media-trigger" aria-label="Enlarge GitHub exercises screenshot">
-                          <img src="./assets/skills/github-exercises.png" alt="SCST1133 exercises GitHub repository screenshot" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">GitHub Exercises</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>VS Code</h4>
-                  <div class="exp-meta">Code editor for C++, Python, Markdown, and Git</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Primary code editor configured for C++, Python, Markdown documentation, and Git version control.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="VS Code Workspace">
-                        <button type="button" class="media-trigger" aria-label="Enlarge VS Code workspace screenshot">
-                          <img src="./assets/skills/vscode-setup.png" alt="VS Code editor workspace screenshot" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">VS Code Workspace</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Deeds Simulator</h4>
-                  <div class="exp-meta">Digital logic circuit design and lab simulations</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Designing, testing, and simulating digital logic circuits for Computer System &amp; Organization labs.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Deeds Simulator">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Deeds Simulator screenshot">
-                          <img src="./assets/skills/deeds-simulator.png" alt="Deeds Simulator digital logic circuit lab" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Deeds Simulator</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Canva</h4>
-                  <div class="exp-meta">Video visuals and graphics for coursework</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Creating video visuals and presentation graphics for coursework and group assignments.</p>
-                    <ul>
-                      <li>Used in <a href="#assignment-1-video" class="inline-ref" data-open-card="assignment-1-video">Assignment 1: Data Engineering Lifecycle Video</a> (Group S2-G06)</li>
-                    </ul>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Canva Project">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Canva design screenshot">
-                          <img src="./assets/skills/canva-assignment1.png" alt="Canva layout for Assignment 1 Data Engineering Lifecycle video" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Canva Project</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Excel · Word · PowerPoint</h4>
-                  <div class="exp-meta">Microsoft Office Suite</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Proficient in Excel for structured data analysis, Word for technical reports, and PowerPoint for visual decks.</p>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Microsoft Office Suite">
-                        <button type="button" class="media-trigger" aria-label="Enlarge Microsoft Office Suite screenshot">
-                          <img src="./assets/skills/office-suite.png" alt="Excel, Word, and PowerPoint coursework example" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Microsoft Office Suite</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Group: Presentations & Communication -->
-        <div class="subgroup">
-          <div class="subgroup-header">
-            <h3 class="subgroup-title">Presentations &amp; Communication</h3>
-          </div>
-          <div class="stack">
-            <article class="exp-card" role="button" tabindex="0" aria-expanded="false">
-              <div class="exp-header">
-                <div class="exp-left">
-                  <h4>Presentations, Pitching &amp; Slides</h4>
-                  <div class="exp-meta">Coursework presentations, pitching sessions, and slide decks</div>
-                </div>
-                <span class="exp-chevron-wrap" aria-hidden="true">
-                  <svg class="exp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </div>
-              <div class="exp-body-wrap">
-                <div class="exp-body">
-                  <div class="exp-inner">
-                    <p>Translating technical coursework and project proposals into structured presentations and slide decks.</p>
-                    <ul>
-                      <li>Class presentations and project pitching sessions</li>
-                      <li>Slide decks for coursework and group assignments</li>
-                    </ul>
-                    <div class="media-gallery">
-                      <div class="media-slot" data-label="Presentation">
-                        <button type="button" class="media-trigger" aria-label="Enlarge presentation photo">
-                          <img src="./assets/presentations/presentation.png" alt="Coursework presentation photo" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Presentation</span>
-                        </button>
-                      </div>
-                      <div class="media-slot" data-label="Pitching">
-                        <button type="button" class="media-trigger" aria-label="Enlarge pitching session photo">
-                          <img src="./assets/presentations/pitching.png" alt="Project pitching session photo" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Pitching</span>
-                        </button>
-                      </div>
-                      <div class="media-slot" data-label="Slides">
-                        <button type="button" class="media-trigger" aria-label="Enlarge presentation slides screenshot">
-                          <img src="./assets/presentations/slides.png" alt="Coursework presentation slides" width="640" height="360" loading="lazy" decoding="async" />
-                          <span class="media-placeholder" aria-hidden="true">Slides</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <span>© 2026 Mohamad Sirajuddin Hussien Bin Alminraz</span>
-        <span>sirajuddin07@graduate.utm.my</span>
-      </footer>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Mohamad Sirajuddin Hussien Bin Alminraz</span>
+      <div class="footer-right">
+        <span>sirajuddin07@graduate.utm.my</span>
+        <a href="#top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Accessible Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCap">
     <div class="lightbox-inner">
-      <div class="lightbox-top">
-        <p class="lightbox-caption" id="lightboxCaption"></p>
-        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
+      <div class="lightbox-head">
+        <p class="lightbox-cap" id="lightboxCap"></p>
+        <button type="button" class="theme-btn" id="lightboxClose" aria-label="Close image preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
-      <img class="lightbox-media" id="lightboxImg" width="960" height="540" alt="" />
+      <img class="lightbox-img" id="lightboxImg" alt="" />
     </div>
   </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied sirajuddin07@graduate.utm.my</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const mainContainer = document.querySelector('.container');
-    const heroCard = document.getElementById('about');
-    const aboutToggleBtn = document.getElementById('aboutToggleBtn');
-    const aboutBtnLabel = document.getElementById('aboutBtnLabel');
-    const repoTree = document.getElementById('repoTree');
-    const repoBrandLink = document.getElementById('repoBrandLink');
-    const treeItems = Array.from(document.querySelectorAll('.tree-item'));
-    const expCards = Array.from(document.querySelectorAll('.exp-card'));
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    const toast = document.getElementById('toast');
+    const EMAIL = 'sirajuddin07@graduate.utm.my';
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const navLinks = Array.from(document.querySelectorAll('.topnav a[data-nav]'));
+    const sections = navLinks.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const entries = Array.from(document.querySelectorAll('.entry'));
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCap = document.getElementById('lightboxCap');
     const lightboxClose = document.getElementById('lightboxClose');
+    const toast = document.getElementById('toast');
 
-    const sectionTargets = new Map();
-    treeItems.forEach((el) => {
-      const href = el.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        const target = document.getElementById(href.slice(1));
-        if (target) sectionTargets.set(href, target);
+    let toastTimer = 0;
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // 1. Theme Toggle
+    themeToggle.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) {
+        root.removeAttribute('data-theme');
+        try { localStorage.setItem('siraj-theme', 'light'); } catch (e) {}
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('siraj-theme', 'dark'); } catch (e) {}
       }
     });
 
-    // Hide empty subgroups (e.g. Certificates before entries are added) across all browsers.
-    document.querySelectorAll('[data-empty-hide]').forEach((group) => {
-      if (!group.querySelector('.exp-card')) group.hidden = true;
-    });
+    // 2. Scroll Progress & Scroll-Spy
+    function setActive(id) {
+      navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === id));
+    }
 
-    // Track mobile breakpoint with rAF-throttled passive resize listener.
-    const mobileQuery = window.matchMedia('(max-width: 860px)');
-    let isMobileLayout = mobileQuery.matches;
-    let resizeRaf = 0;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((items) => {
+        const hit = items
+          .filter((i) => i.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (hit.length) setActive(hit[0].target.id);
+      }, { rootMargin: '-16% 0px -68% 0px', threshold: 0 });
+      sections.forEach((s) => io.observe(s));
+    }
 
-    window.addEventListener('resize', () => {
-      if (resizeRaf) return;
-      resizeRaf = requestAnimationFrame(() => {
-        isMobileLayout = mobileQuery.matches;
-        resizeRaf = 0;
-      });
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+      scrollProgress.style.width = pct + '%';
+
+      if (window.scrollY < 160) {
+        setActive('');
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        if (sections.length) setActive(sections[sections.length - 1].id);
+      }
     }, { passive: true });
 
-    // Apply will-change only while an element is actively animating.
-    function markAnimating(el) {
-      clearTimeout(el._animTimer);
-      el.classList.add('is-animating');
-      el._animTimer = setTimeout(() => {
-        el.classList.remove('is-animating');
-      }, 280);
-    }
-
-    // Expandable Hero "About Me" drawer (open by default on page load).
-    function setAboutExpanded(expand, animate = true) {
-      if (!heroCard || !aboutToggleBtn || !aboutBtnLabel) return;
-      if (animate) markAnimating(heroCard);
-      heroCard.classList.toggle('expanded', expand);
-      aboutToggleBtn.classList.toggle('active', expand);
-      aboutToggleBtn.setAttribute('aria-expanded', String(expand));
-      aboutBtnLabel.textContent = expand ? 'Hide Bio' : 'About Me';
-    }
-
-    setAboutExpanded(true, false);
-
-    aboutToggleBtn.addEventListener('click', () => {
-      setAboutExpanded(!heroCard.classList.contains('expanded'));
-    });
-
-    function scrollToOffset(target) {
-      const offset = isMobileLayout ? 112 : 32;
-      const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-    }
-
-    function scrollToSection(href, navKey) {
-      const target = sectionTargets.get(href);
-      if (!target) return;
-
-      treeItems.forEach((el) => {
-        el.classList.toggle('active', el.getAttribute('href') === href);
+    // 3. Coursework & Projects Filter Tabs
+    function filterEntries(cat) {
+      tabBtns.forEach((btn) => {
+        const active = btn.dataset.filter === cat;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
       });
-
-      if (navKey === 'about') {
-        setAboutExpanded(true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      scrollToOffset(target);
+      entries.forEach((el) => {
+        el.hidden = cat !== 'all' && el.dataset.cat !== cat;
+      });
     }
 
-    repoTree.addEventListener('click', (e) => {
-      const item = e.target.closest('.tree-item');
-      if (!item) return;
-      const href = item.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
+    tabBtns.forEach((btn) => btn.addEventListener('click', () => filterEntries(btn.dataset.filter)));
+
+    // 4. Cross-section Jump Links
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-jump]');
+      if (!link) return;
+      const target = document.getElementById(link.dataset.jump);
+      if (!target) return;
       e.preventDefault();
-      scrollToSection(href, item.dataset.nav);
+      if (target.hidden) filterEntries('all');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.remove('is-flash');
+      void target.offsetWidth;
+      target.classList.add('is-flash');
+      setTimeout(() => target.classList.remove('is-flash'), 1600);
     });
 
-    repoBrandLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToSection('#about', 'about');
-    });
-
-    // Keep collapsed card body contents out of Tab order until expanded.
-    function setExpCardExpanded(card, expand, animate = true) {
-      if (animate) markAnimating(card);
-      card.classList.toggle('open', expand);
-      card.setAttribute('aria-expanded', String(expand));
-      const bodyWrap = card.querySelector('.exp-body-wrap');
-      if (bodyWrap) bodyWrap.inert = !expand;
-    }
-
-    expCards.forEach((card) => {
-      setExpCardExpanded(card, card.classList.contains('open'), false);
-    });
-
-    mainContainer.addEventListener('click', (e) => {
-      const refLink = e.target.closest('[data-open-card]');
-      if (refLink) {
-        const targetCard = document.getElementById(refLink.dataset.openCard);
-        if (targetCard) {
-          e.preventDefault();
-          setExpCardExpanded(targetCard, true);
-          scrollToOffset(targetCard);
-          targetCard.focus({ preventScroll: true });
-        }
-        return;
+    // 5. Email Copy
+    let emailResetTimer = 0;
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-copy-email]')) return;
+      navigator.clipboard?.writeText(EMAIL).catch(() => {});
+      if (copyEmailLabel) {
+        copyEmailLabel.textContent = 'Copied to clipboard';
+        clearTimeout(emailResetTimer);
+        emailResetTimer = setTimeout(() => { copyEmailLabel.textContent = EMAIL; }, 2000);
       }
-
-      if (e.target.closest('a, button')) return;
-      const card = e.target.closest('.exp-card');
-      if (card) setExpCardExpanded(card, !card.classList.contains('open'));
+      notify('Copied ' + EMAIL);
     });
 
-    mainContainer.addEventListener('keydown', (e) => {
-      const card = e.target;
-      if (!card.classList || !card.classList.contains('exp-card')) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setExpCardExpanded(card, !card.classList.contains('open'));
-      }
+    // 6. Auto-hide Empty Certificates Group
+    document.querySelectorAll('[data-empty-hide]').forEach((block) => {
+      if (!block.querySelector('.ledger-row')) block.hidden = true;
     });
 
-    // Image slot fallback + hide gallery when none of its images load.
-    function syncGalleryState(gallery) {
-      if (!gallery) return;
-      const slots = Array.from(gallery.querySelectorAll('.media-slot'));
-      if (!slots.length) return;
+    // 7. Hide Missing Institutional Logos Gracefully
+    document.querySelectorAll('[data-hide-on-error]').forEach((img) => {
+      const hide = () => { img.style.display = 'none'; };
+      img.addEventListener('error', hide);
+      if (img.complete && img.naturalWidth === 0) hide();
+    });
+
+    // 8. Progressive Media Strip (hide missing slots & empty strips)
+    function syncStrip(strip) {
+      if (!strip) return;
+      const slots = Array.from(strip.querySelectorAll('.media-slot'));
       const settled = slots.every((s) => s.classList.contains('is-loaded') || s.classList.contains('is-missing'));
       const anyLoaded = slots.some((s) => s.classList.contains('is-loaded'));
-      gallery.hidden = settled && !anyLoaded;
+      strip.hidden = settled && !anyLoaded;
     }
 
-    function markImageLoaded(img) {
+    function markLoaded(img) {
       const slot = img.closest('.media-slot');
       if (!slot) return;
       slot.classList.remove('is-missing');
       slot.classList.add('is-loaded');
-      const btn = slot.querySelector('.media-trigger');
-      if (btn) btn.disabled = false;
-      syncGalleryState(slot.closest('.media-gallery'));
+      syncStrip(slot.closest('.media-strip'));
     }
 
-    function markImageMissing(img) {
+    function markMissing(img) {
       const slot = img.closest('.media-slot');
       if (!slot) return;
       slot.classList.remove('is-loaded');
       slot.classList.add('is-missing');
-      const btn = slot.querySelector('.media-trigger');
-      if (btn) btn.disabled = true;
-      syncGalleryState(slot.closest('.media-gallery'));
+      syncStrip(slot.closest('.media-strip'));
     }
 
     document.addEventListener('load', (e) => {
-      if (e.target.tagName === 'IMG' && e.target.closest('.media-slot')) {
-        markImageLoaded(e.target);
-      }
+      if (e.target.tagName === 'IMG' && e.target.closest('.media-slot')) markLoaded(e.target);
     }, true);
 
     document.addEventListener('error', (e) => {
-      if (e.target.tagName === 'IMG' && e.target.closest('.media-slot')) {
-        markImageMissing(e.target);
-      }
+      if (e.target.tagName === 'IMG' && e.target.closest('.media-slot')) markMissing(e.target);
     }, true);
 
     document.querySelectorAll('.media-slot img').forEach((img) => {
       if (!img.complete) return;
-      if (img.naturalWidth > 0) markImageLoaded(img);
-      else markImageMissing(img);
+      if (img.naturalWidth > 0) markLoaded(img);
+      else markMissing(img);
     });
 
-    // Hide file-link buttons automatically over HTTP(S) if the target file returns 404.
-    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-      document.querySelectorAll('[data-check-file]').forEach((link) => {
+    // 9. Hide Missing Local PDF Links on HTTP(S) Only
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      document.querySelectorAll('[data-check-local]').forEach((link) => {
         const href = link.getAttribute('href');
-        if (!href) return;
+        if (!href || /^https?:\/\//i.test(href)) return;
         fetch(href, { method: 'HEAD' })
-          .then((res) => {
-            if (!res.ok) link.hidden = true;
-          })
+          .then((res) => { if (!res.ok) link.hidden = true; })
           .catch(() => {});
       });
     }
 
-    // Accessible lightbox (click thumbnail to open, Esc or backdrop click to close).
+    // 10. Accessible Image Lightbox
     let lastTrigger = null;
-
-    function openLightbox(trigger) {
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.media-trigger');
+      if (!trigger) return;
       const slot = trigger.closest('.media-slot');
       if (!slot || !slot.classList.contains('is-loaded')) return;
       const img = slot.querySelector('img');
@@ -2518,41 +2083,16 @@ if (file1.is_open()) {
       lastTrigger = trigger;
       lightboxImg.src = img.currentSrc || img.src;
       lightboxImg.alt = img.alt;
-      if (img.naturalWidth && img.naturalHeight) {
-        lightboxImg.width = img.naturalWidth;
-        lightboxImg.height = img.naturalHeight;
-      }
-      lightboxCaption.textContent = slot.dataset.label || img.alt;
+      lightboxCap.textContent = slot.dataset.label || img.alt;
       lightbox.showModal();
       lightboxClose.focus();
-    }
-
-    mainContainer.addEventListener('click', (e) => {
-      const trigger = e.target.closest('.media-trigger');
-      if (trigger && !trigger.disabled) openLightbox(trigger);
     });
 
     lightboxClose.addEventListener('click', () => lightbox.close());
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) lightbox.close();
-    });
-
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
     lightbox.addEventListener('close', () => {
       lightboxImg.removeAttribute('src');
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
-        lastTrigger.focus();
-        lastTrigger = null;
-      }
-    });
-
-    // One-click email copy.
-    let toastTimer = 0;
-    copyEmailBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('sirajuddin07@graduate.utm.my').catch(() => {});
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
     });
   </script>
 </body>
