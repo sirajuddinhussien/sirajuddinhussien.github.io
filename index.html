@@ -158,7 +158,6 @@
       font-weight: 600;
       text-decoration: none;
       border-radius: 4px;
-      transition: top var(--ease);
     }
 
     .skip-link:focus {
@@ -188,10 +187,11 @@
       left: 0;
       bottom: -1px;
       height: 1.5px;
-      width: 0%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
       background: var(--accent);
       pointer-events: none;
-      transition: width 60ms linear;
     }
 
     .topbar-inner {
@@ -250,7 +250,7 @@
       font-weight: 600;
     }
 
-    .topnav a.active::after {
+    .topnav a::after {
       content: '';
       position: absolute;
       left: 0;
@@ -275,7 +275,7 @@
       background: var(--bg-glass);
       color: var(--ink-2);
       border-radius: 6px;
-      transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+      transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
     }
 
     .theme-btn:hover {
@@ -284,9 +284,15 @@
       color: var(--ink);
     }
 
-    .icon-sun { display: none; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
+    #themeToggle svg {
+      grid-area: 1 / 1;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--ease);
+    }
+    .icon-sun, [data-theme="dark"] .icon-moon {
+      opacity: 0;
+      transform: rotate(-36deg) scale(0.72);
+    }
+    [data-theme="dark"] .icon-sun { opacity: 1; transform: none; }
 
     /* ================= Buttons ================= */
     .btn {
@@ -313,8 +319,15 @@
       border-color: var(--line-strong);
     }
 
-    .btn:active {
-      transform: translateY(1px);
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .btn:hover, .theme-btn:hover { transform: translateY(-1px); }
+      .btn[target="_blank"] svg { transition: transform var(--ease); }
+      .btn[target="_blank"]:hover svg { transform: translate(1.5px, -1.5px); }
+    }
+
+    .btn:active, .theme-btn:active {
+      transform: translateY(1.5px) scale(0.97);
+      transition-duration: 70ms;
     }
 
     .btn-solid {
@@ -360,6 +373,9 @@
       height: 224px;
       border-radius: 50%;
       overflow: hidden;
+      isolation: isolate;
+      transform: translateZ(0);
+      clip-path: circle(50%);
       border: 3px solid var(--bg);
       box-shadow: 0 0 0 1px var(--line-strong), 0 14px 32px -12px rgba(10, 12, 16, 0.25);
       background: #0b0d11;
@@ -502,6 +518,10 @@
       gap: 44px;
       align-items: start;
     }
+
+    .band-grid > *, .hero-actions > * { min-width: 0; }
+    #copyEmailBtn { max-width: 100%; }
+    #copyEmailLabel { white-space: normal; overflow-wrap: anywhere; }
 
     .band-rail {
       position: sticky;
@@ -699,7 +719,7 @@
       font-weight: 600;
     }
 
-    .tab-btn.active::after {
+    .tab-btn::after {
       content: '';
       position: absolute;
       left: 0;
@@ -714,6 +734,16 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--ink-3);
+    }
+
+    .tab-btn::after, .topnav a::after {
+      opacity: 0;
+      transform: scaleX(0);
+      transition: opacity var(--ease), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-btn.active::after, .topnav a.active::after {
+      opacity: 1;
+      transform: scaleX(1);
     }
 
     .entries {
@@ -992,10 +1022,6 @@
       opacity: 1;
     }
 
-    .media-slot.is-loaded .media-trigger:hover img {
-      transform: scale(1.03);
-    }
-
     .media-tag {
       position: absolute;
       left: 6px;
@@ -1024,11 +1050,30 @@
       background: var(--bg);
       color: var(--ink);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: scale(0.965);
     }
 
     dialog.lightbox::backdrop {
       background: var(--backdrop);
       backdrop-filter: blur(3px);
+      opacity: 0;
+    }
+
+    dialog.lightbox[open], dialog.lightbox[open]::backdrop {
+      opacity: 1;
+      transform: none;
+    }
+
+    dialog.lightbox, dialog.lightbox::backdrop {
+      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+
+    @starting-style {
+      dialog.lightbox[open] { opacity: 0; transform: scale(0.965); }
+      dialog.lightbox[open]::backdrop { opacity: 0; }
     }
 
     .lightbox-inner {
@@ -1104,15 +1149,57 @@
       background: var(--btn-solid-bg);
       color: var(--btn-solid-ink);
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(8px) scale(0.97);
+      transform-origin: bottom left;
+      max-width: calc(100% - 40px);
+      overflow-wrap: anywhere;
       pointer-events: none;
-      transition: opacity var(--ease), transform var(--ease);
+      transition: opacity var(--ease), transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 90;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Only the surface moves. Its dividers and contents stay on one plane. */
+    @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .spec-strip, .avatar-box, .media-slot, .entry, .edu-row, .ledger-row {
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-left-color var(--ease), background-color var(--ease);
+      }
+      .is-tracking {
+        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--press)) translateZ(0);
+        transition-duration: 0s, 160ms, 160ms;
+      }
+      .is-tracking.is-settling { transition-duration: 95ms, 160ms, 160ms; }
+      .spec-strip, .edu-row, .ledger-row, .entry {
+        position: relative;
+        isolation: isolate;
+      }
+      .edu-row, .ledger-row, .entry {
+        overflow: clip;
+        overflow-clip-margin: 5px;
+      }
+      /* Move a prepainted gradient instead of repainting it at each pointer position. */
+      :is(.spec-strip, .entry, .edu-row, .ledger-row, .media-slot.is-loaded)::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 440px;
+        height: 440px;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(circle, var(--accent), transparent 70%);
+        transform: translate3d(calc(var(--mx, 0px) - 50%), calc(var(--my, 0px) - 50%), 0);
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+      .media-slot.is-loaded::before { z-index: 1; }
+      .media-tag { z-index: 2; }
+      .is-tracking:not(.avatar-box)::before { opacity: 0.045; }
+      [data-theme="dark"] .is-tracking:not(.avatar-box)::before { opacity: 0.095; }
     }
 
     /* ================= Responsive ================= */
@@ -1226,14 +1313,27 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+      *, *::before, *::after, dialog.lightbox::backdrop {
+        transition: none !important;
+        animation: none !important;
       }
+      .btn, .theme-btn, #themeToggle svg, .toast, .tab-btn::after, .topnav a::after {
+        transform: none !important;
+      }
+    }
+
+    @media print, (prefers-reduced-motion: reduce) {
+      .avatar-box, .spec-strip, .media-slot, .entry, .edu-row, .matrix-row, .ledger-row {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      :is(.spec-strip, .entry, .edu-row, .ledger-row, .media-slot)::before { display: none !important; }
     }
 
     /* Clean Print / Resume Export */
     @media print {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .btn, .theme-btn { opacity: 1 !important; transform: none !important; }
       body::before, .topbar, .tab-bar, .hero-actions, .entry-actions, .media-strip, .toast {
         display: none !important;
       }
@@ -1925,6 +2025,23 @@
     const lightboxCap = document.getElementById('lightboxCap');
     const lightboxClose = document.getElementById('lightboxClose');
     const toast = document.getElementById('toast');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const entrances = new Map();
+
+    // Content stays visible without observers or the animation API.
+    function enter(el, distance, duration, delay = 0) {
+      if (reducedMotion.matches || !el.animate) return;
+      entrances.get(el)?.cancel();
+      const animation = el.animate([
+        { opacity: 0, transform: `translateY(${distance}px)` },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration, delay, fill: 'backwards', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      entrances.set(el, animation);
+      animation.onfinish = animation.oncancel = () => {
+        if (entrances.get(el) === animation) entrances.delete(el);
+      };
+    }
 
     let toastTimer = 0;
     function notify(msg) {
@@ -1961,10 +2078,12 @@
       sections.forEach((s) => io.observe(s));
     }
 
-    window.addEventListener('scroll', () => {
+    let scrollFrame = 0;
+    function updateScroll() {
+      scrollFrame = 0;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
-      scrollProgress.style.width = pct + '%';
+      const fraction = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+      scrollProgress.style.transform = `scaleX(${fraction})`;
 
       if (window.scrollY < 160) {
         setActive('');
@@ -1973,7 +2092,14 @@
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
         if (sections.length) setActive(sections[sections.length - 1].id);
       }
-    }, { passive: true });
+    }
+    function scheduleScroll() {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
+    }
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('resize', scheduleScroll);
+    window.addEventListener('load', scheduleScroll);
+    scheduleScroll();
 
     // 3. Coursework & Projects Filter Tabs
     function filterEntries(cat) {
@@ -1982,9 +2108,14 @@
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
+      let stagger = 0;
       entries.forEach((el) => {
+        const wasHidden = el.hidden;
         el.hidden = cat !== 'all' && el.dataset.cat !== cat;
+        if (el.hidden) entrances.get(el)?.cancel();
+        else if (wasHidden) enter(el, 8, 168, stagger++ * 12);
       });
+      scheduleScroll();
     }
 
     tabBtns.forEach((btn) => btn.addEventListener('click', () => filterEntries(btn.dataset.filter)));
@@ -1997,7 +2128,8 @@
       if (!target) return;
       e.preventDefault();
       if (target.hidden) filterEntries('all');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      entrances.get(target)?.cancel();
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
       target.classList.remove('is-flash');
       void target.offsetWidth;
       target.classList.add('is-flash');
@@ -2011,8 +2143,12 @@
       navigator.clipboard?.writeText(EMAIL).catch(() => {});
       if (copyEmailLabel) {
         copyEmailLabel.textContent = 'Copied to clipboard';
+        enter(copyEmailLabel, 4, 150);
         clearTimeout(emailResetTimer);
-        emailResetTimer = setTimeout(() => { copyEmailLabel.textContent = EMAIL; }, 2000);
+        emailResetTimer = setTimeout(() => {
+          copyEmailLabel.textContent = EMAIL;
+          enter(copyEmailLabel, 4, 150);
+        }, 2000);
       }
       notify('Copied ' + EMAIL);
     });
@@ -2036,6 +2172,7 @@
       const settled = slots.every((s) => s.classList.contains('is-loaded') || s.classList.contains('is-missing'));
       const anyLoaded = slots.some((s) => s.classList.contains('is-loaded'));
       strip.hidden = settled && !anyLoaded;
+      scheduleScroll();
     }
 
     function markLoaded(img) {
@@ -2099,9 +2236,98 @@
     lightboxClose.addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
     lightbox.addEventListener('close', () => {
-      lightboxImg.removeAttribute('src');
+      // Keep the image visible until the native top layer finishes fading out.
+      const clearImage = () => { if (!lightbox.open) lightboxImg.removeAttribute('src'); };
+      const exit = lightbox.getAnimations?.().find((a) => a.transitionProperty === 'opacity');
+      if (exit) exit.finished.then(clearImage, clearImage);
+      else clearImage();
       if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
     });
+
+    if ('IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver((items) => {
+        for (const item of items) {
+          if (!item.isIntersecting && item.boundingClientRect.bottom > 0) continue;
+          reveal.unobserve(item.target);
+          if (item.isIntersecting && item.boundingClientRect.top >= 0) enter(item.target, 12, 330);
+        }
+      });
+      document.querySelectorAll('.edu-row, .matrix-row, .ledger-row').forEach((row) => reveal.observe(row));
+    }
+
+    // Each target is one rigid surface, including all four cells of the spec strip.
+    const surfaces = new Map();
+    function register(selector, maxDeg, hover, press) {
+      document.querySelectorAll(selector).forEach((el) => surfaces.set(el, { maxDeg, hover, press }));
+    }
+    register('.spec-strip', 1.8, 0.996, 0.99);
+    register('.avatar-box', 2.8, 0.992, 0.982);
+    register('.media-slot', 3.5, 0.992, 0.975);
+    register('.entry, .edu-row, .ledger-row', 1.2, 0.997, 0.992);
+
+    let surface = null;
+    let pointerFrame = 0;
+    let pointerX, pointerY, pressed;
+    function releaseSurface() {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      surface?.classList.remove('is-tracking', 'is-settling');
+      surface = null;
+    }
+
+    function drawSurface() {
+      pointerFrame = 0;
+      const rect = surface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return releaseSurface();
+      const { maxDeg, hover, press } = surfaces.get(surface);
+      const x = Math.min(rect.width, Math.max(0, pointerX - rect.left));
+      const y = Math.min(rect.height, Math.max(0, pointerY - rect.top));
+      const nx = 2 * x / rect.width - 1;
+      const ny = 2 * y / rect.height - 1;
+      const style = surface.style;
+      const scale = pressed ? press : hover;
+      surface.classList.toggle('is-settling', !surface.classList.contains('is-tracking') ||
+        style.getPropertyValue('--press') !== String(scale));
+      style.setProperty('--rx', `${-ny * maxDeg}deg`);
+      style.setProperty('--ry', `${nx * maxDeg}deg`);
+      style.setProperty('--press', scale);
+      if (!surface.matches('.avatar-box')) {
+        style.setProperty('--mx', `${x}px`);
+        style.setProperty('--my', `${y}px`);
+      }
+      surface.classList.add('is-tracking');
+    }
+
+    function trackPointer(event) {
+      if (!event.isPrimary || event.pointerType === 'touch') return;
+      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .entry, .edu-row, .ledger-row');
+      if (surface !== next) releaseSurface();
+      if (!next || !surfaces.has(next)) return;
+      surface = next;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      pressed = (event.buttons & 1) !== 0;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(drawSurface);
+    }
+
+    function leaveSurface(event) {
+      if (surface === event.currentTarget) releaseSurface();
+    }
+    function configureMotion() {
+      releaseSurface();
+      if (reducedMotion.matches) entrances.forEach((animation) => animation.cancel());
+      const enabled = finePointer.matches && !reducedMotion.matches;
+      const listen = enabled ? 'addEventListener' : 'removeEventListener';
+      for (const type of ['pointerover', 'pointermove', 'pointerdown', 'pointerup']) {
+        document[listen](type, trackPointer, { passive: true });
+      }
+      surfaces.forEach((_, el) => el[listen]('pointerleave', leaveSurface));
+      window[listen]('pointercancel', releaseSurface);
+      window[listen]('blur', releaseSurface);
+    }
+    reducedMotion.addEventListener('change', configureMotion);
+    finePointer.addEventListener('change', configureMotion);
+    configureMotion();
   </script>
 </body>
 </html>
