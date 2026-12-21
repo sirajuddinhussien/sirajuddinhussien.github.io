@@ -10,7 +10,6 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -21,7 +20,181 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    (() => {
+      const key = 'siraj-route-enter';
+      const root = document.documentElement;
+      const disabled = matchMedia('(prefers-reduced-motion: reduce), print');
+      let label;
+      try { label = sessionStorage.getItem(key); } catch (e) {}
+      const arriving = label === '~/' + location.pathname.split('/').pop() + location.hash && !disabled.matches;
+      if (arriving) root.classList.add('is-route-entering');
+
+      let pending = false;
+      let timer, frame, settle;
+      function resetRoute() {
+        clearTimeout(timer);
+        cancelAnimationFrame(frame);
+        settle?.cancel();
+        root.classList.remove('is-route-entering');
+        document.querySelectorAll('.route-veil').forEach((veil) => veil.remove());
+        pending = false;
+      }
+
+      // Do not stack a browser crossfade over the custom handoff.
+      function skipCrossfade(transition) {
+        if (!transition) return;
+        // Skipping a native transition rejects its ready promise with AbortError.
+        transition.ready.catch((error) => {
+          if (error.name !== 'AbortError') console.error(error);
+        });
+        transition.skipTransition();
+      }
+      window.addEventListener('pageswap', (event) => {
+        if (pending) skipCrossfade(event.viewTransition);
+      });
+      window.addEventListener('pagereveal', (event) => {
+        if (arriving) skipCrossfade(event.viewTransition);
+      }, { once: true });
+      window.addEventListener('pageshow', (event) => {
+        // A first pageshow may happen before the arrival's first animation frame.
+        if (event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') resetRoute();
+      });
+
+      function createVeil(text) {
+        const veil = document.createElement('div');
+        veil.className = 'route-veil';
+        veil.setAttribute('aria-hidden', 'true');
+        const readout = document.createElement('span');
+        readout.textContent = text;
+        veil.append(readout);
+        document.body.append(veil);
+        return veil;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (label) {
+          try { sessionStorage.removeItem(key); } catch (e) {}
+        }
+        if (!arriving || disabled.matches) return resetRoute();
+        const veil = createVeil(label);
+        veil.classList.add('is-arrival');
+        const anchor = document.getElementById(location.hash.slice(1));
+        anchor?.scrollIntoView({ behavior: 'instant' });
+        void veil.offsetWidth;
+        frame = requestAnimationFrame(() => {
+          root.classList.remove('is-route-entering');
+          veil.classList.add('is-revealing');
+          settle = document.querySelector('main').animate?.([
+            { transform: 'translateY(8px)' }, { transform: 'translateY(0)' }
+          ], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          veil.addEventListener('transitionend', () => veil.remove(), { once: true });
+          timer = setTimeout(() => veil.remove(), 300);
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+            event.button !== 0 || disabled.matches) return;
+        const link = event.target.closest('a[data-route-transition]');
+        if (!link) return;
+        event.preventDefault();
+        if (pending) return;
+        resetRoute();
+        pending = true;
+        const { top, right, bottom, left } = link.getBoundingClientRect();
+        const edges = [top, root.clientWidth - right, root.clientHeight - bottom, left];
+        const targetLabel = link.dataset.routeTransition;
+        try { sessionStorage.setItem(key, targetLabel); } catch (e) {}
+        function navigate() {
+          clearTimeout(timer);
+          window.location.href = link.href;
+        }
+        timer = setTimeout(navigate, 340);
+        const veil = createVeil(targetLabel);
+        const inset = (rim) => `inset(${edges.map(value => `${value + rim}px`).join(' ')} round 999px)`;
+        veil.style.setProperty('--origin-frame', inset(0));
+        veil.style.setProperty('--inner-frame', inset(1));
+        veil.addEventListener('transitionend', (e) => {
+          if (e.target === veil && !e.pseudoElement && e.propertyName === 'clip-path') navigate();
+        });
+        void veil.offsetWidth;
+        veil.classList.add('is-expanded');
+      });
+    })();
+  </script>
   <style>
+    @view-transition { navigation: auto; }
+
+    /* The root covers first paint until the matching arrival layer takes over. */
+    html.is-route-entering { background-color: var(--bg); scroll-behavior: auto; }
+    html.is-route-entering::before, .route-veil {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      background-color: var(--bg);
+    }
+    html.is-route-entering::before, .route-veil::after {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: top center;
+    }
+    html.is-route-entering:has(.is-arrival)::before { display: none; }
+    .route-veil {
+      --route-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --full-frame: inset(0px 0px 0px 0px round 0px);
+      display: grid;
+      place-items: center;
+      clip-path: var(--origin-frame, var(--full-frame));
+      transition: clip-path 280ms var(--route-ease);
+    }
+    .route-veil::before, .route-veil::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    /* The two inset clips differ by one pixel, tracing the moving perimeter. */
+    .route-veil::before {
+      background: var(--accent-line);
+      transition: opacity 110ms ease 170ms;
+    }
+    .route-veil::after {
+      clip-path: var(--inner-frame, var(--full-frame));
+      transition: clip-path 280ms var(--route-ease);
+    }
+    .route-veil.is-expanded, .route-veil.is-expanded::after { clip-path: var(--full-frame); }
+    .route-veil.is-expanded::before, .route-veil.is-arrival::before { opacity: 0; }
+    .route-veil span {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: 500 0.76rem var(--font-mono);
+      color: var(--ink-3);
+      opacity: 0;
+      transition: opacity 160ms ease 65ms;
+    }
+    .route-veil span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .route-veil:is(.is-expanded, .is-arrival) span { opacity: 0.85; }
+    .route-veil.is-arrival { transition: opacity 220ms var(--route-ease); }
+    .route-veil.is-revealing { opacity: 0; }
+    @media print, (prefers-reduced-motion: reduce) {
+      .route-veil, html.is-route-entering::before { display: none !important; }
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    }
+
     :root {
       /* Paper-crisp Light Palette */
       --bg: #ffffff;
@@ -1609,6 +1782,7 @@
       .band-rail { position: static; }
     }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
@@ -1730,7 +1904,7 @@
 
         <div class="coursework-column">
           <div class="rail-header">
-            <a class="btn btn-solid" href="./coursework.html">All Coursework &amp; Projects →</a>
+            <a class="btn btn-solid" href="./coursework.html" data-route-transition="~/coursework.html">All Coursework &amp; Projects →</a>
             <div class="rail-controls">
               <button type="button" class="theme-btn" aria-controls="featured" aria-label="Previous project" id="previousProject" disabled>←</button>
               <button type="button" class="theme-btn" aria-controls="featured" aria-label="Next project" id="nextProject">→</button>
