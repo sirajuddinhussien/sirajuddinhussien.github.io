@@ -116,6 +116,7 @@
       text-rendering: optimizeLegibility;
       overflow-x: clip;
       position: relative;
+      isolation: isolate;
     }
 
     /* Subtle top-anchored grid that softly fades out down the page */
@@ -134,7 +135,63 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 88%);
       mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 88%);
       pointer-events: none;
+      z-index: -2;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
       z-index: -1;
+      --bloom-core: rgba(0, 87, 217, 0.075);
+      --bloom-halo: rgba(56, 139, 253, 0.025);
+    }
+
+    [data-theme="dark"] .ambient-layer {
+      --bloom-core: rgba(88, 166, 255, 0.14);
+      --bloom-halo: rgba(110, 145, 255, 0.05);
+    }
+
+    .cursor-bloom, .grid-bloom, .tap-pulse {
+      position: absolute;
+      inset: -306px auto auto -306px;
+      width: 612px;
+      height: 612px;
+      opacity: 0;
+      transition: opacity 340ms ease;
+    }
+    .cursor-bloom::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, var(--bloom-core), var(--bloom-halo) 35%, transparent 68%);
+      transition: transform 200ms ease;
+    }
+    .grid-bloom {
+      -webkit-mask-image: radial-gradient(circle, black, transparent 57%);
+      mask-image: radial-gradient(circle, black, transparent 57%);
+    }
+    .grid-lines {
+      position: absolute;
+      inset: -36px;
+      background-image:
+        linear-gradient(to right, var(--accent) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--accent) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .ambient-layer.is-lit .cursor-bloom { opacity: 0.88; }
+    .ambient-layer.is-lit .grid-bloom { opacity: 0.085; }
+    .ambient-layer.is-lit.is-near .cursor-bloom { opacity: 1; }
+    .ambient-layer.is-lit.is-near .cursor-bloom::before { transform: scale(0.91); }
+    .ambient-layer.is-lit.is-near .grid-bloom { opacity: 0.12; }
+    .tap-pulse {
+      background: radial-gradient(circle, var(--accent), transparent 56%);
+      animation: tap-pulse 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes tap-pulse {
+      from { transform: var(--origin) scale(0.2); opacity: 0.4; }
+      to { transform: var(--origin) scale(1.4); opacity: 0; }
     }
 
     a[href], button:not(:disabled) {
@@ -177,8 +234,9 @@
       z-index: 50;
       height: var(--nav-h);
       background: var(--bg-glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid var(--line);
     }
 
@@ -279,8 +337,6 @@
     }
 
     .theme-btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--line-strong);
       color: var(--ink);
     }
 
@@ -312,11 +368,6 @@
       text-decoration: none;
       transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
       white-space: nowrap;
-    }
-
-    .btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--line-strong);
     }
 
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -1167,12 +1218,104 @@
     }
 
     @media screen {
-      [data-theme="dark"] :is(.spec-strip, .btn, .theme-btn):not(:focus-visible) {
+      [data-theme="dark"] .spec-strip {
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
       }
-      [data-theme="dark"] :is(.chip:not(.chip-key, .chip-medal), .media-slot, .btn:not(.btn-solid):hover, .theme-btn:hover) {
+      [data-theme="dark"] .media-slot {
         background-color: color-mix(in srgb, var(--bg-subtle) 98%, var(--ink));
       }
+
+      .topbar { background: rgba(255, 255, 255, 0.82); }
+      [data-theme="dark"] .topbar { background: rgba(11, 13, 17, 0.78); }
+
+      /* Glass is limited to controls and compact labels. */
+      :root {
+        --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(244,247,252,0.54));
+        --glass-edge: rgba(15,23,42,0.11);
+        --glass-rim: inset 0 1px 0.5px rgba(255,255,255,0.95),
+          inset 0 -1px 0.5px rgba(255,255,255,0.55),
+          0 4px 14px -5px rgba(10,12,16,0.11), 0 1px 2px rgba(10,12,16,0.05);
+      }
+      [data-theme="dark"] {
+        --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.035));
+        --glass-edge: rgba(255,255,255,0.16);
+        --glass-rim: inset 0 1px 0.5px rgba(255,255,255,0.28),
+          inset 0 -1px 0.5px rgba(255,255,255,0.06),
+          0 6px 18px -6px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.35);
+      }
+      :is(.btn, .theme-btn, .chip, .media-tag, .toast) {
+        border-radius: 999px;
+        border: 1px solid var(--glass-edge);
+        background: var(--glass-fill);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        backdrop-filter: blur(18px) saturate(180%);
+        box-shadow: var(--glass-rim);
+      }
+      .btn, .theme-btn {
+        position: relative;
+        isolation: isolate;
+      }
+      .btn:focus-visible, .theme-btn:focus-visible { box-shadow: var(--focus); }
+      .btn:not(.btn-solid):hover, .theme-btn:hover { border-color: var(--accent-line); }
+      .btn.btn-solid {
+        background: var(--btn-solid-bg);
+        background: color-mix(in srgb, var(--btn-solid-bg) 93%, transparent);
+        border-color: var(--btn-solid-bg);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+      .btn-solid:not(:focus-visible) {
+        box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.32), 0 3px 9px -4px rgba(10,12,16,0.28);
+      }
+      .btn.btn-solid:hover { background: var(--btn-solid-hover); }
+      .chip {
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+        backdrop-filter: blur(12px) saturate(160%);
+        background-color: color-mix(in srgb, var(--bg) 72%, transparent);
+      }
+      /* Preserve contrast even when several bright pulses overlap. */
+      [data-theme="dark"] .chip {
+        background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+      }
+      [data-theme="dark"] :is(.btn:not(.btn-solid), .theme-btn) {
+        background-color: color-mix(in srgb, var(--bg) 80%, transparent);
+      }
+      .chip-key { --tint: var(--accent); border-color: var(--accent-line); }
+      .chip-medal { --tint: var(--gold); border-color: var(--gold-line); }
+      .chip-key, .chip-medal {
+        color: color-mix(in srgb, var(--tint) 72%, var(--ink));
+        --wash: color-mix(in srgb, var(--tint) 8%, transparent);
+        background-image: linear-gradient(var(--wash), var(--wash)), var(--glass-fill);
+        box-shadow: inset 0 1px color-mix(in srgb, var(--tint) 20%, transparent), var(--glass-rim);
+      }
+      /* These can overlap photos or body text, so give them a denser backing. */
+      .media-tag, .toast {
+        color: var(--ink);
+        background-color: var(--bg);
+        background-color: color-mix(in srgb, var(--bg) 86%, transparent);
+      }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .btn:not(.btn-solid), .theme-btn, .chip, .media-tag, .toast, .topbar {
+          background-color: var(--bg-glass);
+        }
+        .btn.btn-solid { background-color: var(--btn-solid-bg); }
+      }
+    }
+
+    @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+      :is(.btn, .theme-btn)::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: inherit;
+        background: linear-gradient(120deg, transparent 18%, rgba(255,255,255,0.15) 42%, transparent 65%);
+        opacity: 0;
+        transform: scaleX(0.78);
+        transition: opacity var(--ease), transform 240ms ease;
+      }
+      :is(.btn, .theme-btn):hover::before { opacity: 1; transform: scaleX(1); }
     }
 
     /* Only the surface moves. Its dividers and contents stay on one plane. */
@@ -1361,6 +1504,7 @@
     }
 
     @media print, (prefers-reduced-motion: reduce) {
+      .ambient-layer, .tap-pulse { display: none !important; animation: none !important; }
       .avatar-box, .spec-strip, .media-slot, .entry, .edu-row, .matrix-row, .ledger-row {
         opacity: 1 !important;
         transform: none !important;
@@ -1371,6 +1515,13 @@
     /* Clean Print / Resume Export */
     @media print {
       *, *::before, *::after { transition: none !important; animation: none !important; }
+      :is(.btn, .theme-btn, .chip, .media-tag, .toast) {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
       .btn, .theme-btn { opacity: 1 !important; transform: none !important; }
       body::before, .topbar, .tab-bar, .hero-actions, .entry-actions, .media-strip, .toast {
         display: none !important;
@@ -1384,6 +1535,10 @@
   </style>
 </head>
 <body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="cursor-bloom"></div>
+    <div class="grid-bloom"><div class="grid-lines"></div></div>
+  </div>
   <a href="#content" class="skip-link">Skip to content</a>
 
   <!-- Top Navigation Bar -->
@@ -2305,16 +2460,16 @@
 
     let surface = null;
     let pointerFrame = 0;
+    let surfaceDirty = false;
     let pointerX, pointerY, pressed;
     function releaseSurface() {
-      cancelAnimationFrame(pointerFrame);
-      pointerFrame = 0;
+      surfaceDirty = false;
       surface?.classList.remove('is-tracking', 'is-settling');
       surface = null;
     }
 
     function drawSurface() {
-      pointerFrame = 0;
+      surfaceDirty = false;
       const rect = surface.getBoundingClientRect();
       if (!rect.width || !rect.height) return releaseSurface();
       const { maxDeg, hover, press } = surfaces.get(surface);
@@ -2345,16 +2500,111 @@
       pointerX = event.clientX;
       pointerY = event.clientY;
       pressed = (event.buttons & 1) !== 0;
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(drawSurface);
+      surfaceDirty = true;
+      schedulePointer();
     }
 
     function leaveSurface(event) {
       if (surface === event.currentTarget) releaseSurface();
     }
+
+    const ambient = document.querySelector('.ambient-layer');
+    const bloom = ambient.querySelector('.cursor-bloom');
+    const grid = ambient.querySelector('.grid-bloom');
+    const lines = grid.firstElementChild;
+    const printMode = matchMedia('print');
+    let centerX = document.documentElement.clientWidth / 2;
+    let aimX = 0, aimY = 0, glowX = 0, glowY = 0;
+    let lit = false, fadeTimer = 0, lastFrame = 0;
+
+    function schedulePointer() {
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(drawPointer);
+    }
+
+    // One pointer clock: measure the tilted surface only on input, never during the tail.
+    function drawPointer(time) {
+      pointerFrame = 0;
+      if (surfaceDirty) drawSurface();
+      if (!lit) return;
+      const step = lastFrame ? 1 - Math.pow(0.84, (time - lastFrame) / (1000 / 60)) : 0.16;
+      const moving = Math.hypot(aimX - glowX, aimY - glowY) >= 0.5;
+      glowX = moving ? glowX + (aimX - glowX) * step : aimX;
+      glowY = moving ? glowY + (aimY - glowY) * step : aimY;
+      lastFrame = moving ? time : 0;
+      bloom.style.transform = grid.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+      // Countertranslate one grid period so the mask moves, not the illuminated lines.
+      const dx = (centerX - glowX) % 36;
+      const dy = (306 - glowY) % 36;
+      lines.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      if (moving) schedulePointer();
+    }
+
+    function pulse(x, y) {
+      const pulses = ambient.querySelectorAll('.tap-pulse');
+      if (pulses.length >= 3) pulses[0].remove();
+      const node = document.createElement('div');
+      node.className = 'tap-pulse';
+      node.style.setProperty('--origin', `translate3d(${x}px, ${y}px, 0)`);
+      node.addEventListener('animationend', () => node.remove(), { once: true });
+      ambient.append(node);
+    }
+
+    function followPointer(event) {
+      if (event.type === 'pointerdown') pulse(event.clientX, event.clientY);
+      if (!event.isPrimary) return;
+      clearTimeout(fadeTimer);
+      aimX = event.clientX;
+      aimY = event.clientY;
+      if (!lit) {
+        glowX = aimX;
+        glowY = aimY;
+        lit = true;
+        ambient.classList.add('is-lit');
+      }
+      ambient.classList.toggle('is-near', !!event.target.closest('button, a, .chip, .media-tag'));
+      schedulePointer();
+    }
+
+    function hideBloom() {
+      clearTimeout(fadeTimer);
+      lit = false;
+      lastFrame = 0;
+      ambient.classList.remove('is-lit', 'is-near');
+      if (!surfaceDirty) {
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+      }
+    }
+
+    function endPointer(event) {
+      if (!event.isPrimary) return;
+      if (event.pointerType === 'touch') {
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(hideBloom, 500);
+      } else if (event.type === 'pointercancel') hideBloom();
+    }
+
+    window.addEventListener('resize', () => {
+      centerX = document.documentElement.clientWidth / 2;
+      if (lit) schedulePointer();
+    });
+
     function configureMotion() {
       releaseSurface();
-      if (reducedMotion.matches) entrances.forEach((animation) => animation.cancel());
-      const enabled = finePointer.matches && !reducedMotion.matches;
+      hideBloom();
+      ambient.querySelectorAll('.tap-pulse').forEach((node) => node.remove());
+      const motion = !reducedMotion.matches && !printMode.matches;
+      if (!motion) entrances.forEach((animation) => animation.cancel());
+      const bind = motion ? 'addEventListener' : 'removeEventListener';
+      for (const type of ['pointerdown', 'pointermove']) {
+        document[bind](type, followPointer, { passive: true });
+      }
+      for (const type of ['pointerup', 'pointercancel']) {
+        document[bind](type, endPointer, { passive: true });
+      }
+      document.documentElement[bind]('mouseleave', hideBloom);
+      window[bind]('blur', hideBloom);
+      const enabled = finePointer.matches && motion;
       const listen = enabled ? 'addEventListener' : 'removeEventListener';
       for (const type of ['pointerover', 'pointermove', 'pointerdown', 'pointerup']) {
         document[listen](type, trackPointer, { passive: true });
@@ -2365,6 +2615,7 @@
     }
     reducedMotion.addEventListener('change', configureMotion);
     finePointer.addEventListener('change', configureMotion);
+    printMode.addEventListener('change', configureMotion);
     configureMotion();
   </script>
 </body>
