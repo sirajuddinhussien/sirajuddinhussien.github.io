@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/../.."
+output=dist/figma-preview
+rm -rf -- "$output"
+mkdir -p "$output/docs"
+cp index.html "$output/"
+cp -R assets "$output/"
+cp -R docs/assignment1 docs/assignment2 "$output/docs/"
+exec figma make deploy-preview --build-dir "$output"

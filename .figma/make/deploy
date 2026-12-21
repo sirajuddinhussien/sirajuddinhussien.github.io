@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+output=dist/figma-publish
+rm -rf -- "$output"
+mkdir -p "$output/docs"
+cp index.html "$output/"
+cp -R assets "$output/"
+cp -R docs/assignment1 docs/assignment2 "$output/docs/"
+[[ -f "$output/index.html" ]] || {
+  echo "Expected the portfolio at $output/index.html" >&2
+  exit 1
+}
+exec figma make deploy --build-dir "$output"

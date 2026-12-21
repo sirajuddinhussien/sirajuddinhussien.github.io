@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+# The portfolio has no application dependencies.
+exit 0
