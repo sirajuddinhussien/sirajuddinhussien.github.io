@@ -737,95 +737,14 @@
     }
 
     /* ================= Coursework & Projects ================= */
-    .tab-bar {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .tab-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      position: relative;
-      padding: 0 2px 12px;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--ink-3);
-      white-space: nowrap;
-      transition: color var(--ease);
-    }
-
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-
-    .tab-btn.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .tab-btn::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: var(--ink);
-    }
-
-    .tab-count {
-      margin-left: 5px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-    }
-
-    .tab-btn::after, .topnav a::after {
+    .topnav a::after {
       opacity: 0;
       transform: scaleX(0);
       transition: opacity var(--ease), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tab-btn.active::after, .topnav a.active::after {
+    .topnav a.active::after {
       opacity: 1;
       transform: scaleX(1);
-    }
-
-    .entries {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .entry {
-      position: relative;
-      padding-block: 20px;
-      border-bottom: 1px solid var(--line);
-      border-left: 2px solid transparent;
-      scroll-margin-top: calc(var(--nav-h) + 24px);
-      transition: border-left-color var(--ease), background-color var(--ease);
-    }
-
-    .entry:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .entry[hidden] {
-      display: none;
-    }
-
-    .entry.is-flash {
-      border-left-color: var(--accent);
-      background: var(--accent-soft);
     }
 
     .entry-top {
@@ -1087,6 +1006,166 @@
       pointer-events: none;
     }
 
+    .project-cover {
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      text-decoration: none;
+      text-align: left;
+      color: white;
+      background: #103590;
+    }
+    .project-cover img, .plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .project-cover img { opacity: 0; transition: opacity var(--ease); }
+    .project-cover.has-preview img { opacity: 1; }
+    .has-preview .plate { visibility: hidden; }
+    .plate {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8%;
+      background: repeating-radial-gradient(ellipse 87% 49% at 93% 30%, transparent 0 9px, #a8d7ff55 10px, transparent 11px),
+        linear-gradient(145deg, #0a205b, #125ce1 55%, #0e328e);
+    }
+    .plate small { font: 600 0.71rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.07em; }
+    .plate b { font-size: 1.65rem; line-height: 1.02; letter-spacing: -0.055em; }
+    .play {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 56px;
+      aspect-ratio: 1;
+      padding-left: 3px;
+      border-radius: 50%;
+      background: rgba(12, 26, 48, 0.43);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: inset 0 1px 1px #ffffff85, 0 5px 18px #081a4940;
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      backdrop-filter: blur(14px) saturate(180%);
+      transition: transform var(--ease);
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .video-cover:hover .play { transform: scale(1.08); }
+      .project-cover.has-preview:not(a) { cursor: zoom-in; }
+    }
+    [hidden] { display: none !important; }
+
+    .coursework-column, .coursework-track { min-width: 0; max-width: 100%; }
+    .rail-header, .rail-controls { display: flex; align-items: center; gap: 8px; }
+    .rail-header { justify-content: space-between; flex-wrap: wrap; margin: 0 4px 8px; }
+    .rail-controls button { font-size: 1.1rem; }
+    .rail-controls button:disabled { opacity: 0.4; transform: none; }
+    .coursework-track {
+      --card-width: clamp(256px, 31vw, 292px);
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 4px;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 10px 4px 18px;
+    }
+    .coursework-track::-webkit-scrollbar { display: none; }
+    .coursework-card {
+      flex: 0 0 var(--card-width);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: 0 17px 18px;
+      scroll-snap-align: start;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--bg-glass);
+      box-shadow: 0 6px 16px -10px rgba(10, 12, 16, 0.21);
+    }
+    .centered .coursework-card { scroll-snap-align: center; }
+    .centered .coursework-card:first-child { margin-inline-start: calc((100% - var(--card-width)) / 2); }
+    .centered .coursework-card:last-child { margin-inline-end: calc((100% - var(--card-width)) / 2); }
+    .coursework-card.is-flash { border-color: var(--accent); background-color: var(--accent-soft); }
+    .coursework-card .entry-top { flex-direction: column-reverse; gap: 6px; }
+    .coursework-card .entry-kind { color: var(--accent); }
+    .coursework-card .entry-meta { margin-top: 7px; line-height: 1.45; }
+    .coursework-card .entry-body { font-size: 0.84rem; line-height: 1.5; }
+    .coursework-card .entry-actions { margin-top: auto; padding-top: 18px; }
+    .coursework-card .project-cover {
+      width: calc(100% + 34px);
+      flex: none;
+      aspect-ratio: 4 / 5;
+      margin: 0 -17px 16px;
+      border-radius: 15px 15px 0 0;
+    }
+    .creative .plate {
+      color: #282013;
+      background: repeating-radial-gradient(circle at 85% 3%, transparent 0 15px, #db5826 16px 22px, transparent 23px) top / 100% 62% no-repeat,
+        #ffe7b6;
+    }
+    .creative small, .ortech small { background: inherit; background-image: none; width: fit-content; padding: 4px 6px; }
+    .creative .plate b, .ortech .plate b { font-size: 2.4rem; }
+    .ortech .plate {
+      color: #cbffe9;
+      background: repeating-linear-gradient(126deg, transparent 0 10px, #4eccae 11px 13px, transparent 14px 18px) top / 100% 62% no-repeat,
+        #0c3939;
+    }
+    .code .plate {
+      background: radial-gradient(#ffffff22 1px, transparent 1px) 0 0 / 16px 16px, #131924;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column-reverse;
+      gap: 18px;
+    }
+    .code b { font: 500 4.5rem/1 var(--font-mono); color: #8bc5ff; }
+    .cpp b { color: #98ecd0; }
+    @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .card-rim {
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 2;
+        mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity var(--ease);
+      }
+      .card-rim::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, var(--accent), transparent 68%);
+        transform: translate3d(calc(var(--mx, 0px) - 50%), calc(var(--my, 0px) - 50%), 0);
+      }
+      .is-tracking .card-rim { opacity: 0.8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .coursework-track { scroll-behavior: auto; }
+    }
+    @media print {
+      .rail-header, .project-cover { display: none; }
+      #projects { break-inside: auto; }
+      #projects .band-grid, .coursework-track { display: block; overflow: visible; }
+      .coursework-track .coursework-card {
+        margin: 0; padding: 12px 0; border: none; box-shadow: none; break-inside: avoid;
+      }
+    }
+
     /* ================= Lightbox ================= */
     dialog.lightbox {
       margin: auto;
@@ -1320,7 +1399,7 @@
 
     /* Only the surface moves. Its dividers and contents stay on one plane. */
     @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .spec-strip, .avatar-box, .media-slot, .entry, .edu-row, .ledger-row {
+      .spec-strip, .avatar-box, .media-slot, .coursework-card, .edu-row, .ledger-row {
         transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
           border-color var(--ease), background-color var(--ease);
       }
@@ -1476,9 +1555,6 @@
         scroll-margin-top: 96px;
       }
 
-      .entry {
-        padding-block: 18px;
-      }
     }
 
     @media (max-width: 460px) {
@@ -1498,14 +1574,14 @@
         transition: none !important;
         animation: none !important;
       }
-      .btn, .theme-btn, #themeToggle svg, .toast, .tab-btn::after, .topnav a::after {
+      .btn, .theme-btn, #themeToggle svg, .toast, .topnav a::after {
         transform: none !important;
       }
     }
 
     @media print, (prefers-reduced-motion: reduce) {
       .ambient-layer, .tap-pulse { display: none !important; animation: none !important; }
-      .avatar-box, .spec-strip, .media-slot, .entry, .edu-row, .matrix-row, .ledger-row {
+      .avatar-box, .spec-strip, .media-slot, .coursework-card, .edu-row, .matrix-row, .ledger-row {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -1652,32 +1728,22 @@
           <h2 class="band-title" id="projects-heading">Coursework &amp; Projects</h2>
         </div>
 
-        <div>
-          <div class="tab-bar" role="tablist" aria-label="Filter coursework and projects">
-            <button type="button" class="tab-btn active" data-filter="all" aria-pressed="true">All<span class="tab-count">7</span></button>
-            <button type="button" class="tab-btn" data-filter="utm" aria-pressed="false">UTM Coursework<span class="tab-count">3</span></button>
-            <button type="button" class="tab-btn" data-filter="talk" aria-pressed="false">Industry Talks<span class="tab-count">2</span></button>
-            <button type="button" class="tab-btn" data-filter="foundation" aria-pressed="false">Foundation<span class="tab-count">2</span></button>
+        <div class="coursework-column">
+          <div class="rail-header">
+            <a class="btn btn-solid" href="./coursework.html">All Coursework &amp; Projects →</a>
+            <div class="rail-controls">
+              <button type="button" class="theme-btn" aria-controls="featured" aria-label="Previous project" id="previousProject" disabled>←</button>
+              <button type="button" class="theme-btn" aria-controls="featured" aria-label="Next project" id="nextProject">→</button>
+            </div>
           </div>
-
-          <div class="entries">
-            <!-- SCST1133 Repo -->
-            <article class="entry" id="repo-scst1133" data-cat="utm">
-              <div class="entry-top">
-                <h3 class="entry-title">SCST1133: Data Engineering Ecosystem</h3>
-                <span class="entry-kind">Public Repository</span>
-              </div>
-              <div class="entry-meta">Universiti Teknologi Malaysia · Year 1 Coursework · Section 02</div>
-              <p class="entry-body">
-                Assignments and digital tool workflows for SCST1133 at UTM.
-              </p>
-              <div class="entry-actions">
-                <a href="https://github.com/sirajuddinhussien/scst1133/tree/b05a3245980cef91884af88fed838c16b34d711e/submissions/section-02/A26CS0447-Sirajuddin" target="_blank" rel="noopener" class="btn btn-solid btn-xs">Open Repository ↗</a>
-              </div>
-            </article>
-
-            <!-- Assignment 1 -->
-            <article class="entry" id="assignment-1-video" data-cat="utm">
+          <div class="coursework-track" id="featured" tabindex="0" role="region" aria-label="Featured coursework and projects">
+            <article class="coursework-card" id="assignment-1-video" data-cat="utm">
+              <a class="project-cover video-cover" href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" aria-label="Watch Data Engineering Lifecycle Video on YouTube">
+                <span class="plate" aria-hidden="true"><small>Group S2-G06</small><b>Data Engineering<br>Lifecycle</b></span>
+                <img src="https://i.ytimg.com/vi/KZy-x6tqc20/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/KZy-x6tqc20/hqdefault.jpg" alt="" decoding="async" />
+                <span class="play" aria-hidden="true">▶</span>
+              </a>
+              <span class="card-rim" aria-hidden="true"></span>
               <div class="entry-top">
                 <h3 class="entry-title">Assignment 1: Data Engineering Lifecycle Video</h3>
                 <span class="entry-kind">Group S2-G06</span>
@@ -1692,23 +1758,12 @@
               </div>
             </article>
 
-            <!-- Assignment 2 -->
-            <article class="entry" id="assignment-2-report" data-cat="utm">
-              <div class="entry-top">
-                <h3 class="entry-title">Assignment 2: Industry Talk Report &amp; Academic Writing</h3>
-                <span class="entry-kind">Group S2-G06</span>
-              </div>
-              <div class="entry-meta">Section 2 · Group S2-G06</div>
-              <p class="entry-body">
-                Based on the Retail360 case study from the <a href="#talk-ortech" class="text-link" data-jump="talk-ortech">ORTech Industry Talk</a>.
-              </p>
-              <div class="entry-actions">
-                <a href="docs/assignment2/assignment-2-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
-              </div>
-            </article>
-
-            <!-- Creative Thinking Industry Talk -->
-            <article class="entry" id="talk-creative-thinking" data-cat="talk">
+            <article class="coursework-card" id="talk-creative-thinking" data-cat="talk">
+              <button type="button" disabled class="project-cover creative" data-label="Creative Thinking Industry Talk" aria-label="Enlarge Creative Thinking Industry Talk preview">
+                <span class="plate" aria-hidden="true"><small>Industry Talk</small><b>Creative<br>Thinking</b></span>
+                <img src="./assets/talk-1-poster.png" alt="Creative Thinking Industry Talk" decoding="async" />
+              </button>
+              <span class="card-rim" aria-hidden="true"></span>
               <div class="entry-top">
                 <h3 class="entry-title">Creative Thinking Industry Talk</h3>
                 <span class="entry-kind">3 Nov 2026</span>
@@ -1722,8 +1777,12 @@
               </div>
             </article>
 
-            <!-- ORTech Industry Talk -->
-            <article class="entry" id="talk-ortech" data-cat="talk">
+            <article class="coursework-card" id="talk-ortech" data-cat="talk">
+              <button type="button" disabled class="project-cover ortech" data-label="ORTech Industry Talk" aria-label="Enlarge ORTech Industry Talk preview">
+                <span class="plate" aria-hidden="true"><small>Industry Talk</small><b>ORTech<br>Retail360</b></span>
+                <img src="./assets/talk-2-poster.png" alt="ORTech Industry Talk" decoding="async" />
+              </button>
+              <span class="card-rim" aria-hidden="true"></span>
               <div class="entry-top">
                 <h3 class="entry-title">ORTech Industry Talk</h3>
                 <span class="entry-kind">24 Nov 2026</span>
@@ -1737,8 +1796,12 @@
               </div>
             </article>
 
-            <!-- Foundation Project: Python -->
-            <article class="entry" id="project-python-dinner" data-cat="foundation">
+            <article class="coursework-card" id="project-python-dinner" data-cat="foundation">
+              <button type="button" disabled class="project-cover code python" data-label="Dinner Booking Program" aria-label="Enlarge Dinner Booking Program preview">
+                <span class="plate" aria-hidden="true"><small>PYTHON · CLI</small><b>&gt;_</b></span>
+                <img src="./assets/skills/python-dinner-booking.png" alt="Dinner Booking Program" decoding="async" />
+              </button>
+              <span class="card-rim" aria-hidden="true"></span>
               <div class="entry-top">
                 <h3 class="entry-title">Dinner Booking Program (Python Project)</h3>
                 <span class="entry-kind">Python · CLI</span>
@@ -1752,8 +1815,12 @@
               </div>
             </article>
 
-            <!-- Foundation Project: C++ -->
-            <article class="entry" id="project-cpp-restaurant" data-cat="foundation">
+            <article class="coursework-card" id="project-cpp-restaurant" data-cat="foundation">
+              <button type="button" disabled class="project-cover code cpp" data-label="Restaurant Ordering System" aria-label="Enlarge Restaurant Ordering System preview">
+                <span class="plate" aria-hidden="true"><small>C++ · FILE I/O</small><b>{ }</b></span>
+                <img src="./assets/skills/cpp-restaurant-system.png" alt="Restaurant Ordering System" decoding="async" />
+              </button>
+              <span class="card-rim" aria-hidden="true"></span>
               <div class="entry-top">
                 <h3 class="entry-title">Restaurant Ordering System (C++)</h3>
                 <span class="entry-kind">C++ · File I/O</span>
@@ -1776,7 +1843,7 @@
       <div class="wrap band-grid">
         <div class="band-rail">
           <span class="band-num">02</span>
-          <h2 class="band-title" id="edu-heading">Qualification &amp; Education</h2>
+          <h2 class="band-title" id="edu-heading">Qualifications &amp; Education</h2>
         </div>
 
         <div class="edu-list">
@@ -2210,8 +2277,6 @@
     const scrollProgress = document.getElementById('scrollProgress');
     const navLinks = Array.from(document.querySelectorAll('.topnav a[data-nav]'));
     const sections = navLinks.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
-    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-    const entries = Array.from(document.querySelectorAll('.entry'));
     const copyEmailLabel = document.getElementById('copyEmailLabel');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -2224,7 +2289,7 @@
 
     // Content stays visible without observers or the animation API.
     function enter(el, distance, duration, delay = 0) {
-      if (reducedMotion.matches || !el.animate) return;
+      if (reducedMotion.matches || printMode.matches || !el.animate) return;
       entrances.get(el)?.cancel();
       const animation = el.animate([
         { opacity: 0, transform: `translateY(${distance}px)` },
@@ -2255,6 +2320,15 @@
         try { localStorage.setItem('siraj-theme', 'dark'); } catch (e) {}
       }
     });
+
+    function syncTheme() {
+      try {
+        if (localStorage.getItem('siraj-theme') === 'dark') root.dataset.theme = 'dark';
+        else root.removeAttribute('data-theme');
+      } catch (e) {}
+    }
+    window.addEventListener('pageshow', syncTheme);
+    window.addEventListener('storage', (e) => { if (e.key === 'siraj-theme') syncTheme(); });
 
     // 2. Scroll Progress & Scroll-Spy
     function setActive(id) {
@@ -2294,24 +2368,35 @@
     window.addEventListener('load', scheduleScroll);
     scheduleScroll();
 
-    // 3. Coursework & Projects Filter Tabs
-    function filterEntries(cat) {
-      tabBtns.forEach((btn) => {
-        const active = btn.dataset.filter === cat;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-      let stagger = 0;
-      entries.forEach((el) => {
-        const wasHidden = el.hidden;
-        el.hidden = cat !== 'all' && el.dataset.cat !== cat;
-        if (el.hidden) entrances.get(el)?.cancel();
-        else if (wasHidden) enter(el, 8, 168, stagger++ * 12);
-      });
-      scheduleScroll();
+    // Default to leading-edge snaps. Skills jumps add end space for exact centering.
+    const track = document.querySelector('.coursework-track');
+    const previous = document.getElementById('previousProject');
+    const next = document.getElementById('nextProject');
+    function updateRail() {
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
     }
+    function stepRail(direction) {
+      const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      track.scrollBy({ left: direction * stride, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+    previous.addEventListener('click', () => stepRail(-1));
+    next.addEventListener('click', () => stepRail(1));
+    track.addEventListener('scroll', updateRail, { passive: true });
+    window.addEventListener('resize', updateRail);
+    updateRail();
 
-    tabBtns.forEach((btn) => btn.addEventListener('click', () => filterEntries(btn.dataset.filter)));
+    let flashTimer;
+    function jumpTo(target) {
+      track.classList.add('centered');
+      target.scrollIntoView({
+        behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center', inline: 'center'
+      });
+      document.querySelector('.is-flash')?.classList.remove('is-flash');
+      clearTimeout(flashTimer);
+      target.classList.add('is-flash');
+      flashTimer = setTimeout(() => target.classList.remove('is-flash'), 1600);
+    }
 
     // 4. Cross-section Jump Links
     document.addEventListener('click', (e) => {
@@ -2320,13 +2405,7 @@
       const target = document.getElementById(link.dataset.jump);
       if (!target) return;
       e.preventDefault();
-      if (target.hidden) filterEntries('all');
-      entrances.get(target)?.cancel();
-      target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
-      target.classList.remove('is-flash');
-      void target.offsetWidth;
-      target.classList.add('is-flash');
-      setTimeout(() => target.classList.remove('is-flash'), 1600);
+      jumpTo(target);
     });
 
     // 5. Email Copy
@@ -2398,6 +2477,28 @@
       else markMissing(img);
     });
 
+    // Only reveal decoded previews. YouTube sometimes returns a 120px placeholder with HTTP 200.
+    document.querySelectorAll('.project-cover img').forEach((img) => {
+      const cover = img.closest('.project-cover');
+      function resolvePreview() {
+        if (!img.complete) return;
+        if (img.naturalWidth > (cover.matches('a') ? 120 : 0)) {
+          cover.classList.add('has-preview');
+          if (cover.matches('button')) cover.disabled = false;
+        } else if (img.dataset.fallback) {
+          const fallback = img.dataset.fallback;
+          delete img.dataset.fallback;
+          img.src = fallback;
+        } else {
+          img.remove();
+          cover.classList.add('no-preview');
+        }
+      }
+      img.addEventListener('load', resolvePreview);
+      img.addEventListener('error', resolvePreview);
+      resolvePreview();
+    });
+
     // 9. Hide Missing Local PDF Links on HTTP(S) Only
     if (location.protocol === 'http:' || location.protocol === 'https:') {
       document.querySelectorAll('[data-check-local]').forEach((link) => {
@@ -2412,10 +2513,10 @@
     // 10. Accessible Image Lightbox
     let lastTrigger = null;
     document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('.media-trigger');
+      const trigger = e.target.closest('.media-trigger, button.project-cover.has-preview');
       if (!trigger) return;
-      const slot = trigger.closest('.media-slot');
-      if (!slot || !slot.classList.contains('is-loaded')) return;
+      const slot = trigger.closest('.media-slot.is-loaded, .project-cover.has-preview');
+      if (!slot) return;
       const img = slot.querySelector('img');
       if (!img) return;
       lastTrigger = trigger;
@@ -2456,7 +2557,8 @@
     register('.spec-strip', 1.8, 0.996, 0.99);
     register('.avatar-box', 2.8, 0.992, 0.982);
     register('.media-slot', 3.5, 0.992, 0.975);
-    register('.entry, .edu-row, .ledger-row', 1.2, 0.997, 0.992);
+    register('.coursework-card', 1.6, 0.997, 0.992);
+    register('.edu-row, .ledger-row', 1.2, 0.997, 0.992);
 
     let surface = null;
     let pointerFrame = 0;
@@ -2493,7 +2595,7 @@
 
     function trackPointer(event) {
       if (!event.isPrimary || event.pointerType === 'touch') return;
-      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .entry, .edu-row, .ledger-row');
+      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .coursework-card, .edu-row, .ledger-row');
       if (surface !== next) releaseSurface();
       if (!next || !surfaces.has(next)) return;
       surface = next;
