@@ -123,1665 +123,7 @@
       });
     })();
   </script>
-  <style>
-    @view-transition { navigation: auto; }
-
-    /* The root covers first paint until the matching arrival layer takes over. */
-    html.is-route-entering { background-color: var(--bg); scroll-behavior: auto; }
-    html.is-route-entering::before, .route-veil {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      pointer-events: none;
-      background-color: var(--bg);
-    }
-    html.is-route-entering::before, .route-veil::after {
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 36px 36px;
-      background-position: top center;
-    }
-    html.is-route-entering:has(.is-arrival)::before { display: none; }
-    .route-veil {
-      --route-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --full-frame: inset(0px 0px 0px 0px round 0px);
-      display: grid;
-      place-items: center;
-      clip-path: var(--origin-frame, var(--full-frame));
-      transition: clip-path 280ms var(--route-ease);
-    }
-    .route-veil::before, .route-veil::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
-    /* The two inset clips differ by one pixel, tracing the moving perimeter. */
-    .route-veil::before {
-      background: var(--accent-line);
-      transition: opacity 110ms ease 170ms;
-    }
-    .route-veil::after {
-      clip-path: var(--inner-frame, var(--full-frame));
-      transition: clip-path 280ms var(--route-ease);
-    }
-    .route-veil.is-expanded, .route-veil.is-expanded::after { clip-path: var(--full-frame); }
-    .route-veil.is-expanded::before, .route-veil.is-arrival::before { opacity: 0; }
-    .route-veil span {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font: 500 0.76rem var(--font-mono);
-      color: var(--ink-3);
-      opacity: 0;
-      transition: opacity 160ms ease 65ms;
-    }
-    .route-veil span::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .route-veil:is(.is-expanded, .is-arrival) span { opacity: 0.85; }
-    .route-veil.is-arrival { transition: opacity 220ms var(--route-ease); }
-    .route-veil.is-revealing { opacity: 0; }
-    @media print, (prefers-reduced-motion: reduce) {
-      .route-veil, html.is-route-entering::before { display: none !important; }
-      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-    }
-
-    :root {
-      /* Paper-crisp Light Palette */
-      --bg: #ffffff;
-      --bg-glass: rgba(255, 255, 255, 0.86);
-      --bg-subtle: #f7f8fa;
-      --bg-hover: rgba(15, 23, 42, 0.032);
-      --line: #e5e7eb;
-      --line-strong: #cbd5e1;
-      --grid-line: rgba(15, 23, 42, 0.04);
-
-      --ink: #0a0c10;
-      --ink-2: #374151;
-      --ink-3: #64748b;
-
-      --accent: #0057d9;
-      --accent-soft: rgba(0, 87, 217, 0.07);
-      --accent-line: rgba(0, 87, 217, 0.24);
-
-      --gold: #9a5b00;
-      --gold-soft: rgba(217, 119, 6, 0.09);
-      --gold-line: rgba(217, 119, 6, 0.28);
-
-      --btn-solid-bg: #0a0c10;
-      --btn-solid-ink: #ffffff;
-      --btn-solid-hover: #1f2937;
-
-      --logo-plate: transparent;
-      --logo-pad: 0px;
-      --backdrop: rgba(10, 12, 16, 0.72);
-      --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
-
-      --max-w: 1040px;
-      --rail-w: 204px;
-      --nav-h: 56px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b0d11;
-      --bg-glass: rgba(11, 13, 17, 0.86);
-      --bg-subtle: #12161f;
-      --bg-hover: rgba(255, 255, 255, 0.04);
-      --line: #1e2430;
-      --line-strong: #323b4d;
-      --grid-line: rgba(255, 255, 255, 0.032);
-
-      --ink: #f3f5f8;
-      --ink-2: #b8c0cc;
-      --ink-3: #7d8796;
-
-      --accent: #58a6ff;
-      --accent-soft: rgba(88, 166, 255, 0.10);
-      --accent-line: rgba(88, 166, 255, 0.30);
-
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.10);
-      --gold-line: rgba(251, 191, 36, 0.28);
-
-      --btn-solid-bg: #f3f5f8;
-      --btn-solid-ink: #0b0d11;
-      --btn-solid-hover: #dbe2ea;
-
-      --logo-plate: transparent;
-      --logo-pad: 0px;
-      --backdrop: rgba(0, 0, 0, 0.82);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-      color-scheme: light;
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      color: var(--ink);
-      background-color: var(--bg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: clip;
-      position: relative;
-      isolation: isolate;
-    }
-
-    /* Subtle top-anchored grid that softly fades out down the page */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 100vh;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 36px 36px;
-      background-position: top center;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 88%);
-      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 88%);
-      pointer-events: none;
-      z-index: -2;
-    }
-
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: -1;
-      --bloom-core: rgba(0, 87, 217, 0.075);
-      --bloom-halo: rgba(56, 139, 253, 0.025);
-    }
-
-    [data-theme="dark"] .ambient-layer {
-      --bloom-core: rgba(88, 166, 255, 0.14);
-      --bloom-halo: rgba(110, 145, 255, 0.05);
-    }
-
-    .cursor-bloom, .grid-bloom, .tap-pulse {
-      position: absolute;
-      inset: -306px auto auto -306px;
-      width: 612px;
-      height: 612px;
-      opacity: 0;
-      transition: opacity 340ms ease;
-    }
-    .cursor-bloom::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, var(--bloom-core), var(--bloom-halo) 35%, transparent 68%);
-      transition: transform 200ms ease;
-    }
-    .grid-bloom {
-      -webkit-mask-image: radial-gradient(circle, black, transparent 57%);
-      mask-image: radial-gradient(circle, black, transparent 57%);
-    }
-    .grid-lines {
-      position: absolute;
-      inset: -36px;
-      background-image:
-        linear-gradient(to right, var(--accent) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--accent) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-    .ambient-layer.is-lit .cursor-bloom { opacity: 0.88; }
-    .ambient-layer.is-lit .grid-bloom { opacity: 0.085; }
-    .ambient-layer.is-lit.is-near .cursor-bloom { opacity: 1; }
-    .ambient-layer.is-lit.is-near .cursor-bloom::before { transform: scale(0.91); }
-    .ambient-layer.is-lit.is-near .grid-bloom { opacity: 0.12; }
-    .tap-pulse {
-      background: radial-gradient(circle, var(--accent), transparent 56%);
-      animation: tap-pulse 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes tap-pulse {
-      from { transform: var(--origin) scale(0.2); opacity: 0.4; }
-      to { transform: var(--origin) scale(1.4); opacity: 0; }
-    }
-
-    a[href], button:not(:disabled) {
-      cursor: pointer;
-    }
-
-    :is(a, button, [tabindex]):focus-visible {
-      outline: none;
-      box-shadow: var(--focus);
-    }
-
-    .skip-link {
-      position: fixed;
-      top: -64px;
-      left: 16px;
-      z-index: 100;
-      padding: 8px 14px;
-      background: var(--btn-solid-bg);
-      color: var(--btn-solid-ink);
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 4px;
-    }
-
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    .wrap {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* ================= Top Precision Bar ================= */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: var(--nav-h);
-      background: var(--bg-glass);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      backdrop-filter: blur(22px) saturate(165%);
-      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .scroll-progress {
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      height: 1.5px;
-      width: 100%;
-      transform-origin: left center;
-      transform: scaleX(0);
-      background: var(--accent);
-      pointer-events: none;
-    }
-
-    .topbar-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .site-id {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      border-radius: 4px;
-    }
-
-    .site-id-slash {
-      color: var(--ink-3);
-      font-weight: 400;
-    }
-
-    .topnav {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      height: 100%;
-    }
-
-    .topnav a {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      height: 100%;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--ink-3);
-      transition: color var(--ease);
-      white-space: nowrap;
-    }
-
-    .topnav a:hover {
-      color: var(--ink);
-    }
-
-    .topnav a.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .topnav a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: var(--ink);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .theme-btn {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: var(--bg-glass);
-      color: var(--ink-2);
-      border-radius: 6px;
-      transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
-    }
-
-    .theme-btn:hover {
-      color: var(--ink);
-    }
-
-    #themeToggle svg {
-      grid-area: 1 / 1;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--ease);
-    }
-    .icon-sun, [data-theme="dark"] .icon-moon {
-      opacity: 0;
-      transform: rotate(-36deg) scale(0.72);
-    }
-    [data-theme="dark"] .icon-sun { opacity: 1; transform: none; }
-
-    /* ================= Buttons ================= */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
-      min-height: 36px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color var(--ease), border-color var(--ease), color var(--ease), transform var(--ease);
-      white-space: nowrap;
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .btn:hover, .theme-btn:hover { transform: translateY(-1px); }
-      .btn[target="_blank"] svg { transition: transform var(--ease); }
-      .btn[target="_blank"]:hover svg { transform: translate(1.5px, -1.5px); }
-    }
-
-    .btn:active, .theme-btn:active {
-      transform: translateY(1.5px) scale(0.97);
-      transition-duration: 70ms;
-    }
-
-    .btn-solid {
-      background: var(--btn-solid-bg);
-      color: var(--btn-solid-ink);
-      border-color: var(--btn-solid-bg);
-      font-weight: 600;
-    }
-
-    .btn-solid:hover {
-      background: var(--btn-solid-hover);
-      border-color: var(--btn-solid-hover);
-      color: var(--btn-solid-ink);
-    }
-
-    .btn-xs {
-      padding: 5px 11px;
-      min-height: 30px;
-      font-size: 0.78rem;
-    }
-
-    .btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    /* ================= Hero Dossier ================= */
-    .hero {
-      padding: 52px 0 42px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 224px minmax(0, 1fr);
-      gap: 40px;
-      align-items: center;
-    }
-
-    .avatar-box {
-      width: 224px;
-      height: 224px;
-      border-radius: 50%;
-      overflow: hidden;
-      isolation: isolate;
-      transform: translateZ(0);
-      clip-path: circle(50%);
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 1px var(--line-strong), 0 14px 32px -12px rgba(10, 12, 16, 0.25);
-      background: #0b0d11;
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 54%;
-      transform: scale(2.15);
-      transform-origin: 50% 54%;
-      display: block;
-    }
-
-    .hero-copy {
-      min-width: 0;
-    }
-
-    .hero-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .hero-name {
-      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      color: var(--ink);
-    }
-
-    .hero-fullname {
-      margin-top: 5px;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      color: var(--ink-3);
-    }
-
-    .affil-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: var(--logo-pad);
-      background: var(--logo-plate);
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    .affil-lockup img {
-      height: 30px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .hero-degree {
-      margin-top: 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
-
-    .hero-bio {
-      margin-top: 8px;
-      max-width: 58ch;
-      font-size: 0.93rem;
-      color: var(--ink-2);
-      line-height: 1.62;
-    }
-
-    .hero-actions {
-      margin-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Hairline 4-Cell Spec Strip */
-    .spec-strip {
-      margin-top: 36px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      overflow: hidden;
-    }
-
-    .spec-cell {
-      padding: 15px 18px;
-      min-width: 0;
-      transition: background-color var(--ease);
-    }
-
-    .spec-cell:hover {
-      background: var(--bg-hover);
-    }
-
-    .spec-cell + .spec-cell {
-      border-left: 1px solid var(--line);
-    }
-
-    .spec-key {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 4px;
-    }
-
-    .spec-val {
-      display: block;
-      font-size: 0.87rem;
-      font-weight: 600;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.38;
-    }
-
-    /* ================= Asymmetric Editorial Sections ================= */
-    .band {
-      padding: 58px 0;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: var(--nav-h);
-    }
-
-    .band-grid {
-      display: grid;
-      grid-template-columns: var(--rail-w) minmax(0, 1fr);
-      gap: 44px;
-      align-items: start;
-    }
-
-    .band-grid > *, .hero-actions > * { min-width: 0; }
-    #copyEmailBtn { max-width: 100%; }
-    #copyEmailLabel { white-space: normal; overflow-wrap: anywhere; }
-
-    .band-rail {
-      position: sticky;
-      top: calc(var(--nav-h) + 28px);
-    }
-
-    .band-num {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--ink-3);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-
-    .band-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .hero-name, .band-title, .edu-school, .entry-title { text-wrap: balance; }
-    .hero-bio, .edu-bullets, .entry-body, .ledger-note { text-wrap: pretty; }
-
-    /* ================= Education Rows ================= */
-    .edu-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .edu-row {
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 164px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .edu-row:first-child {
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .edu-row:last-child {
-      padding-bottom: 0;
-    }
-
-    .edu-time {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.55;
-      padding-top: 3px;
-    }
-
-    .edu-time .loc {
-      display: block;
-      margin-top: 2px;
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      color: var(--ink-3);
-    }
-
-    .edu-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .edu-mark {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 6px;
-      background: var(--logo-plate);
-      padding: 2px;
-    }
-
-    .edu-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* Dark mode: soft white bloom hugs logo shapes instead of white box */
-    [data-theme="dark"] .affil-lockup img,
-    [data-theme="dark"] .edu-mark img {
-      filter:
-        drop-shadow(0 0 6px rgba(255, 255, 255, 0.75))
-        drop-shadow(0 0 14px rgba(255, 255, 255, 0.35));
-    }
-
-    .edu-school {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .edu-prog {
-      font-size: 0.88rem;
-      color: var(--ink-2);
-      margin-top: 2px;
-    }
-
-    .metric-row {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-2);
-      background: var(--bg-subtle);
-      border: 1px solid var(--line);
-    }
-
-    .chip-key {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: var(--accent-line);
-    }
-
-    .chip-medal {
-      color: var(--gold);
-      background: var(--gold-soft);
-      border-color: var(--gold-line);
-      font-weight: 600;
-    }
-
-    .edu-bullets {
-      margin-top: 10px;
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.88rem;
-      color: var(--ink-2);
-    }
-
-    .edu-bullets strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* ================= Coursework & Projects ================= */
-    .topnav a::after {
-      opacity: 0;
-      transform: scaleX(0);
-      transition: opacity var(--ease), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .topnav a.active::after {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
-    .entry-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .entry-title {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .entry-kind {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-      white-space: nowrap;
-    }
-
-    .entry-meta {
-      margin-top: 3px;
-      font-size: 0.83rem;
-      color: var(--ink-3);
-    }
-
-    .entry-body {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: var(--ink-2);
-      line-height: 1.58;
-      max-width: 66ch;
-    }
-
-    .entry-body strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .entry-actions {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .text-link {
-      color: var(--accent);
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1px;
-    }
-
-    .text-link:hover {
-      color: var(--ink);
-    }
-
-    /* ================= Skills Matrix ================= */
-    .matrix {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .matrix-row {
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 164px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .matrix-row:first-child {
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .matrix-row:last-child {
-      padding-bottom: 0;
-    }
-
-    .matrix-cat {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--ink-3);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding-top: 3px;
-    }
-
-    .skill-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .skill-item h3 {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .skill-item p {
-      margin-top: 3px;
-      font-size: 0.87rem;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
-
-    .skill-refs {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 16px;
-      font-size: 0.8rem;
-    }
-
-    /* ================= Achievements & Leadership Ledger ================= */
-    .sub-head {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-3);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sub-block + .sub-block {
-      margin-top: 32px;
-    }
-
-    .sub-block[hidden],
-    .sub-block:not(:has(.ledger-row)) {
-      display: none;
-    }
-
-    .ledger-row {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .ledger-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .ledger-year {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-3);
-      padding-top: 2px;
-    }
-
-    .ledger-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .ledger-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .ledger-org {
-      font-size: 0.83rem;
-      color: var(--ink-3);
-      margin-top: 2px;
-    }
-
-    .ledger-note {
-      margin-top: 6px;
-      font-size: 0.87rem;
-      color: var(--ink-2);
-      line-height: 1.56;
-    }
-
-    /* ================= Progressive Evidence Thumbnails ================= */
-    .media-strip {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 10px;
-    }
-
-    .media-strip[hidden] {
-      display: none;
-    }
-
-    .media-slot {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--bg-subtle);
-      overflow: hidden;
-    }
-
-    .media-slot.is-missing {
-      display: none;
-    }
-
-    .media-trigger {
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: none;
-      background: transparent;
-      position: relative;
-    }
-
-    .media-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0;
-      transition: opacity var(--ease), transform 240ms ease;
-    }
-
-    .media-slot.is-loaded img {
-      opacity: 1;
-    }
-
-    .media-tag {
-      position: absolute;
-      left: 6px;
-      bottom: 6px;
-      max-width: calc(100% - 12px);
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(10, 12, 16, 0.78);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
-    }
-
-    .project-cover {
-      display: grid;
-      place-items: center;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border: 0;
-      padding: 0;
-      font: inherit;
-      text-decoration: none;
-      text-align: left;
-      color: white;
-      background: #103590;
-    }
-    .project-cover img, .plate {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    .project-cover img { opacity: 0; transition: opacity var(--ease); }
-    .project-cover.has-preview img { opacity: 1; }
-    .has-preview .plate { visibility: hidden; }
-    .plate {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 8%;
-      background: repeating-radial-gradient(ellipse 87% 49% at 93% 30%, transparent 0 9px, #a8d7ff55 10px, transparent 11px),
-        linear-gradient(145deg, #0a205b, #125ce1 55%, #0e328e);
-    }
-    .plate small { font: 600 0.71rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.07em; }
-    .plate b { font-size: 1.65rem; line-height: 1.02; letter-spacing: -0.055em; }
-    .play {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 56px;
-      aspect-ratio: 1;
-      padding-left: 3px;
-      border-radius: 50%;
-      background: rgba(12, 26, 48, 0.43);
-      border: 1px solid rgba(255,255,255,0.7);
-      box-shadow: inset 0 1px 1px #ffffff85, 0 5px 18px #081a4940;
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      backdrop-filter: blur(14px) saturate(180%);
-      transition: transform var(--ease);
-    }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .video-cover:hover .play { transform: scale(1.08); }
-      .project-cover.has-preview:not(a) { cursor: zoom-in; }
-    }
-    [hidden] { display: none !important; }
-
-    .coursework-column, .coursework-track { min-width: 0; max-width: 100%; }
-    .rail-header, .rail-controls { display: flex; align-items: center; gap: 8px; }
-    .rail-header { justify-content: space-between; flex-wrap: wrap; margin: 0 4px 8px; }
-    .rail-controls button { font-size: 1.1rem; }
-    .rail-controls button:disabled { opacity: 0.4; transform: none; }
-    .coursework-track {
-      --card-width: clamp(256px, 31vw, 292px);
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 4px;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      padding: 10px 4px 18px;
-    }
-    .coursework-track::-webkit-scrollbar { display: none; }
-    .coursework-card {
-      flex: 0 0 var(--card-width);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      padding: 0 17px 18px;
-      scroll-snap-align: start;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--bg-glass);
-      box-shadow: 0 6px 16px -10px rgba(10, 12, 16, 0.21);
-    }
-    .centered .coursework-card { scroll-snap-align: center; }
-    .centered .coursework-card:first-child { margin-inline-start: calc((100% - var(--card-width)) / 2); }
-    .centered .coursework-card:last-child { margin-inline-end: calc((100% - var(--card-width)) / 2); }
-    .coursework-card.is-flash { border-color: var(--accent); background-color: var(--accent-soft); }
-    .coursework-card .entry-top { flex-direction: column-reverse; gap: 6px; }
-    .coursework-card .entry-kind { color: var(--accent); }
-    .coursework-card .entry-meta { margin-top: 7px; line-height: 1.45; }
-    .coursework-card .entry-body { font-size: 0.84rem; line-height: 1.5; }
-    .coursework-card .entry-actions { margin-top: auto; padding-top: 18px; }
-    .coursework-card .project-cover {
-      width: calc(100% + 34px);
-      flex: none;
-      aspect-ratio: 4 / 5;
-      margin: 0 -17px 16px;
-      border-radius: 15px 15px 0 0;
-    }
-    .creative .plate {
-      color: #282013;
-      background: repeating-radial-gradient(circle at 85% 3%, transparent 0 15px, #db5826 16px 22px, transparent 23px) top / 100% 62% no-repeat,
-        #ffe7b6;
-    }
-    .creative small, .ortech small { background: inherit; background-image: none; width: fit-content; padding: 4px 6px; }
-    .creative .plate b, .ortech .plate b { font-size: 2.4rem; }
-    .ortech .plate {
-      color: #cbffe9;
-      background: repeating-linear-gradient(126deg, transparent 0 10px, #4eccae 11px 13px, transparent 14px 18px) top / 100% 62% no-repeat,
-        #0c3939;
-    }
-    .code .plate {
-      background: radial-gradient(#ffffff22 1px, transparent 1px) 0 0 / 16px 16px, #131924;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column-reverse;
-      gap: 18px;
-    }
-    .code b { font: 500 4.5rem/1 var(--font-mono); color: #8bc5ff; }
-    .cpp b { color: #98ecd0; }
-    @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .card-rim {
-        position: absolute;
-        inset: -1px;
-        border-radius: inherit;
-        padding: 1px;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 2;
-        mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
-        mask-composite: exclude;
-        opacity: 0;
-        transition: opacity var(--ease);
-      }
-      .card-rim::before {
-        content: '';
-        position: absolute;
-        inset: 0 auto auto 0;
-        width: 420px;
-        height: 420px;
-        background: radial-gradient(circle, var(--accent), transparent 68%);
-        transform: translate3d(calc(var(--mx, 0px) - 50%), calc(var(--my, 0px) - 50%), 0);
-      }
-      .is-tracking .card-rim { opacity: 0.8; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .coursework-track { scroll-behavior: auto; }
-    }
-    @media print {
-      .rail-header, .project-cover { display: none; }
-      #projects { break-inside: auto; }
-      #projects .band-grid, .coursework-track { display: block; overflow: visible; }
-      .coursework-track .coursework-card {
-        margin: 0; padding: 12px 0; border: none; box-shadow: none; break-inside: avoid;
-      }
-    }
-
-    /* ================= Lightbox ================= */
-    dialog.lightbox {
-      margin: auto;
-      padding: 0;
-      max-width: min(92vw, 960px);
-      max-height: 92vh;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--ink);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: scale(0.965);
-    }
-
-    dialog.lightbox::backdrop {
-      background: var(--backdrop);
-      backdrop-filter: blur(3px);
-      opacity: 0;
-    }
-
-    dialog.lightbox[open], dialog.lightbox[open]::backdrop {
-      opacity: 1;
-      transform: none;
-    }
-
-    dialog.lightbox, dialog.lightbox::backdrop {
-      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-        display 180ms allow-discrete, overlay 180ms allow-discrete;
-    }
-
-    @starting-style {
-      dialog.lightbox[open] { opacity: 0; transform: scale(0.965); }
-      dialog.lightbox[open]::backdrop { opacity: 0; }
-    }
-
-    .lightbox-inner {
-      padding: 16px;
-    }
-
-    .lightbox-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .lightbox-cap {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .lightbox-img {
-      display: block;
-      max-width: 100%;
-      max-height: 76vh;
-      width: auto;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 6px;
-      object-fit: contain;
-    }
-
-    /* ================= Footer & Toast ================= */
-    footer {
-      padding: 28px 0 48px;
-      font-size: 0.82rem;
-      color: var(--ink-3);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-    }
-
-    .footer-right a {
-      color: var(--ink-2);
-      text-decoration: none;
-    }
-
-    .footer-right a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      padding: 9px 14px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      background: var(--btn-solid-bg);
-      color: var(--btn-solid-ink);
-      opacity: 0;
-      transform: translateY(8px) scale(0.97);
-      transform-origin: bottom left;
-      max-width: calc(100% - 40px);
-      overflow-wrap: anywhere;
-      pointer-events: none;
-      transition: opacity var(--ease), transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 90;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .edu-row, .ledger-row, .entry {
-      padding-inline: 16px;
-      margin-inline: -16px;
-      border-radius: 10px;
-    }
-
-    @media screen {
-      [data-theme="dark"] .spec-strip {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      }
-      [data-theme="dark"] .media-slot {
-        background-color: color-mix(in srgb, var(--bg-subtle) 98%, var(--ink));
-      }
-
-      .topbar { background: rgba(255, 255, 255, 0.82); }
-      [data-theme="dark"] .topbar { background: rgba(11, 13, 17, 0.78); }
-
-      /* Glass is limited to controls and compact labels. */
-      :root {
-        --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(244,247,252,0.54));
-        --glass-edge: rgba(15,23,42,0.11);
-        --glass-rim: inset 0 1px 0.5px rgba(255,255,255,0.95),
-          inset 0 -1px 0.5px rgba(255,255,255,0.55),
-          0 4px 14px -5px rgba(10,12,16,0.11), 0 1px 2px rgba(10,12,16,0.05);
-      }
-      [data-theme="dark"] {
-        --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.035));
-        --glass-edge: rgba(255,255,255,0.16);
-        --glass-rim: inset 0 1px 0.5px rgba(255,255,255,0.28),
-          inset 0 -1px 0.5px rgba(255,255,255,0.06),
-          0 6px 18px -6px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.35);
-      }
-      :is(.btn, .theme-btn, .chip, .media-tag, .toast) {
-        border-radius: 999px;
-        border: 1px solid var(--glass-edge);
-        background: var(--glass-fill);
-        -webkit-backdrop-filter: blur(18px) saturate(180%);
-        backdrop-filter: blur(18px) saturate(180%);
-        box-shadow: var(--glass-rim);
-      }
-      .btn, .theme-btn {
-        position: relative;
-        isolation: isolate;
-      }
-      .btn:focus-visible, .theme-btn:focus-visible { box-shadow: var(--focus); }
-      .btn:not(.btn-solid):hover, .theme-btn:hover { border-color: var(--accent-line); }
-      .btn.btn-solid {
-        background: var(--btn-solid-bg);
-        background: color-mix(in srgb, var(--btn-solid-bg) 93%, transparent);
-        border-color: var(--btn-solid-bg);
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
-      }
-      .btn-solid:not(:focus-visible) {
-        box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.32), 0 3px 9px -4px rgba(10,12,16,0.28);
-      }
-      .btn.btn-solid:hover { background: var(--btn-solid-hover); }
-      .chip {
-        -webkit-backdrop-filter: blur(12px) saturate(160%);
-        backdrop-filter: blur(12px) saturate(160%);
-        background-color: color-mix(in srgb, var(--bg) 72%, transparent);
-      }
-      /* Preserve contrast even when several bright pulses overlap. */
-      [data-theme="dark"] .chip {
-        background-color: color-mix(in srgb, var(--bg) 90%, transparent);
-      }
-      [data-theme="dark"] :is(.btn:not(.btn-solid), .theme-btn) {
-        background-color: color-mix(in srgb, var(--bg) 80%, transparent);
-      }
-      .chip-key { --tint: var(--accent); border-color: var(--accent-line); }
-      .chip-medal { --tint: var(--gold); border-color: var(--gold-line); }
-      .chip-key, .chip-medal {
-        color: color-mix(in srgb, var(--tint) 72%, var(--ink));
-        --wash: color-mix(in srgb, var(--tint) 8%, transparent);
-        background-image: linear-gradient(var(--wash), var(--wash)), var(--glass-fill);
-        box-shadow: inset 0 1px color-mix(in srgb, var(--tint) 20%, transparent), var(--glass-rim);
-      }
-      /* These can overlap photos or body text, so give them a denser backing. */
-      .media-tag, .toast {
-        color: var(--ink);
-        background-color: var(--bg);
-        background-color: color-mix(in srgb, var(--bg) 86%, transparent);
-      }
-      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-        .btn:not(.btn-solid), .theme-btn, .chip, .media-tag, .toast, .topbar {
-          background-color: var(--bg-glass);
-        }
-        .btn.btn-solid { background-color: var(--btn-solid-bg); }
-      }
-    }
-
-    @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
-      :is(.btn, .theme-btn)::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        border-radius: inherit;
-        background: linear-gradient(120deg, transparent 18%, rgba(255,255,255,0.15) 42%, transparent 65%);
-        opacity: 0;
-        transform: scaleX(0.78);
-        transition: opacity var(--ease), transform 240ms ease;
-      }
-      :is(.btn, .theme-btn):hover::before { opacity: 1; transform: scaleX(1); }
-    }
-
-    /* Only the surface moves. Its dividers and contents stay on one plane. */
-    @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .spec-strip, .avatar-box, .media-slot, .coursework-card, .edu-row, .ledger-row {
-        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-          border-color var(--ease), background-color var(--ease);
-      }
-      .is-tracking {
-        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--press)) translateZ(0);
-        transition-duration: 0s, 160ms, 160ms;
-      }
-      .is-tracking.is-settling { transition-duration: 95ms, 160ms, 160ms; }
-      .spec-strip, .edu-row, .ledger-row, .entry {
-        position: relative;
-        isolation: isolate;
-      }
-      :is(.edu-row, .ledger-row, .entry) > * {
-        position: relative;
-        z-index: 1;
-      }
-      :is(.spec-strip, .media-slot.is-loaded).is-tracking {
-        border-color: var(--accent-line);
-      }
-      :is(.spec-strip, .entry, .edu-row, .ledger-row, .media-slot.is-loaded)::before,
-      :is(.entry, .edu-row, .ledger-row)::after {
-        content: '';
-        position: absolute;
-        inset: 2px 0;
-        border-radius: inherit;
-        z-index: 0;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 180ms ease;
-      }
-      /* Feather both axes on the sheen alone; logos and focus rings can bleed freely. */
-      :is(.entry, .edu-row, .ledger-row)::before {
-        overflow: hidden;
-        --sheen: rgba(0, 87, 217, 0.045);
-        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--sheen), transparent 65%);
-        mask-image: linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent),
-          linear-gradient(to bottom, transparent, black 24px, black calc(100% - 24px), transparent);
-        mask-composite: intersect;
-      }
-      [data-theme="dark"] :is(.entry, .edu-row, .ledger-row)::before {
-        --sheen: rgba(88, 166, 255, 0.085);
-      }
-      :is(.entry, .edu-row, .ledger-row)::after {
-        border: 1px solid var(--accent-line);
-        mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), black, transparent);
-      }
-      :is(.entry, .edu-row, .ledger-row).is-tracking::before { opacity: 1; }
-      :is(.entry, .edu-row, .ledger-row).is-tracking::after { opacity: 0.55; }
-
-      :is(.spec-strip, .media-slot.is-loaded)::before {
-        inset: 0 auto auto 0;
-        width: 440px;
-        height: 440px;
-        z-index: -1;
-        background: radial-gradient(circle, var(--accent), transparent 70%);
-        transform: translate3d(calc(var(--mx, 0px) - 50%), calc(var(--my, 0px) - 50%), 0);
-      }
-      .media-slot.is-loaded::before { z-index: 1; }
-      .media-tag { z-index: 2; }
-      :is(.spec-strip, .media-slot).is-tracking::before { opacity: 0.045; }
-      [data-theme="dark"] :is(.spec-strip, .media-slot).is-tracking::before { opacity: 0.095; }
-    }
-
-    /* ================= Responsive ================= */
-    @media (max-width: 880px) {
-      .wrap {
-        padding: 0 20px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 184px minmax(0, 1fr);
-        gap: 28px;
-      }
-
-      .avatar-box {
-        width: 184px;
-        height: 184px;
-      }
-
-      .band-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .band-rail {
-        position: static;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .spec-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .spec-cell:nth-child(3) {
-        border-left: none;
-        border-top: 1px solid var(--line);
-      }
-
-      .spec-cell:nth-child(4) {
-        border-top: 1px solid var(--line);
-      }
-    }
-
-    @media (max-width: 680px) {
-      .topbar {
-        height: auto;
-      }
-
-      .topbar-inner {
-        flex-wrap: wrap;
-        padding: 10px 0 0;
-        gap: 8px;
-      }
-
-      .topnav {
-        order: 3;
-        width: 100%;
-        height: 40px;
-        gap: 18px;
-        overflow-x: auto;
-        border-top: 1px solid var(--line);
-        scrollbar-width: none;
-      }
-
-      .topnav::-webkit-scrollbar {
-        display: none;
-      }
-
-      .hero {
-        padding: 32px 0 32px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .avatar-box {
-        width: 148px;
-        height: 148px;
-      }
-
-      .edu-row,
-      .matrix-row,
-      .ledger-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .band {
-        padding: 40px 0;
-        scroll-margin-top: 96px;
-      }
-
-    }
-
-    @media (max-width: 460px) {
-      .spec-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .spec-cell + .spec-cell {
-        border-left: none;
-        border-top: 1px solid var(--line);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after, dialog.lightbox::backdrop {
-        transition: none !important;
-        animation: none !important;
-      }
-      .btn, .theme-btn, #themeToggle svg, .toast, .topnav a::after {
-        transform: none !important;
-      }
-    }
-
-    @media print, (prefers-reduced-motion: reduce) {
-      .ambient-layer, .tap-pulse { display: none !important; animation: none !important; }
-      .avatar-box, .spec-strip, .media-slot, .coursework-card, .edu-row, .matrix-row, .ledger-row {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      :is(.spec-strip, .entry, .edu-row, .ledger-row, .media-slot)::before { display: none !important; }
-    }
-
-    /* Clean Print / Resume Export */
-    @media print {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-      :is(.btn, .theme-btn, .chip, .media-tag, .toast) {
-        background: white !important;
-        color: black !important;
-        box-shadow: none !important;
-        -webkit-backdrop-filter: none !important;
-        backdrop-filter: none !important;
-      }
-      .btn, .theme-btn { opacity: 1 !important; transform: none !important; }
-      body::before, .topbar, .tab-bar, .hero-actions, .entry-actions, .media-strip, .toast {
-        display: none !important;
-      }
-      body { background: #ffffff !important; color: #000000 !important; }
-      .hero { padding: 16px 0 20px; }
-      .band { padding: 20px 0; break-inside: avoid; }
-      .band-grid { grid-template-columns: 150px 1fr; gap: 20px; }
-      .band-rail { position: static; }
-    }
-  </style>
+  <link rel="stylesheet" href="./style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -1830,7 +172,7 @@
         <div class="hero-grid">
           <div class="avatar-box">
             <img
-              src="./assets/sirajuddin-github-pic.jpg"
+              src="./images/sirajuddin-github-pic.jpg"
               alt="Mohamad Sirajuddin Hussien Bin Alminraz"
               width="224"
               height="224"
@@ -1846,8 +188,8 @@
                 <div class="hero-fullname">Mohamad Sirajuddin Hussien Bin Alminraz</div>
               </div>
               <div class="affil-lockup" aria-label="Affiliations">
-                <img src="./assets/utm.png" alt="Universiti Teknologi Malaysia" height="30" decoding="async" data-hide-on-error />
-                <img src="./assets/mara.png" alt="Majlis Amanah Rakyat" height="30" decoding="async" data-hide-on-error />
+                <img src="./images/utm.png" alt="Universiti Teknologi Malaysia" height="30" decoding="async" data-hide-on-error />
+                <img src="./images/mara.png" alt="Majlis Amanah Rakyat" height="30" decoding="async" data-hide-on-error />
               </div>
             </div>
 
@@ -1896,13 +238,12 @@
 
     <!-- Coursework & Projects -->
     <section class="band" id="projects" aria-labelledby="projects-heading">
-      <div class="wrap band-grid">
-        <div class="band-rail">
-          <span class="band-num">01</span>
-          <h2 class="band-title" id="projects-heading">Coursework &amp; Projects</h2>
-        </div>
-
-        <div class="coursework-column">
+      <div class="wrap band-stack">
+        <div class="band-header-row">
+          <div>
+            <span class="band-num">01</span>
+            <h2 class="band-title" id="projects-heading">Coursework &amp; Projects</h2>
+          </div>
           <div class="rail-header">
             <a class="btn btn-solid" href="./coursework.html" data-route-transition="~/coursework.html">All Coursework &amp; Projects →</a>
             <div class="rail-controls">
@@ -1910,104 +251,129 @@
               <button type="button" class="theme-btn" aria-controls="featured" aria-label="Next project" id="nextProject">→</button>
             </div>
           </div>
-          <div class="coursework-track" id="featured" tabindex="0" role="region" aria-label="Featured coursework and projects">
-            <article class="coursework-card" id="assignment-1-video" data-cat="utm">
-              <a class="project-cover video-cover" href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" aria-label="Watch Data Engineering Lifecycle Video on YouTube">
-                <span class="plate" aria-hidden="true"><small>Group S2-G06</small><b>Data Engineering<br>Lifecycle</b></span>
-                <img src="https://i.ytimg.com/vi/KZy-x6tqc20/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/KZy-x6tqc20/hqdefault.jpg" alt="" decoding="async" />
-                <span class="play" aria-hidden="true">▶</span>
-              </a>
-              <span class="card-rim" aria-hidden="true"></span>
-              <div class="entry-top">
-                <h3 class="entry-title">Assignment 1: Data Engineering Lifecycle Video</h3>
-                <span class="entry-kind">Group S2-G06</span>
-              </div>
-              <div class="entry-meta">Section 2 · Group S2-G06 · Canva</div>
-              <p class="entry-body">
-                Data Engineering Lifecycle video (Canva) and written report for Group S2-G06.
-              </p>
-              <div class="entry-actions">
-                <a href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" class="btn btn-solid btn-xs">Watch on YouTube ↗</a>
-                <a href="docs/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
-              </div>
-            </article>
+        </div>
+        <div class="card-track" id="featured" tabindex="0" role="region" aria-label="Featured coursework and projects">
+          <article class="rail-card" id="assignment-1-video" data-cat="utm">
+            <a class="project-cover video-cover" href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" aria-label="Watch Data Engineering Lifecycle Video on YouTube">
+              <span class="plate" aria-hidden="true"><small>Group S2-G06</small><b>Data Engineering<br>Lifecycle</b></span>
+              <img src="https://i.ytimg.com/vi/KZy-x6tqc20/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/KZy-x6tqc20/hqdefault.jpg" alt="" decoding="async" />
+              <span class="play" aria-hidden="true">▶</span>
+            </a>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="entry-top">
+              <h3 class="entry-title">Assignment 1: Data Engineering Lifecycle Video</h3>
+              <span class="entry-kind">Group S2-G06</span>
+            </div>
+            <div class="entry-meta">Section 2 · Group S2-G06 · Canva</div>
+            <p class="entry-body">
+              Data Engineering Lifecycle video (Canva) and written report for Group S2-G06.
+            </p>
+            <div class="reflection-box">
+              <span class="reflection-label">REFLECTION</span>
+              <p class="reflection-text" id="reflection-assignment-1-video">Implementing the 5 Data Engineering lifecycle stages for RapidKL's data management as our first group assignment. This deepened our understanding of the Data Engineering ecosystem and showed how improving data acquisition, ingestion, consolidation, and analytics strengthens overall data management and enhances the commuter experience across RapidKL services.</p>
+              <button type="button" class="reflection-toggle" aria-expanded="false" aria-controls="reflection-assignment-1-video">Read more</button>
+            </div>
+            <div class="entry-actions">
+              <a href="https://youtu.be/KZy-x6tqc20" target="_blank" rel="noopener" class="btn btn-solid btn-xs">Watch on YouTube ↗</a>
+              <a href="artifacts/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
+            </div>
+          </article>
 
-            <article class="coursework-card" id="talk-creative-thinking" data-cat="talk">
-              <button type="button" disabled class="project-cover creative" data-label="Creative Thinking Industry Talk" aria-label="Enlarge Creative Thinking Industry Talk preview">
-                <span class="plate" aria-hidden="true"><small>Industry Talk</small><b>Creative<br>Thinking</b></span>
-                <img src="./assets/talk-1-poster.png" alt="Creative Thinking Industry Talk" decoding="async" />
-              </button>
-              <span class="card-rim" aria-hidden="true"></span>
-              <div class="entry-top">
-                <h3 class="entry-title">Creative Thinking Industry Talk</h3>
-                <span class="entry-kind">3 Nov 2026</span>
-              </div>
-              <div class="entry-meta">Dr. Zahari Othman, Director, Center for Teaching Thinking and Innovation · BK1, Block N28, UTM</div>
-              <p class="entry-body">
-                <strong>Case study:</strong> RapidKL Data Engineering Lifecycle.
-              </p>
-              <div class="entry-actions">
-                <a href="docs/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
-              </div>
-            </article>
+          <article class="rail-card" id="talk-creative-thinking" data-cat="talk">
+            <button type="button" disabled class="project-cover creative" data-label="Creative Thinking Industry Talk" aria-label="Enlarge Creative Thinking Industry Talk preview">
+              <span class="plate" aria-hidden="true"><small>Industry Talk</small><b>Creative<br>Thinking</b></span>
+              <img src="./images/talk-1-poster.png" alt="Creative Thinking Industry Talk" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="entry-top">
+              <h3 class="entry-title">Creative Thinking Industry Talk</h3>
+              <span class="entry-kind">3 Nov 2026</span>
+            </div>
+            <div class="entry-meta">Dr. Zahari Othman, Director, Center for Teaching Thinking and Innovation · BK1, Block N28, UTM</div>
+            <p class="entry-body">
+              <strong>Case study:</strong> RapidKL Data Engineering Lifecycle.
+            </p>
+            <div class="reflection-box">
+              <span class="reflection-label">REFLECTION</span>
+              <p class="reflection-text" id="reflection-talk-creative-thinking">Dr. Zahari Othman’s talk showed that excelling in computer science and data engineering requires moving beyond basic syntax to solve unstructured problems. Over the next three years, I will strengthen my critical thinking to diagnose pipeline bottlenecks and evaluate scalable architectures, preparing me to build reliable data solutions in the industry.</p>
+              <button type="button" class="reflection-toggle" aria-expanded="false" aria-controls="reflection-talk-creative-thinking">Read more</button>
+            </div>
+            <div class="entry-actions">
+              <a href="artifacts/assignment1/assignment-1-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
+            </div>
+          </article>
 
-            <article class="coursework-card" id="talk-ortech" data-cat="talk">
-              <button type="button" disabled class="project-cover ortech" data-label="ORTech Industry Talk" aria-label="Enlarge ORTech Industry Talk preview">
-                <span class="plate" aria-hidden="true"><small>Industry Talk</small><b>ORTech<br>Retail360</b></span>
-                <img src="./assets/talk-2-poster.png" alt="ORTech Industry Talk" decoding="async" />
-              </button>
-              <span class="card-rim" aria-hidden="true"></span>
-              <div class="entry-top">
-                <h3 class="entry-title">ORTech Industry Talk</h3>
-                <span class="entry-kind">24 Nov 2026</span>
-              </div>
-              <div class="entry-meta">Muhammad Haziq, Manager, Analytics Engineering, ORTech · DK7, Block N24, UTM</div>
-              <p class="entry-body">
-                <strong>Case study:</strong> Retail360.
-              </p>
-              <div class="entry-actions">
-                <a href="docs/assignment2/assignment-2-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
-              </div>
-            </article>
+          <article class="rail-card" id="talk-ortech" data-cat="talk">
+            <button type="button" disabled class="project-cover ortech" data-label="ORTech Industry Talk" aria-label="Enlarge ORTech Industry Talk preview">
+              <span class="plate" aria-hidden="true"><small>Industry Talk</small><b>ORTech<br>Retail360</b></span>
+              <img src="./images/talk-2-poster.png" alt="ORTech Industry Talk" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="entry-top">
+              <h3 class="entry-title">ORTech Industry Talk</h3>
+              <span class="entry-kind">24 Nov 2026</span>
+            </div>
+            <div class="entry-meta">Muhammad Haziq, Manager, Analytics Engineering, ORTech · DK7, Block N24, UTM</div>
+            <p class="entry-body">
+              <strong>Case study:</strong> Retail360.
+            </p>
+            <div class="reflection-box">
+              <span class="reflection-label">REFLECTION</span>
+              <p class="reflection-text" id="reflection-talk-ortech">Muhammad Haziq, Manager of Analytics Engineering at ORTech, showed how project management skills, lifecycles, and principles come together when building a working dashboard for a client. Highlighting formal alignment on client needs, feasibility, and timelines, the talk deepened my understanding of how combining the Data Engineering lifecycle, project management, and design thinking delivers systems matched to both client requirements and technical team capacity.</p>
+              <button type="button" class="reflection-toggle" aria-expanded="false" aria-controls="reflection-talk-ortech">Read more</button>
+            </div>
+            <div class="entry-actions">
+              <a href="artifacts/assignment2/assignment-2-report.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>Read Report (PDF)</a>
+            </div>
+          </article>
 
-            <article class="coursework-card" id="project-python-dinner" data-cat="foundation">
-              <button type="button" disabled class="project-cover code python" data-label="Dinner Booking Program" aria-label="Enlarge Dinner Booking Program preview">
-                <span class="plate" aria-hidden="true"><small>PYTHON · CLI</small><b>&gt;_</b></span>
-                <img src="./assets/skills/python-dinner-booking.png" alt="Dinner Booking Program" decoding="async" />
-              </button>
-              <span class="card-rim" aria-hidden="true"></span>
-              <div class="entry-top">
-                <h3 class="entry-title">Dinner Booking Program (Python Project)</h3>
-                <span class="entry-kind">Python · CLI</span>
-              </div>
-              <div class="entry-meta">Kolej MARA Kuala Nerang · Console Booking System</div>
-              <p class="entry-body">
-                Console program for table bookings, package selection, receipts, and sales reporting.
-              </p>
-              <div class="entry-actions">
-                <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/main.py" target="_blank" rel="noopener" class="btn btn-solid btn-xs">View Source (main.py) ↗</a>
-              </div>
-            </article>
+          <article class="rail-card" id="project-python-dinner" data-cat="foundation">
+            <button type="button" disabled class="project-cover code python" data-label="Dinner Booking Program" aria-label="Enlarge Dinner Booking Program preview">
+              <span class="plate" aria-hidden="true"><small>PYTHON · CLI</small><b>&gt;_</b></span>
+              <img src="./images/skills/python-dinner-booking.png" alt="Dinner Booking Program" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="entry-top">
+              <h3 class="entry-title">Dinner Booking Program (Python Project)</h3>
+              <span class="entry-kind">Python · CLI</span>
+            </div>
+            <div class="entry-meta">Kolej MARA Kuala Nerang · Console Booking System</div>
+            <p class="entry-body">
+              Console program for table bookings, package selection, receipts, and sales reporting.
+            </p>
+            <div class="reflection-box">
+              <span class="reflection-label">REFLECTION</span>
+              <p class="reflection-text" id="reflection-project-python-dinner">My first-semester project for Structure, Algorithm and Programming at Kolej MARA Kuala Nerang (KMKN). Applying structured thinking and core programming algorithms to build a working Python table booking system strengthened my computational thinking and Python fundamentals for later computer science coursework.</p>
+              <button type="button" class="reflection-toggle" aria-expanded="false" aria-controls="reflection-project-python-dinner">Read more</button>
+            </div>
+            <div class="entry-actions">
+              <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/main.py" target="_blank" rel="noopener" class="btn btn-solid btn-xs">View Source (main.py) ↗</a>
+            </div>
+          </article>
 
-            <article class="coursework-card" id="project-cpp-restaurant" data-cat="foundation">
-              <button type="button" disabled class="project-cover code cpp" data-label="Restaurant Ordering System" aria-label="Enlarge Restaurant Ordering System preview">
-                <span class="plate" aria-hidden="true"><small>C++ · FILE I/O</small><b>{ }</b></span>
-                <img src="./assets/skills/cpp-restaurant-system.png" alt="Restaurant Ordering System" decoding="async" />
-              </button>
-              <span class="card-rim" aria-hidden="true"></span>
-              <div class="entry-top">
-                <h3 class="entry-title">Restaurant Ordering System (C++)</h3>
-                <span class="entry-kind">C++ · File I/O</span>
-              </div>
-              <div class="entry-meta">Kolej MARA Kuala Nerang · Console Ordering &amp; Sales System</div>
-              <p class="entry-body">
-                Console ordering system with admin login, billing, SST calculation, and file-based sales logs.
-              </p>
-              <div class="entry-actions">
-                <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/restaurant_ordering.cpp" target="_blank" rel="noopener" class="btn btn-solid btn-xs">View Source (.cpp) ↗</a>
-              </div>
-            </article>
-          </div>
+          <article class="rail-card" id="project-cpp-restaurant" data-cat="foundation">
+            <button type="button" disabled class="project-cover code cpp" data-label="Restaurant Ordering System" aria-label="Enlarge Restaurant Ordering System preview">
+              <span class="plate" aria-hidden="true"><small>C++ · FILE I/O</small><b>{ }</b></span>
+              <img src="./images/skills/cpp-restaurant-system.png" alt="Restaurant Ordering System" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="entry-top">
+              <h3 class="entry-title">Restaurant Ordering System (C++)</h3>
+              <span class="entry-kind">C++ · File I/O</span>
+            </div>
+            <div class="entry-meta">Kolej MARA Kuala Nerang · Console Ordering &amp; Sales System</div>
+            <p class="entry-body">
+              Console ordering system with admin login, billing, SST calculation, and file-based sales logs.
+            </p>
+            <div class="reflection-box">
+              <span class="reflection-label">REFLECTION</span>
+              <p class="reflection-text" id="reflection-project-cpp-restaurant">My final-semester project for Basics Programming at KMKN, building on earlier Python experience with C++ and standard libraries to create a working restaurant ordering system. It generates customer receipts, daily summaries, and exports sales data to an external text file — my earliest hands-on experience using code to collect and export data, which directly aligns with data engineering.</p>
+              <button type="button" class="reflection-toggle" aria-expanded="false" aria-controls="reflection-project-cpp-restaurant">Read more</button>
+            </div>
+            <div class="entry-actions">
+              <a href="https://github.com/sirajuddinhussien/sirajuddinhussien.github.io/blob/17144da2e6fcadbdfbb63a5443558a968bdde219/docs/foundationproject/restaurant_ordering.cpp" target="_blank" rel="noopener" class="btn btn-solid btn-xs">View Source (.cpp) ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2029,7 +395,7 @@
             <div>
               <div class="edu-head">
                 <div class="edu-mark">
-                  <img src="./assets/utmcircle.png" alt="UTM Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
+                  <img src="./images/utmcircle.png" alt="UTM Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
                 </div>
                 <div>
                   <h3 class="edu-school">Universiti Teknologi Malaysia (UTM)</h3>
@@ -2054,7 +420,7 @@
             <div>
               <div class="edu-head">
                 <div class="edu-mark">
-                  <img src="./assets/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
+                  <img src="./images/kmkn.png" alt="Kolej MARA Kuala Nerang Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
                 </div>
                 <div>
                   <h3 class="edu-school">Kolej MARA Kuala Nerang</h3>
@@ -2079,7 +445,7 @@
             <div>
               <div class="edu-head">
                 <div class="edu-mark">
-                  <img src="./assets/mrsm.png" alt="MRSM Arau Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
+                  <img src="./images/mrsm.png" alt="MRSM Arau Logo" width="32" height="32" loading="lazy" decoding="async" data-hide-on-error />
                 </div>
                 <div>
                   <h3 class="edu-school">MRSM Arau</h3>
@@ -2121,7 +487,7 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="Python Project">
                     <button type="button" class="media-trigger" aria-label="Enlarge Python project screenshot">
-                      <img src="./assets/skills/python-dinner-booking.png" alt="Dinner Booking Program Python project screenshot" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/python-dinner-booking.png" alt="Dinner Booking Program Python project screenshot" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">Python Project</span>
                     </button>
                   </div>
@@ -2138,13 +504,13 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="Restaurant Ordering System (C++)">
                     <button type="button" class="media-trigger" aria-label="Enlarge Restaurant Ordering System image">
-                      <img src="./assets/skills/cpp-restaurant-system.png" alt="Restaurant Ordering System in C++" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/cpp-restaurant-system.png" alt="Restaurant Ordering System in C++" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">Restaurant System</span>
                     </button>
                   </div>
                   <div class="media-slot" data-label="SCSE1013 C++ Repository">
                     <button type="button" class="media-trigger" aria-label="Enlarge SCSE1013 C++ coursework image">
-                      <img src="./assets/skills/cpp-scse1013.png" alt="SCSE1013 Fundamentals Programming Concept C++ exercises" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/cpp-scse1013.png" alt="SCSE1013 Fundamentals Programming Concept C++ exercises" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">SCSE1013</span>
                     </button>
                   </div>
@@ -2166,7 +532,7 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="GitHub Exercises">
                     <button type="button" class="media-trigger" aria-label="Enlarge GitHub exercises screenshot">
-                      <img src="./assets/skills/github-exercises.png" alt="SCST1133 exercises GitHub repository screenshot" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/github-exercises.png" alt="SCST1133 exercises GitHub repository screenshot" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">GitHub Exercises</span>
                     </button>
                   </div>
@@ -2179,7 +545,7 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="VS Code Workspace">
                     <button type="button" class="media-trigger" aria-label="Enlarge VS Code workspace screenshot">
-                      <img src="./assets/skills/vscode-setup.png" alt="VS Code editor workspace screenshot" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/vscode-setup.png" alt="VS Code editor workspace screenshot" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">VS Code</span>
                     </button>
                   </div>
@@ -2192,7 +558,7 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="Deeds Simulator">
                     <button type="button" class="media-trigger" aria-label="Enlarge Deeds Simulator screenshot">
-                      <img src="./assets/skills/deeds-simulator.png" alt="Deeds Simulator digital logic circuit lab" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/deeds-simulator.png" alt="Deeds Simulator digital logic circuit lab" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">Deeds Simulator</span>
                     </button>
                   </div>
@@ -2213,7 +579,7 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="Canva Project">
                     <button type="button" class="media-trigger" aria-label="Enlarge Canva design screenshot">
-                      <img src="./assets/skills/canva-assignment1.png" alt="Canva layout for Assignment 1 Data Engineering Lifecycle video" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/canva-assignment1.png" alt="Canva layout for Assignment 1 Data Engineering Lifecycle video" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">Canva</span>
                     </button>
                   </div>
@@ -2226,7 +592,7 @@
                 <div class="media-strip">
                   <div class="media-slot" data-label="Microsoft Office Suite">
                     <button type="button" class="media-trigger" aria-label="Enlarge Microsoft Office Suite screenshot">
-                      <img src="./assets/skills/office-suite.png" alt="Excel, Word, and PowerPoint coursework example" width="640" height="360" loading="lazy" decoding="async" />
+                      <img src="./images/skills/office-suite.png" alt="Excel, Word, and PowerPoint coursework example" width="640" height="360" loading="lazy" decoding="async" />
                       <span class="media-tag">Office Suite</span>
                     </button>
                   </div>
@@ -2241,23 +607,26 @@
               <div class="skill-item">
                 <h3>Presentations, Pitching &amp; Slides</h3>
                 <p>Coursework presentations, pitching sessions, and technical slide decks.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="Presentation">
-                    <button type="button" class="media-trigger" aria-label="Enlarge presentation photo">
-                      <img src="./assets/presentations/presentation.png" alt="Coursework presentation photo" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">Presentation</span>
+                <div class="media-strip slides">
+                  <div class="media-slot" data-label="Data Career Slides">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Data Career Slides">
+                      <img src="./images/slide-datacareer.png" alt="Data Career Slides" width="640" height="360" decoding="async" />
+                      <span class="media-tag">Data Career Slides</span>
                     </button>
                   </div>
-                  <div class="media-slot" data-label="Pitching">
-                    <button type="button" class="media-trigger" aria-label="Enlarge pitching session photo">
-                      <img src="./assets/presentations/pitching.png" alt="Project pitching session photo" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">Pitching</span>
+                  <div class="media-slot" data-label="Data Governance Slides">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Data Governance Slides">
+                      <picture>
+                        <source srcset="./images/slide-datagovernance.png" type="image/png" />
+                        <img src="./images/slide-datagov.png" alt="Data Governance Slides" width="640" height="360" decoding="async" />
+                      </picture>
+                      <span class="media-tag">Data Governance Slides</span>
                     </button>
                   </div>
-                  <div class="media-slot" data-label="Slides">
-                    <button type="button" class="media-trigger" aria-label="Enlarge presentation slides screenshot">
-                      <img src="./assets/presentations/slides.png" alt="Coursework presentation slides" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">Slides</span>
+                  <div class="media-slot" data-label="Data Ingestion Slides">
+                    <button type="button" class="media-trigger" aria-label="Enlarge Data Ingestion Slides">
+                      <img src="./images/slide-dataingestion.png" alt="Data Ingestion Slides" width="640" height="360" decoding="async" />
+                      <span class="media-tag">Data Ingestion Slides</span>
                     </button>
                   </div>
                 </div>
@@ -2270,148 +639,91 @@
 
     <!-- Achievements & Leadership -->
     <section class="band" id="achievements" aria-labelledby="achievements-heading">
-      <div class="wrap band-grid">
-        <div class="band-rail">
-          <span class="band-num">04</span>
-          <h2 class="band-title" id="achievements-heading">Achievements &amp; Leadership</h2>
+      <div class="wrap band-stack">
+        <div class="band-header-row">
+          <div>
+            <span class="band-num">04</span>
+            <h2 class="band-title" id="achievements-heading">Achievements &amp; Leadership</h2>
+          </div>
+          <div class="rail-controls">
+            <button type="button" class="theme-btn" aria-controls="awards" aria-label="Previous achievement" disabled>←</button>
+            <button type="button" class="theme-btn" aria-controls="awards" aria-label="Next achievement">→</button>
+          </div>
+        </div>
+        <div class="card-track" id="awards" tabindex="0" role="region" aria-label="Achievements">
+          <article class="rail-card" id="award-mynso">
+            <button type="button" disabled class="project-cover certificate-cover" data-label="Malaysia Nuclear Science Olympiad (MyNSO)" aria-label="Enlarge Malaysia Nuclear Science Olympiad (MyNSO) certificate">
+              <img src="./images/cert-mynso.png" alt="Malaysia Nuclear Science Olympiad (MyNSO) certificate" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="ledger-top">
+              <span class="ledger-year">2024</span>
+              <span class="chip chip-medal">Silver Medal</span>
+            </div>
+            <h3 class="ledger-title">Malaysia Nuclear Science Olympiad (MyNSO)</h3>
+            <p class="ledger-note">Silver Medal, 2024. Attended the national selection workshop for Malaysia's international squad.</p>
+          </article>
+          <article class="rail-card" id="award-imonst">
+            <button type="button" disabled class="project-cover certificate-cover" data-label="IMONST 2025" aria-label="Enlarge IMONST 2025 certificate">
+              <img src="./images/cert-imonst.png" alt="IMONST 2025 certificate" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="ledger-top">
+              <span class="ledger-year">2025</span>
+              <span class="chip chip-key">National Selection</span>
+            </div>
+            <h3 class="ledger-title">IMONST 2025</h3>
+            <div class="ledger-org">International Mathematical Olympiad National Selection Test</div>
+            <p class="ledger-note">National selection test for Malaysia's International Mathematical Olympiad team.</p>
+          </article>
+          <article class="rail-card" id="award-mstb">
+            <button type="button" disabled class="project-cover certificate-cover" data-label="Malaysia Testing Cup 2026" aria-label="Enlarge Malaysia Testing Cup 2026 certificate">
+              <img src="./images/cert-mstb.png" alt="Malaysia Testing Cup 2026 certificate" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="ledger-top">
+              <span class="ledger-year">2026</span>
+              <span class="chip chip-key">Software Testing</span>
+            </div>
+            <h3 class="ledger-title">Malaysia Testing Cup 2026</h3>
+            <div class="ledger-org">Malaysian Software Testing Board (MSTB)</div>
+            <p class="ledger-note">Nationwide real-time software testing competition covering QA, exploratory testing, and defect reporting.</p>
+          </article>
+          <article class="rail-card" id="award-kmc">
+            <button type="button" disabled class="project-cover certificate-cover" data-label="Kangaroo Maths 2026" aria-label="Enlarge Kangaroo Maths 2026 certificate">
+              <img src="./images/cert-kmc.png" alt="Kangaroo Maths 2026 certificate" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="ledger-top">
+              <span class="ledger-year">2026</span>
+              <span class="chip">National Competition</span>
+            </div>
+            <h3 class="ledger-title">Kangaroo Maths 2026</h3>
+            <div class="ledger-org">Represented Kolej MARA Kuala Nerang</div>
+            <p class="ledger-note">Nationwide mathematics competition in Malaysia.</p>
+          </article>
         </div>
 
-        <div>
-          <div class="sub-block">
-            <h3 class="sub-head">Achievements</h3>
-
-            <!-- 1. Most Significant -->
-            <article class="ledger-row">
-              <div class="ledger-year">2024</div>
-              <div>
-                <div class="ledger-top">
-                  <h4 class="ledger-title">Malaysia Nuclear Science Olympiad (MyNSO)</h4>
-                  <span class="chip chip-medal">Silver Medal</span>
-                </div>
-                <p class="ledger-note">Silver Medal, 2024. Attended the national selection workshop for Malaysia's international squad.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="MyNSO 2024 Silver Medal">
-                    <button type="button" class="media-trigger" aria-label="Enlarge MyNSO 2024 Silver Medal image">
-                      <img src="./assets/achievements/mynso-2024.png" alt="Malaysia Nuclear Science Olympiad Silver Medal 2024" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">MyNSO 2024</span>
-                    </button>
-                  </div>
+        <div class="sub-block leadership">
+          <h3 class="sub-head">Leadership</h3>
+          <article class="ledger-row">
+            <div class="ledger-year">2023 – 2024</div>
+            <div>
+              <div class="ledger-top">
+                <h4 class="ledger-title">Vice President II, Student Representative Council</h4>
+                <span class="chip">Leadership</span>
+              </div>
+              <div class="ledger-org">MRSM Arau</div>
+              <p class="ledger-note">Represented the student body and coordinated welfare and academic initiatives with school administration.</p>
+              <div class="media-strip">
+                <div class="media-slot" data-label="Vice President II — SRC MRSM Arau">
+                  <button type="button" class="media-trigger" aria-label="Enlarge Student Representative Council MRSM Arau image">
+                    <img src="./images/leader-srcarau.png" alt="Student Representative Council MRSM Arau" width="640" height="360" decoding="async" />
+                  </button>
                 </div>
               </div>
-            </article>
-
-            <!-- 2. -->
-            <article class="ledger-row">
-              <div class="ledger-year">2025</div>
-              <div>
-                <div class="ledger-top">
-                  <h4 class="ledger-title">IMONST 2025</h4>
-                  <span class="chip chip-key">National Selection</span>
-                </div>
-                <div class="ledger-org">International Mathematical Olympiad National Selection Test</div>
-                <p class="ledger-note">National selection test for Malaysia's International Mathematical Olympiad team.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="IMONST 2025">
-                    <button type="button" class="media-trigger" aria-label="Enlarge IMONST 2025 image">
-                      <img src="./assets/achievements/imonst-2025.png" alt="IMONST 2025 participation record" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">IMONST 2025</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- 3. -->
-            <article class="ledger-row">
-              <div class="ledger-year">2026</div>
-              <div>
-                <div class="ledger-top">
-                  <h4 class="ledger-title">Malaysia Testing Cup 2026</h4>
-                  <span class="chip chip-key">Software Testing</span>
-                </div>
-                <div class="ledger-org">Malaysian Software Testing Board (MSTB)</div>
-                <p class="ledger-note">Nationwide real-time software testing competition covering QA, exploratory testing, and defect reporting.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="Malaysia Testing Cup 2026">
-                    <button type="button" class="media-trigger" aria-label="Enlarge Malaysia Testing Cup 2026 image">
-                      <img src="./assets/achievements/malaysia-testing-cup.png" alt="Malaysia Testing Cup 2026 competition record" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">Malaysia Testing Cup 2026</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- 4. -->
-            <article class="ledger-row">
-              <div class="ledger-year">2026</div>
-              <div>
-                <div class="ledger-top">
-                  <h4 class="ledger-title">Kangaroo Maths 2026</h4>
-                  <span class="chip">National Competition</span>
-                </div>
-                <div class="ledger-org">Represented Kolej MARA Kuala Nerang</div>
-                <p class="ledger-note">Nationwide mathematics competition in Malaysia.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="Kangaroo Maths 2026">
-                    <button type="button" class="media-trigger" aria-label="Enlarge Kangaroo Maths 2026 image">
-                      <img src="./assets/achievements/kangaroo-maths-2026.png" alt="Kangaroo Maths 2026 competition record" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">Kangaroo Maths 2026</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="sub-block">
-            <h3 class="sub-head">Leadership</h3>
-            <article class="ledger-row">
-              <div class="ledger-year">2023 – 2024</div>
-              <div>
-                <div class="ledger-top">
-                  <h4 class="ledger-title">Vice President, Student Representative Council</h4>
-                  <span class="chip">Leadership</span>
-                </div>
-                <div class="ledger-org">MRSM Arau</div>
-                <p class="ledger-note">Represented the student body and coordinated welfare and academic initiatives with school administration.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="Student Representative Council MRSM Arau">
-                    <button type="button" class="media-trigger" aria-label="Enlarge Student Representative Council MRSM Arau image">
-                      <img src="./assets/achievements/src-mrsm-arau.png" alt="Student Representative Council MRSM Arau" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">SRC MRSM Arau</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Certificates (automatically hidden until you uncomment an entry) -->
-          <div class="sub-block" data-empty-hide>
-            <h3 class="sub-head">Certificates</h3>
-            <!-- Uncomment and duplicate to add a certificate:
-            <article class="ledger-row">
-              <div class="ledger-year">2026</div>
-              <div>
-                <div class="ledger-top">
-                  <h4 class="ledger-title">Certificate Title</h4>
-                  <span class="chip">Verified</span>
-                </div>
-                <div class="ledger-org">Issuing Organization</div>
-                <p class="ledger-note">Short factual description of the certificate.</p>
-                <div class="media-strip">
-                  <div class="media-slot" data-label="Certificate Preview">
-                    <button type="button" class="media-trigger" aria-label="Enlarge Certificate image">
-                      <img src="./assets/certs/certificate-1.png" alt="Certificate preview" width="640" height="360" loading="lazy" decoding="async" />
-                      <span class="media-tag">Certificate</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-            -->
-          </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2542,35 +854,63 @@
     window.addEventListener('load', scheduleScroll);
     scheduleScroll();
 
-    // Default to leading-edge snaps. Skills jumps add end space for exact centering.
-    const track = document.querySelector('.coursework-track');
-    const previous = document.getElementById('previousProject');
-    const next = document.getElementById('nextProject');
-    function updateRail() {
-      previous.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
-    }
-    function stepRail(direction) {
-      const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
-      track.scrollBy({ left: direction * stride, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    }
-    previous.addEventListener('click', () => stepRail(-1));
-    next.addEventListener('click', () => stepRail(1));
-    track.addEventListener('scroll', updateRail, { passive: true });
-    window.addEventListener('resize', updateRail);
-    updateRail();
+    // Both rails use the same leading-edge snap geometry and independent controls.
+    const tracks = document.querySelectorAll('.card-track');
+    const scrollBehavior = () => reducedMotion.matches ? 'instant' : 'smooth';
+    tracks.forEach((track) => {
+      const [previous, next] = document.querySelectorAll(`button[aria-controls="${track.id}"]`);
+      let frame = 0;
+      function updateControls() {
+        frame = 0;
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      }
+      function scheduleControls() {
+        if (!frame) frame = requestAnimationFrame(updateControls);
+      }
+      function step(direction) {
+        const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
+        track.scrollBy({ left: direction * stride, behavior: scrollBehavior() });
+      }
+      previous.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+      track.addEventListener('scroll', scheduleControls, { passive: true });
+      window.addEventListener('resize', scheduleControls);
+      window.addEventListener('pageshow', scheduleControls);
+      track.scrollTo({ left: 0, behavior: 'instant' });
+      updateControls();
+    });
+
+    document.querySelectorAll('.reflection-toggle').forEach((button) => {
+      button.addEventListener('click', () => {
+        const expanded = button.closest('.reflection-box').classList.toggle('is-expanded');
+        button.setAttribute('aria-expanded', String(expanded));
+        button.textContent = expanded ? 'Show less' : 'Read more';
+        scheduleScroll();
+      });
+    });
 
     let flashTimer;
     function jumpTo(target) {
-      track.classList.add('centered');
-      target.scrollIntoView({
-        behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center', inline: 'center'
-      });
+      const track = target.closest('.card-track');
+      if (!track) return;
+      const behavior = scrollBehavior();
+      const left = target.offsetLeft - track.offsetLeft - 4;
+      // Allow even the final card to reach the left edge on a wide screen.
+      track.classList.toggle('has-tail', left + track.clientWidth > track.lastElementChild.offsetLeft - track.offsetLeft + track.lastElementChild.offsetWidth + 4);
+      track.closest('.band').scrollIntoView({ behavior, block: 'start' });
+      track.scrollTo({ left, behavior });
       document.querySelector('.is-flash')?.classList.remove('is-flash');
       clearTimeout(flashTimer);
       target.classList.add('is-flash');
       flashTimer = setTimeout(() => target.classList.remove('is-flash'), 1600);
     }
+    function jumpToHash() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.matches('.rail-card')) jumpTo(target);
+    }
+    window.addEventListener('load', jumpToHash);
+    window.addEventListener('hashchange', jumpToHash);
 
     // 4. Cross-section Jump Links
     document.addEventListener('click', (e) => {
@@ -2597,11 +937,6 @@
         }, 2000);
       }
       notify('Copied ' + EMAIL);
-    });
-
-    // 6. Auto-hide Empty Certificates Group
-    document.querySelectorAll('[data-empty-hide]').forEach((block) => {
-      if (!block.querySelector('.ledger-row')) block.hidden = true;
     });
 
     // 7. Hide Missing Institutional Logos Gracefully
@@ -2731,7 +1066,7 @@
     register('.spec-strip', 1.8, 0.996, 0.99);
     register('.avatar-box', 2.8, 0.992, 0.982);
     register('.media-slot', 3.5, 0.992, 0.975);
-    register('.coursework-card', 1.6, 0.997, 0.992);
+    register('.rail-card', 1.6, 0.997, 0.992);
     register('.edu-row, .ledger-row', 1.2, 0.997, 0.992);
 
     let surface = null;
@@ -2769,7 +1104,7 @@
 
     function trackPointer(event) {
       if (!event.isPrimary || event.pointerType === 'touch') return;
-      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .coursework-card, .edu-row, .ledger-row');
+      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .rail-card, .edu-row, .ledger-row');
       if (surface !== next) releaseSurface();
       if (!next || !surfaces.has(next)) return;
       surface = next;
