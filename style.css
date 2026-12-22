@@ -1239,17 +1239,14 @@ a[href], button:not(:disabled) {
   min-height: 86px;
 }
 .rail-card .entry-actions .btn { flex: 1 0 auto; }
-.reflection-box {
-  clear: both;
-  margin-top: 10px;
+.rail-card .reflection-box {
+  margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
 }
 .reflection-label {
   display: block;
-  font: 500 0.64rem/1.5 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 500 0.66rem/1.5 var(--font-mono);
   color: var(--ink-3);
 }
 .reflection-text {
@@ -1667,21 +1664,43 @@ footer {
 .archive h1 { margin-bottom: 32px; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1.12; text-wrap: balance; }
 .archive .entry { display: flow-root; }
 .archive .reflection-box {
-  margin-top: 14px;
-  padding: 14px 18px;
-  background: var(--bg-subtle);
+  clear: both;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  border-radius: 10px;
+  background: var(--bg-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 10px -6px rgba(10, 12, 16, 0.08);
 }
-.archive .reflection-label {
-  color: var(--accent);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
+@media screen {
+  [data-theme="dark"] .archive .reflection-box {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
 }
-.archive .reflection-text { margin: 0; max-width: none; line-height: 1.68; }
+.reflection-rail {
+  padding: 16px 14px;
+  border-right: 1px solid var(--line);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reflection-rail .reflection-label { font-size: 0.7rem; }
+.reflection-context {
+  font: 400 0.68rem/1.5 var(--font-mono);
+  color: var(--ink-3);
+}
+.reflection-content { padding: 16px 20px; }
+.archive .reflection-text {
+  margin: 0;
+  max-width: none;
+  font-size: 0.89rem;
+  line-height: 1.66;
+}
 .archive .project-cover {
   float: right;
   width: 114px;
@@ -1700,6 +1719,16 @@ footer {
   .archive-page .top-actions { margin-left: auto; }
   .archive { padding-block: 32px; }
   .archive .entry { scroll-margin-top: 110px; }
+  .archive .reflection-box { grid-template-columns: 1fr; }
+  .reflection-rail {
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .reflection-content { padding: 14px 16px; }
   .archive .video-cover { width: 100%; margin: 0 0 18px; float: none; }
   .archive .plate b { font-size: 1.3rem; }
   .archive .plate small { font-size: 0.72rem; }
@@ -1727,14 +1756,8 @@ footer {
   background-position: top center;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
 }
-.connect-eyebrow {
-  font: 600 0.72rem/1.6 var(--font-mono);
-  color: var(--accent);
-  letter-spacing: 0.07em;
-  text-wrap: balance;
-}
 #connect-heading {
-  margin: 14px 0 12px;
+  margin: 0 0 12px;
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -1927,11 +1950,20 @@ footer {
     display: none !important;
   }
   body { background: #ffffff !important; color: #000000 !important; }
-  .connect-panel, .connect-card, .archive .reflection-box { background: white; box-shadow: none; }
+  .connect-panel, .connect-card, .archive .reflection-box, .reflection-rail {
+    background: white;
+    box-shadow: none;
+  }
+  .archive .reflection-box {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    overflow: visible;
+  }
+  .reflection-box * { color: black !important; }
   .connect-panel { padding: 16px; }
   .connect-links { margin: 12px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .connect-card { padding: 12px; }
-  .connect-panel *, .archive .reflection-box * { color: black !important; }
+  .connect-panel * { color: black !important; }
   .connect-panel [data-copy-email], .connect-arrow { display: none; }
   .hero { padding: 16px 0 20px; }
   .band { padding: 20px 0; break-inside: avoid; }
