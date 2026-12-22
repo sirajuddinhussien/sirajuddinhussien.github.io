@@ -502,7 +502,7 @@ a[href], button:not(:disabled) {
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
   gap: 40px;
-  align-items: center;
+  align-items: start;
 }
 
 .avatar-box {
@@ -585,6 +585,36 @@ a[href], button:not(:disabled) {
   font-size: 0.93rem;
   color: var(--ink-2);
   line-height: 1.62;
+}
+
+.hero-notes {
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.hero-notes > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+}
+
+.hero-notes dt {
+  font: 500 0.68rem/1.5 var(--font-mono);
+  color: var(--ink-3);
+}
+
+.hero-notes p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .hero-actions {
@@ -1928,6 +1958,11 @@ footer {
     gap: 20px;
   }
 
+  .hero-notes > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
   .avatar-box {
     width: 148px;
     height: 148px;
@@ -2009,6 +2044,8 @@ footer {
   .connect-panel * { color: black !important; }
   .connect-panel [data-copy-email], .connect-arrow { display: none; }
   .hero { padding: 16px 0 20px; }
+  .hero-notes > div { break-inside: avoid; }
+  .hero-notes dt, .hero-notes p { color: black; }
   .band { padding: 20px 0; break-inside: avoid; }
   .band-grid { grid-template-columns: 150px 1fr; gap: 20px; }
   .band-rail { position: static; }
