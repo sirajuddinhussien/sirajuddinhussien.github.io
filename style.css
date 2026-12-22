@@ -2050,3 +2050,13 @@ footer {
   .band-grid { grid-template-columns: 150px 1fr; gap: 20px; }
   .band-rail { position: static; }
 }
+
+.hero-highlight {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
