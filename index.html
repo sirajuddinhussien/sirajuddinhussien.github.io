@@ -727,6 +727,42 @@
         </div>
       </div>
     </section>
+
+    <section class="band connect-band" id="connect" aria-labelledby="connect-heading">
+      <div class="wrap">
+        <div class="connect-panel">
+          <p class="connect-eyebrow">05 · OPEN TO COLLABORATION &amp; INTERNSHIPS</p>
+          <h2 id="connect-heading">Let’s Connect.</h2>
+          <p class="connect-intro">Explore my repositories, follow my Data Engineering journey, or reach out for projects and opportunities.</p>
+          <div class="connect-links">
+            <a class="connect-card" href="https://github.com/sirajuddinhussien" target="_blank" rel="noopener">
+              <span class="card-rim" aria-hidden="true"></span>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.24.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .7Z" />
+              </svg>
+              <svg class="connect-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+              <strong>GitHub</strong>
+              <span class="handle">@sirajuddinhussien</span>
+              <span class="connect-caption">Code, UTM coursework &amp; data projects</span>
+            </a>
+            <a class="connect-card" href="https://www.linkedin.com/in/sirajuddin-hussien-914a25351" target="_blank" rel="noopener">
+              <span class="card-rim" aria-hidden="true"></span>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.1 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM4.45 9.2v10.5h3.3V9.2Zm5.45 0v10.5h3.28v-5.2c0-1.38.26-2.72 1.97-2.72 1.68 0 1.7 1.58 1.7 2.82v5.1h3.28v-5.75c0-2.83-.61-5.01-3.92-5.01-1.59 0-2.66.87-3.1 1.7h-.04V9.2Z" />
+              </svg>
+              <svg class="connect-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+              <strong>LinkedIn</strong>
+              <span class="handle">in/sirajuddin-hussien</span>
+              <span class="connect-caption">Academic milestones, talks &amp; networking</span>
+            </a>
+          </div>
+          <button type="button" class="btn" data-copy-email>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>sirajuddinhussien@gmail.com</span>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -763,7 +799,6 @@
     const scrollProgress = document.getElementById('scrollProgress');
     const navLinks = Array.from(document.querySelectorAll('.topnav a[data-nav]'));
     const sections = navLinks.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
-    const copyEmailLabel = document.getElementById('copyEmailLabel');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCap = document.getElementById('lightboxCap');
@@ -817,34 +852,25 @@
     window.addEventListener('storage', (e) => { if (e.key === 'siraj-theme') syncTheme(); });
 
     // 2. Scroll Progress & Scroll-Spy
-    function setActive(id) {
-      navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === id));
-    }
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((items) => {
-        const hit = items
-          .filter((i) => i.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (hit.length) setActive(hit[0].target.id);
-      }, { rootMargin: '-16% 0px -68% 0px', threshold: 0 });
-      sections.forEach((s) => io.observe(s));
-    }
-
+    const topbar = document.querySelector('.topbar');
+    let activeSection = '';
     let scrollFrame = 0;
     function updateScroll() {
       scrollFrame = 0;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const maxScroll = root.scrollHeight - window.innerHeight;
       const fraction = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+      // The last linked section remains current throughout the closing panel.
+      const marker = topbar.offsetHeight + 32;
+      const current = sections.filter(section => section.getBoundingClientRect().top <= marker).pop()?.id || '';
       scrollProgress.style.transform = `scaleX(${fraction})`;
-
-      if (window.scrollY < 160) {
-        setActive('');
-        return;
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-        if (sections.length) setActive(sections[sections.length - 1].id);
-      }
+      if (current === activeSection) return;
+      activeSection = current;
+      navLinks.forEach((link) => {
+        const active = link.dataset.nav === current;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
     }
     function scheduleScroll() {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
@@ -852,6 +878,7 @@
     window.addEventListener('scroll', scheduleScroll, { passive: true });
     window.addEventListener('resize', scheduleScroll);
     window.addEventListener('load', scheduleScroll);
+    window.addEventListener('pageshow', scheduleScroll);
     scheduleScroll();
 
     // Both rails use the same leading-edge snap geometry and independent controls.
@@ -923,20 +950,25 @@
     });
 
     // 5. Email Copy
-    let emailResetTimer = 0;
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('[data-copy-email]')) return;
-      navigator.clipboard?.writeText(EMAIL).catch(() => {});
-      if (copyEmailLabel) {
-        copyEmailLabel.textContent = 'Copied to clipboard';
-        enter(copyEmailLabel, 4, 150);
-        clearTimeout(emailResetTimer);
-        emailResetTimer = setTimeout(() => {
-          copyEmailLabel.textContent = EMAIL;
-          enter(copyEmailLabel, 4, 150);
+    document.querySelectorAll('[data-copy-email]').forEach((button) => {
+      const label = button.querySelector('span');
+      let resetTimer;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(EMAIL);
+        } catch {
+          notify(EMAIL);
+          return;
+        }
+        label.textContent = 'Copied to clipboard';
+        enter(label, 4, 150);
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          label.textContent = EMAIL;
+          enter(label, 4, 150);
         }, 2000);
-      }
-      notify('Copied ' + EMAIL);
+        notify('Copied ' + EMAIL);
+      });
     });
 
     // 7. Hide Missing Institutional Logos Gracefully
@@ -1066,7 +1098,7 @@
     register('.spec-strip', 1.8, 0.996, 0.99);
     register('.avatar-box', 2.8, 0.992, 0.982);
     register('.media-slot', 3.5, 0.992, 0.975);
-    register('.rail-card', 1.6, 0.997, 0.992);
+    register('.rail-card, .connect-card', 1.6, 0.997, 0.992);
     register('.edu-row, .ledger-row', 1.2, 0.997, 0.992);
 
     let surface = null;
@@ -1104,7 +1136,7 @@
 
     function trackPointer(event) {
       if (!event.isPrimary || event.pointerType === 'touch') return;
-      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .rail-card, .edu-row, .ledger-row');
+      const next = event.target.closest('.spec-strip, .avatar-box, .media-slot.is-loaded, .rail-card, .connect-card, .edu-row, .ledger-row');
       if (surface !== next) releaseSurface();
       if (!next || !surfaces.has(next)) return;
       surface = next;
