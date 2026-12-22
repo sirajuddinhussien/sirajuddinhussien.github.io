@@ -417,7 +417,7 @@ a[href], button:not(:disabled) {
 
 #themeToggle svg {
   position: absolute;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  transition: transform 420ms cubic-bezier(0.4, 0, 0.2, 1), opacity 420ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .icon-sun, [data-theme="dark"] .icon-moon {
   opacity: 0;
@@ -428,7 +428,7 @@ a[href], button:not(:disabled) {
 @media screen and (prefers-reduced-motion: no-preference) {
   html.is-theme-transitioning[data-theme="dark"] #themeToggle.is-settling .icon-sun,
   html.is-theme-transitioning[data-theme="light"] #themeToggle.is-settling .icon-moon {
-    animation: theme-icon-settle 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: theme-icon-settle 420ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 @keyframes theme-icon-settle {
