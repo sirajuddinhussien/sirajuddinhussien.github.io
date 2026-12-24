@@ -1081,7 +1081,7 @@ a[href], button:not(:disabled) {
 }
 
 .sub-block[hidden],
-.sub-block:not(:has(.ledger-row)) {
+.sub-block:not(:has(.ledger-row, .edu-row)) {
   display: none;
 }
 
@@ -1373,6 +1373,18 @@ a[href], button:not(:disabled) {
 .rail-card .ledger-title { font-size: 1rem; letter-spacing: -0.015em; line-height: 1.35; }
 .rail-card .ledger-org { margin-top: 6px; }
 .leadership { margin-top: 26px; }
+/* Qualifications rail sits in the right column of #education, above the Education list. */
+.sub-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.sub-head-row .sub-head { padding-bottom: 0; border-bottom: 0; }
+.edu-block { margin-top: 14px; }
+.edu-block .edu-row:first-child { border-top: 0; }
 .leadership .media-strip { grid-template-columns: minmax(0, 300px); }
 .leadership .media-slot { aspect-ratio: 4 / 3; }
 .leadership .media-slot img { background: var(--bg-subtle); padding: 6px; }
@@ -1427,7 +1439,7 @@ a[href], button:not(:disabled) {
 }
 @media print {
   .rail-header, .rail-controls, .project-cover, .reflection-toggle { display: none; }
-  #projects, #achievements { break-inside: auto; }
+  #projects, #education, #achievements { break-inside: auto; }
   .card-track { display: block; overflow: visible; }
   .card-track .rail-card {
     display: block; margin: 0 !important; padding: 12px 0; border: none; box-shadow: none; break-inside: avoid;

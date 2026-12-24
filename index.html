@@ -401,6 +401,36 @@
           <h2 class="band-title" id="edu-heading">Qualifications &amp; Education</h2>
         </div>
 
+        <div class="edu-stack">
+        <div class="sub-head-row">
+          <h3 class="sub-head">Qualifications</h3>
+          <div class="rail-controls">
+            <button type="button" class="theme-btn" aria-controls="qualifications" aria-label="Previous qualification" disabled>←</button>
+            <button type="button" class="theme-btn" aria-controls="qualifications" aria-label="Next qualification">→</button>
+          </div>
+        </div>
+        <div class="card-track" id="qualifications" tabindex="0" role="region" aria-label="Qualifications">
+          <article class="rail-card" id="qual-ibm-de">
+            <button type="button" disabled class="project-cover certificate-cover" data-label="Introduction to Data Engineering (IBM)" aria-label="Enlarge Introduction to Data Engineering certificate">
+              <img src="./artifacts/certificates/coursera_ibmde_introduction.jpg" alt="IBM Introduction to Data Engineering certificate" loading="lazy" decoding="async" />
+            </button>
+            <span class="card-rim" aria-hidden="true"></span>
+            <div class="ledger-top">
+              <span class="ledger-year">Dec 2026</span>
+              <span class="chip chip-key">IBM · Coursera</span>
+            </div>
+            <h3 class="ledger-title">Introduction to Data Engineering</h3>
+            <div class="ledger-org">IBM · Authorized Online Course via Coursera</div>
+            <p class="ledger-note">Completed IBM's foundational Data Engineering course covering the modern data ecosystem, data repositories, ETL/ELT pipelines, and big data architectures.</p>
+            <div class="entry-actions">
+              <a href="https://coursera.org/verify/FEVWSQBEC2O9" target="_blank" rel="noopener" class="btn btn-solid btn-xs">Verify Credential ↗</a>
+              <a href="artifacts/certificates/coursera_ibmde_introduction.pdf" target="_blank" rel="noopener" class="btn btn-xs" data-check-local>View PDF</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="sub-block edu-block">
+        <h3 class="sub-head">Education</h3>
         <div class="edu-list">
           <article class="edu-row">
             <div class="edu-time">
@@ -477,6 +507,8 @@
               </ul>
             </div>
           </article>
+        </div>
+        </div>
         </div>
       </div>
     </section>
@@ -970,6 +1002,7 @@
         if (!frame) frame = requestAnimationFrame(updateControls);
       }
       function step(direction) {
+        if (track.children.length < 2) return;
         const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
         track.scrollBy({ left: direction * stride, behavior: scrollBehavior() });
       }
